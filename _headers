@@ -1,0 +1,14 @@
+/canon-hero.webp
+  Cache-Control: public, max-age=31536000, immutable
+/ikoko-live-preview.webp
+  Cache-Control: public, max-age=31536000, immutable
+/unicon-live-preview.webp
+  Cache-Control: public, max-age=31536000, immutable
+/aether-live-preview.webp
+  Cache-Control: public, max-age=31536000, immutable
+/fameweaver-live-preview.webp
+  Cache-Control: public, max-age=31536000, immutable
+/strata-live-preview.webp
+  Cache-Control: public, max-age=31536000, immutable
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable

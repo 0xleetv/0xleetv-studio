@@ -560,6 +560,7 @@
 
     #capabilities,
     #about,
+    #portfolio,
     #selected-works,
     #packages,
     #consultation,
@@ -2245,7 +2246,7 @@
     }
 
     /* ========================================================
-       DEDICATED VIEW ARCHITECTURE & SELECTED WORKS
+       DEDICATED VIEW ARCHITECTURE & PORTFOLIO
        ======================================================== */
     .studio_view {
       animation: fadeInView 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
@@ -2268,7 +2269,7 @@
       text-shadow: 0 0 12px rgba(56, 189, 248, 0.6);
     }
 
-    /* Top bar for dedicated Selected Works view */
+    /* Top bar for dedicated Portfolio view */
     .works_view_topbar {
       display: flex;
       align-items: center;
@@ -5665,6 +5666,60 @@
       .studio_mascot_dock { display: none; }
       .studio_squared_mark { right: 12px; bottom: 12px; font-size: 0.88rem; padding: 5px 11px; }
     }
+
+    /* ============================================================
+       PORTFOLIO ADDENDUM: REFRACTIVE MENU + LIVE REEL CLAIMS
+       ============================================================ */
+    .mobile_drawer_content {
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.84) 0%, rgba(7, 11, 22, 0.94) 100%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.14) !important;
+      border-top: 1px solid rgba(59, 130, 246, 0.58) !important;
+      border-radius: 28px !important;
+      backdrop-filter: blur(32px) saturate(190%) !important;
+      -webkit-backdrop-filter: blur(32px) saturate(190%) !important;
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+    }
+
+    /* Live Capability Ripple Rings on Hover & Tap */
+    .showcase_card {
+      position: relative;
+      overflow: hidden;
+    }
+    .showcase_card::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: inherit;
+      border: 1.5px solid rgba(59, 130, 246, 0.55);
+      opacity: 0;
+      transform: scale(0.94);
+      pointer-events: none;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
+    }
+    .showcase_card:hover::after,
+    .showcase_card:active::after {
+      opacity: 1;
+      transform: scale(1.015);
+    }
+
+    /* Package Stagger Spring Reveal */
+    .pricing_card {
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, border-color 0.3s ease, box-shadow 0.3s ease !important;
+    }
+    .pricing_card.pkg_stagger_hidden {
+      opacity: 0;
+      transform: translate3d(0, 32px, 0) scale(0.96);
+    }
+
+    /* Interactive Mascot Dock (clickable to morph IDLE / SIGNAL / APEX) */
+    .studio_mascot_dock {
+      pointer-events: auto !important;
+      cursor: pointer;
+    }
+    .studio_mascot_dock:hover {
+      border-color: rgba(59, 130, 246, 0.75);
+      box-shadow: 0 12px 36px rgba(37, 99, 235, 0.38);
+    }
   </style>
 </head>
 <body>
@@ -5697,7 +5752,7 @@
       <ul class="nav_links">
         <li class="nav_link_item"><a href="#about" onclick="switchStudioView('overview', 'about')"><span class="nav_pill_idx">01</span><span>About</span></a></li>
         <li class="nav_link_item"><a href="#capabilities" onclick="switchStudioView('overview', 'capabilities')"><span class="nav_pill_idx">02</span><span>Capabilities</span></a></li>
-        <li class="nav_link_item"><a href="#selected-works" class="nav_link_works" onclick="event.preventDefault(); switchStudioView('works')"><span class="nav_pill_idx">03</span><span>Portfolio</span></a></li>
+        <li class="nav_link_item"><a href="#portfolio" class="nav_link_works" onclick="event.preventDefault(); switchStudioView('works')"><span class="nav_pill_idx">03</span><span>Portfolio</span></a></li>
         <li class="nav_link_item"><a href="#packages" onclick="switchStudioView('overview', 'packages')"><span class="nav_pill_idx">04</span><span>Packages</span></a></li>
         <li class="nav_link_item"><a href="#connect_section" onclick="switchStudioView('overview', 'connect_section')"><span class="nav_pill_idx">05</span><span>Connect</span></a></li>
       </ul>
@@ -5739,7 +5794,7 @@
           </a>
         </li>
         <li>
-          <a href="#selected-works" class="nav_link_works" onclick="toggleMobileMenu(); switchStudioView('works')">
+          <a href="#portfolio" class="nav_link_works" onclick="toggleMobileMenu(); switchStudioView('works')">
             <span class="drawer_nav_num">03</span>
             <span class="drawer_nav_label">Portfolio</span>
             <span class="drawer_nav_dot"></span>
@@ -5808,7 +5863,7 @@
 
       <div class="hero_actions">
         <a href="#showcase" class="btn_primary">Explore Showcase</a>
-        <a href="#selected-works" class="btn_works" onclick="event.preventDefault(); switchStudioView('works')">
+        <a href="#portfolio" class="btn_works" onclick="event.preventDefault(); switchStudioView('works')">
           <span>Inspect Live Systems &amp; Visuals &rarr;</span>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -6265,7 +6320,7 @@
   </div> <!-- /#view_overview -->
 
     <!-- ========================================================
-         VIEW 2: DEDICATED SELECTED WORKS & VISUAL SYSTEMS VIEW
+         VIEW 2: DEDICATED PORTFOLIO & VISUAL SYSTEMS VIEW
          ======================================================== -->
     <div id="view_selected_works" class="studio_view" style="display: none;">
 
@@ -6291,7 +6346,7 @@
           <span>VERIFIED PRODUCTION REPOSITORIES</span>
         </div>
         <h2 class="section_title">
-          Selected Works &amp; <span class="accent_blue">Visual Systems</span>
+          Portfolio
         </h2>
         <p class="section_subtitle">
           Tactile web interfaces, 3D character assets, and ecosystem identity systems engineered with precision and live telemetry.
@@ -6320,7 +6375,7 @@
         </div>
       </div>
 
-      <div class="works_filter_bar" role="tablist" aria-label="Selected Works Categories">
+      <div class="works_filter_bar" role="tablist" aria-label="Portfolio Categories">
         <button type="button" class="works_filter_pill active" data-filter="all" role="tab" aria-selected="true">
           <span class="pill_dot"></span>
           <span>All Disciplines</span>
@@ -8280,7 +8335,7 @@
         // Record exact current viewport scroll position before navigating away
         previousScrollPosition = window.scrollY || window.pageYOffset || 0;
 
-        // Show Selected Works View
+        // Show Portfolio View
         overviewView.style.display = 'none';
         overviewView.classList.remove('active');
 
@@ -8289,12 +8344,12 @@
 
         // Update URL hash without jumping
         if (history.pushState) {
-          history.pushState(null, null, '#selected-works');
+          history.pushState(null, null, '#portfolio');
         } else {
-          location.hash = '#selected-works';
+          location.hash = '#portfolio';
         }
 
-        // Highlight Selected Works in nav
+        // Highlight Portfolio in nav
         navWorksLinks.forEach(link => link.classList.add('active'));
 
         // Scroll smoothly to top of selected works
@@ -8308,7 +8363,7 @@
         overviewView.style.display = 'block';
         overviewView.classList.add('active');
 
-        // De-highlight Selected Works in nav
+        // De-highlight Portfolio in nav
         navWorksLinks.forEach(link => link.classList.remove('active'));
 
         if (targetSectionId) {
@@ -8337,7 +8392,8 @@
 
     // Auto-detect view from URL hash on load or hashchange
     window.addEventListener('hashchange', () => {
-      if (location.hash === '#selected-works') {
+      if (location.hash === '#portfolio' || location.hash === '#selected-works') {
+        if (location.hash === '#selected-works' && history.replaceState) history.replaceState(null, null, '#portfolio');
         switchStudioView('works');
       } else if (location.hash.startsWith('#') && location.hash.length > 1) {
         const secId = location.hash.substring(1);
@@ -8348,7 +8404,8 @@
     });
 
     document.addEventListener('DOMContentLoaded', () => {
-      if (location.hash === '#selected-works') {
+      if (location.hash === '#portfolio' || location.hash === '#selected-works') {
+        if (location.hash === '#selected-works' && history.replaceState) history.replaceState(null, null, '#portfolio');
         switchStudioView('works');
       }
     });
@@ -8373,7 +8430,7 @@
       }, 900);
     })();
 
-    /* Interactive Filter Tabs for Selected Works Section */
+    /* Interactive Filter Tabs for Portfolio Section */
     (function initSelectedWorksFilter() {
       function setupFilter() {
         const filterPills = document.querySelectorAll('.works_filter_pill');
@@ -8898,6 +8955,34 @@
 
       window.addEventListener('scroll', updateOnScroll, { passive: true });
       updateOnScroll();
+
+      // Click mascot dock to cycle IDLE -> SIGNAL -> APEX live
+      var dock = document.getElementById('studio_mascot_dock');
+      var order = ['IDLE', 'SIGNAL', 'APEX'];
+      var manualIdx = 0;
+      if (dock) {
+        dock.addEventListener('click', function() {
+          manualIdx = (manualIdx + 1) % order.length;
+          applyMascot(order[manualIdx]);
+        });
+      }
+
+      // Package stagger reveal on scroll into #packages
+      var pkgCards = document.querySelectorAll('#packages .pricing_card');
+      if ('IntersectionObserver' in window && pkgCards.length) {
+        pkgCards.forEach(function(c) { c.classList.add('pkg_stagger_hidden'); });
+        var obs = new IntersectionObserver(function(entries) {
+          entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+              pkgCards.forEach(function(c, i) {
+                setTimeout(function() { c.classList.remove('pkg_stagger_hidden'); }, i * 95);
+              });
+              obs.disconnect();
+            }
+          });
+        }, { threshold: 0.15 });
+        obs.observe(pkgCards[0]);
+      }
     })();
   </script>
 </body>

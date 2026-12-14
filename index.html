@@ -8,7 +8,7 @@
   <!-- Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Syne:wght@600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Syne:wght@600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 
   <!-- Core Libraries -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
@@ -5316,6 +5316,355 @@
     @keyframes im_spin {
       to { transform: rotate(360deg); }
     }
+
+    /* ============================================================
+       SHOWCASE MIGRATION LAYER: D3 MOTION PRO + GLASS + PILL NAV
+       ============================================================ */
+    .tnum { font-variant-numeric: tabular-nums; }
+
+    /* Showcase Sticky Glass Pill Navbar */
+    .navbar_pill {
+      background: rgba(9, 13, 24, 0.78) !important;
+      border: 1px solid rgba(255, 255, 255, 0.1) !important;
+      border-top: 1px solid rgba(59, 130, 246, 0.42) !important;
+      backdrop-filter: blur(28px) saturate(190%) !important;
+      -webkit-backdrop-filter: blur(28px) saturate(190%) !important;
+      box-shadow: 0 16px 44px rgba(0, 0, 0, 0.55) !important;
+    }
+
+    .nav_links {
+      gap: 6px !important;
+      padding: 4px !important;
+      border-radius: 9999px;
+      background: rgba(15, 20, 32, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      margin-right: 18px !important;
+    }
+
+    .nav_link_item a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 9999px;
+      font-size: 0.8rem !important;
+      font-weight: 600;
+      color: #cbd5e1 !important;
+      transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .nav_link_item a:hover,
+    .nav_link_item a.active_nav_pill {
+      background: #2563eb;
+      color: #ffffff !important;
+      box-shadow: 0 0 18px rgba(37, 99, 235, 0.48);
+    }
+
+    .nav_pill_idx {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      opacity: 0.78;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Mobile Drawer: Pill-Tab Grid (replaces stacked numbered rows) */
+    .mobile_drawer_links {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      gap: 10px !important;
+      padding: 12px 0 22px !important;
+    }
+
+    .mobile_drawer_links li {
+      border-bottom: none !important;
+      flex: 1 1 calc(50% - 10px);
+    }
+
+    .mobile_drawer_links li a {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: flex-start !important;
+      gap: 8px !important;
+      width: 100%;
+      padding: 12px 16px !important;
+      border-radius: 9999px !important;
+      background: rgba(15, 20, 32, 0.78) !important;
+      border: 1px solid rgba(59, 130, 246, 0.28) !important;
+      color: #f8fafc !important;
+      font-size: 0.88rem !important;
+      font-weight: 600 !important;
+    }
+
+    .mobile_drawer_links li a:hover {
+      background: #2563eb !important;
+      border-color: #3b82f6 !important;
+    }
+
+    .drawer_nav_dot { display: none !important; }
+
+    /* Accent Signal Line Divider */
+    .signal_divider {
+      width: min(320px, 60vw);
+      height: 2px;
+      margin: 0 auto 24px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, rgba(37,99,235,0), #3b82f6 50%, rgba(56,189,248,0));
+      box-shadow: 0 0 18px rgba(59, 130, 246, 0.65);
+    }
+
+    /* Catalog Typography Variation across sections */
+    .about_main_title { font-family: 'Syne', sans-serif; letter-spacing: -0.03em; }
+    #capabilities .section_title, #showcase .section_title { font-family: 'Audiowide', 'Syne', sans-serif; letter-spacing: -0.01em; }
+    #packages .section_title { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; letter-spacing: -0.035em; }
+    #consultation .section_title, #connect_section .section_title { font-family: 'Syne', sans-serif; letter-spacing: -0.03em; }
+    .section_tag {
+      font-family: 'JetBrains Mono', monospace !important;
+      font-variant-numeric: tabular-nums;
+      border-radius: 9999px !important;
+      padding: 6px 16px !important;
+      background: rgba(37, 99, 235, 0.14) !important;
+      border: 1px solid rgba(59, 130, 246, 0.35) !important;
+    }
+
+    /* Portfolio Motion Reel Panel */
+    .motion_reel_panel {
+      margin: 0 auto 44px;
+      padding: 32px 28px;
+      border-radius: 28px;
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.66) 0%, rgba(9, 13, 24, 0.82) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-top: 1px solid rgba(59, 130, 246, 0.48);
+      backdrop-filter: blur(28px) saturate(190%);
+      -webkit-backdrop-filter: blur(28px) saturate(190%);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .motion_reel_header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .reel_fps_toggle {
+      display: inline-flex;
+      padding: 4px;
+      border-radius: 9999px;
+      background: rgba(4, 7, 15, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .reel_fps_btn {
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 9999px;
+      cursor: pointer;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .reel_fps_btn.active {
+      background: #2563eb;
+      color: #ffffff;
+      box-shadow: 0 0 18px rgba(37, 99, 235, 0.5);
+    }
+
+    .motion_reel_grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 960px) {
+      .motion_reel_grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 640px) {
+      .motion_reel_grid { grid-template-columns: 1fr; }
+    }
+
+    .reel_clip_card {
+      border-radius: 16px;
+      overflow: hidden;
+      background: rgba(4, 7, 15, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .reel_clip_card video {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      display: block;
+      background: #04070f;
+    }
+
+    .reel_clip_meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      color: #cbd5e1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Dedicated Connect Block */
+    .connect_glass_section {
+      padding: 40px 0 80px;
+      scroll-margin-top: 110px;
+    }
+
+    .connect_glass_panel {
+      border-radius: 28px;
+      padding: 40px 36px;
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.68) 0%, rgba(9, 13, 24, 0.84) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-top: 1px solid rgba(59, 130, 246, 0.45);
+      backdrop-filter: blur(28px) saturate(190%);
+      -webkit-backdrop-filter: blur(28px) saturate(190%);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    }
+
+    .connect_channels_grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    @media (max-width: 900px) {
+      .connect_channels_grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 520px) {
+      .connect_channels_grid { grid-template-columns: 1fr; }
+    }
+
+    .connect_channel_pill {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 18px 20px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(59, 130, 246, 0.25);
+      text-decoration: none;
+      color: #f8fafc;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .connect_channel_pill:hover {
+      transform: translateY(-3px);
+      background: rgba(37, 99, 235, 0.18);
+      border-color: #3b82f6;
+    }
+
+    .connect_channel_kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #60a5fa;
+    }
+
+    .connect_channel_value {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #ffffff;
+      word-break: break-word;
+    }
+
+    /* Walking Mascot Companion (IDLE / SIGNAL / APEX) */
+    .studio_mascot_dock {
+      position: fixed;
+      left: 20px;
+      bottom: 20px;
+      z-index: 90;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px 8px 10px;
+      border-radius: 9999px;
+      background: rgba(9, 13, 24, 0.82);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      pointer-events: none;
+    }
+
+    .mascot_vessel_mini {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(145deg, #1e3a8a 0%, #0f172a 70%, #09090b 100%);
+      border: 1.5px solid rgba(59, 130, 246, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: border-radius 0.35s cubic-bezier(0.22, 1, 0.36, 1), transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+
+    .mascot_eye_mini {
+      width: 4px;
+      height: 8px;
+      border-radius: 9999px;
+      background: #ffffff;
+      box-shadow: 0 0 8px rgba(96, 165, 250, 0.9);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .mascot_state_label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #60a5fa;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Pinned 0xleetv² Corner Mark Bottom Right */
+    .studio_squared_mark {
+      position: fixed;
+      right: 22px;
+      bottom: 20px;
+      z-index: 90;
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      padding: 7px 14px;
+      border-radius: 9999px;
+      background: rgba(9, 13, 24, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .studio_squared_mark sup {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65em;
+      color: #3b82f6;
+      margin-left: 1px;
+    }
+
+    @media (max-width: 768px) {
+      .studio_mascot_dock { display: none; }
+      .studio_squared_mark { right: 12px; bottom: 12px; font-size: 0.88rem; padding: 5px 11px; }
+    }
   </style>
 </head>
 <body>
@@ -5346,12 +5695,11 @@
       </a>
 
       <ul class="nav_links">
-        <li class="nav_link_item"><a href="#about" onclick="switchStudioView('overview', 'about')">About</a></li>
-        <li class="nav_link_item"><a href="#capabilities" onclick="switchStudioView('overview', 'capabilities')">Capabilities</a></li>
-        <li class="nav_link_item"><a href="#showcase" onclick="switchStudioView('overview', 'showcase')">Showcase</a></li>
-        <li class="nav_link_item"><a href="#selected-works" class="nav_link_works" onclick="event.preventDefault(); switchStudioView('works')">Selected Works</a></li>
-        <li class="nav_link_item"><a href="#packages" onclick="switchStudioView('overview', 'packages')">Packages</a></li>
-        <li class="nav_link_item"><a href="#consultation" onclick="switchStudioView('overview', 'consultation')">Connect</a></li>
+        <li class="nav_link_item"><a href="#about" onclick="switchStudioView('overview', 'about')"><span class="nav_pill_idx">01</span><span>About</span></a></li>
+        <li class="nav_link_item"><a href="#capabilities" onclick="switchStudioView('overview', 'capabilities')"><span class="nav_pill_idx">02</span><span>Capabilities</span></a></li>
+        <li class="nav_link_item"><a href="#selected-works" class="nav_link_works" onclick="event.preventDefault(); switchStudioView('works')"><span class="nav_pill_idx">03</span><span>Portfolio</span></a></li>
+        <li class="nav_link_item"><a href="#packages" onclick="switchStudioView('overview', 'packages')"><span class="nav_pill_idx">04</span><span>Packages</span></a></li>
+        <li class="nav_link_item"><a href="#connect_section" onclick="switchStudioView('overview', 'connect_section')"><span class="nav_pill_idx">05</span><span>Connect</span></a></li>
       </ul>
 
       <a href="#consultation" class="nav_action_btn" onclick="switchStudioView('overview', 'consultation')">Start Project</a>
@@ -5393,7 +5741,7 @@
         <li>
           <a href="#selected-works" class="nav_link_works" onclick="toggleMobileMenu(); switchStudioView('works')">
             <span class="drawer_nav_num">03</span>
-            <span class="drawer_nav_label">Selected Works</span>
+            <span class="drawer_nav_label">Portfolio</span>
             <span class="drawer_nav_dot"></span>
           </a>
         </li>
@@ -5405,7 +5753,7 @@
           </a>
         </li>
         <li>
-          <a href="#connect" onclick="toggleMobileMenu(); switchStudioView('overview', 'connect')">
+          <a href="#connect_section" onclick="toggleMobileMenu(); switchStudioView('overview', 'connect_section')">
             <span class="drawer_nav_num">05</span>
             <span class="drawer_nav_label">Connect</span>
             <span class="drawer_nav_dot"></span>
@@ -5455,7 +5803,7 @@
       </h1>
 
       <p class="hero_subtitle">
-        Crafting distinct visual identities and interactive digital experiences for modern brands and Web3 projects. Direct collaboration, rapid iteration, and dedicated creative focus.
+        Independent visual design and interactive engineering for modern digital products and Web3 ecosystems. From sculpted 3D brand characters and expressive vector sticker systems to refractive web frontends, every deliverable is built directly from concept to production without agency handoffs.
       </p>
 
       <div class="hero_actions">
@@ -5484,13 +5832,13 @@
             <div class="about_main_subtitle">The Creative Studio Behind 0xleetv</div>
             <div class="about_narrative_text">
               <p>
-                0xleetv Studio is the independent digital design workspace of Adeniyi Segun Kolawole, specializing in bespoke visual identities, 3D character concepts, and interactive web architecture.
+                0xleetv Studio is the independent design and frontend practice of Adeniyi Segun Kolawole. The studio operates at the intersection of 3D character direction, vector identity systems, and responsive web architecture for teams building across Web3 and modern digital products.
               </p>
               <p>
-                Driven by a focus on clean aesthetics and modern digital craft, I translate complex project concepts into distinct visual assets. My work centers on creating original brand mascots, expressive community sticker sets, and responsive web frontends built to perform.
+                Every engagement begins with structural clarity rather than decorative noise. Whether sculpting an original brand mascot with clean lighting and silhouette, designing a cohesive community sticker pack for Telegram and Discord, or engineering a glassmorphic single-page web system with deterministic motion, the goal is visual permanence that holds up in daily use.
               </p>
               <p>
-                No agency middle layers, no generic templates. Every asset is designed directly by me with transparent communication, dedicated focus, and production ready delivery tailored to your specific scope.
+                There are no agency account layers and no recycled templates. Clients work directly with the designer and builder from initial brief through final asset handoff, with clear turnaround windows, documented source files, and production deployment tailored to the exact project scope.
               </p>
             </div>
           </div>
@@ -5881,6 +6229,39 @@
       </div>
     </section>
 
+    <!-- Dedicated Direct Connect Section (05 Connect) -->
+    <section id="connect_section" class="section_container connect_glass_section">
+      <div class="signal_divider"></div>
+      <div class="connect_glass_panel">
+        <div class="section_header" style="margin-bottom: 12px; text-align: left;">
+          <span class="section_tag">05 · Direct Channels</span>
+          <h2 class="section_title" style="margin-top: 14px;">Connect With 0xleetv Studio</h2>
+          <p class="section_subtitle" style="margin: 10px 0 0; max-width: 680px;">
+            Reach out directly on your preferred channel for project inquiries, scope reviews, or ongoing design and frontend collaboration.
+          </p>
+        </div>
+
+        <div class="connect_channels_grid">
+          <a href="https://x.com/0xleetv" target="_blank" rel="noopener noreferrer" class="connect_channel_pill">
+            <span class="connect_channel_kicker">X / Twitter</span>
+            <span class="connect_channel_value">@0xleetv</span>
+          </a>
+          <a href="https://wa.me/message/NIUWBWLXZH6JC1" target="_blank" rel="noopener noreferrer" class="connect_channel_pill">
+            <span class="connect_channel_kicker">WhatsApp</span>
+            <span class="connect_channel_value">Direct Studio Line</span>
+          </a>
+          <a href="https://www.linkedin.com/in/kolawole-adeniyi-segun" target="_blank" rel="noopener noreferrer" class="connect_channel_pill">
+            <span class="connect_channel_kicker">LinkedIn</span>
+            <span class="connect_channel_value">Adeniyi Segun Kolawole</span>
+          </a>
+          <a href="mailto:kolawoleoladimeji20@gmail.com" class="connect_channel_pill">
+            <span class="connect_channel_kicker">Email</span>
+            <span class="connect_channel_value">kolawoleoladimeji20@gmail.com</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
   </div> <!-- /#view_overview -->
 
     <!-- ========================================================
@@ -5918,6 +6299,27 @@
       </div>
 
       <!-- Interactive Filter Tabs (Pills) -->
+      <div class="motion_reel_panel" aria-label="0xleetv Studio Motion Showcase Reel">
+        <div class="motion_reel_header">
+          <div>
+            <span class="section_tag">D3 MOTION PRO · 12 EXPORTED CLIPS</span>
+            <h3 style="font-family: 'Syne', sans-serif; font-size: 1.55rem; font-weight: 800; color: #ffffff; margin-top: 10px; letter-spacing: -0.02em;">Live Studio Motion Reel</h3>
+          </div>
+          <div class="reel_fps_toggle" role="group" aria-label="Reel frame rate">
+            <button type="button" class="reel_fps_btn active" data-reel-fps="60" onclick="setPortfolioReelFps(60)">60 FPS</button>
+            <button type="button" class="reel_fps_btn" data-reel-fps="120" onclick="setPortfolioReelFps(120)">120 FPS</button>
+          </div>
+        </div>
+        <div class="motion_reel_grid">
+          <div class="reel_clip_card"><video data-clip-base="clips/scene-01-opening" src="clips/scene-01-opening-60fps.mp4" autoplay loop muted playsinline></video><div class="reel_clip_meta"><span>01 · Opening</span><span class="reel_fps_badge">60 FPS</span></div></div>
+          <div class="reel_clip_card"><video data-clip-base="clips/scene-02-glass-panel" src="clips/scene-02-glass-panel-60fps.mp4" autoplay loop muted playsinline></video><div class="reel_clip_meta"><span>02 · Glass Panel</span><span class="reel_fps_badge">60 FPS</span></div></div>
+          <div class="reel_clip_card"><video data-clip-base="clips/scene-03-capability-ripple" src="clips/scene-03-capability-ripple-60fps.mp4" autoplay loop muted playsinline></video><div class="reel_clip_meta"><span>03 · Capability Ripple</span><span class="reel_fps_badge">60 FPS</span></div></div>
+          <div class="reel_clip_card"><video data-clip-base="clips/scene-04-package-stagger" src="clips/scene-04-package-stagger-60fps.mp4" autoplay loop muted playsinline></video><div class="reel_clip_meta"><span>04 · Package Stagger</span><span class="reel_fps_badge">60 FPS</span></div></div>
+          <div class="reel_clip_card"><video data-clip-base="clips/scene-05-mascot-morph" src="clips/scene-05-mascot-morph-60fps.mp4" autoplay loop muted playsinline></video><div class="reel_clip_meta"><span>05 · Mascot Morph</span><span class="reel_fps_badge">60 FPS</span></div></div>
+          <div class="reel_clip_card"><video data-clip-base="clips/scene-06-outro" src="clips/scene-06-outro-60fps.mp4" autoplay loop muted playsinline></video><div class="reel_clip_meta"><span>06 · Outro</span><span class="reel_fps_badge">60 FPS</span></div></div>
+        </div>
+      </div>
+
       <div class="works_filter_bar" role="tablist" aria-label="Selected Works Categories">
         <button type="button" class="works_filter_pill active" data-filter="all" role="tab" aria-selected="true">
           <span class="pill_dot"></span>
@@ -8422,6 +8824,81 @@
         closeInteractiveModal();
       }
     });
+  </script>
+
+  <!-- Walking Mascot Companion (IDLE / SIGNAL / APEX) -->
+  <div class="studio_mascot_dock" id="studio_mascot_dock" aria-hidden="true">
+    <div class="mascot_vessel_mini" id="mascot_vessel_mini">
+      <span class="mascot_eye_mini" id="mascot_eye_l"></span>
+      <span class="mascot_eye_mini" id="mascot_eye_r"></span>
+    </div>
+    <span class="mascot_state_label" id="mascot_state_label">IDLE</span>
+  </div>
+
+  <!-- 0xleetv² Corner Mark Bottom Right -->
+  <div class="studio_squared_mark" aria-label="0xleetv squared">0xleetv<sup>2</sup></div>
+
+  <script>
+    // D3 Motion Pro Portfolio Reel 60/120 FPS Switcher
+    window.setPortfolioReelFps = function(fps) {
+      document.querySelectorAll('.reel_fps_btn').forEach(function(btn) {
+        btn.classList.toggle('active', Number(btn.getAttribute('data-reel-fps')) === fps);
+      });
+      document.querySelectorAll('.reel_clip_card video').forEach(function(v) {
+        var base = v.getAttribute('data-clip-base');
+        if (base) {
+          v.src = base + '-' + fps + 'fps.mp4';
+          v.play().catch(function(){});
+        }
+      });
+      document.querySelectorAll('.reel_fps_badge').forEach(function(b) {
+        b.textContent = fps + ' FPS';
+      });
+    };
+
+    // Walking Mascot State Machine (IDLE -> SIGNAL -> APEX tied to sections)
+    (function() {
+      var vessel = document.getElementById('mascot_vessel_mini');
+      var eyeL = document.getElementById('mascot_eye_l');
+      var eyeR = document.getElementById('mascot_eye_r');
+      var label = document.getElementById('mascot_state_label');
+      if (!vessel || !label) return;
+
+      var states = {
+        IDLE:   { radius: '11px', eyeY: 1,    tilt: '0deg',  shadow: '0 0 14px rgba(37, 99, 235, 0.35)' },
+        SIGNAL: { radius: '7px',  eyeY: 0.35, tilt: '-6deg', shadow: '0 0 22px rgba(59, 130, 246, 0.72)' },
+        APEX:   { radius: '17px', eyeY: 1.15, tilt: '4deg',  shadow: '0 0 26px rgba(56, 189, 248, 0.85)' }
+      };
+
+      function applyMascot(name) {
+        var st = states[name] || states.IDLE;
+        vessel.style.borderRadius = st.radius;
+        vessel.style.transform = 'rotate(' + st.tilt + ')';
+        vessel.style.boxShadow = st.shadow;
+        eyeL.style.transform = 'scaleY(' + st.eyeY + ')';
+        eyeR.style.transform = 'scaleY(' + st.eyeY + ')';
+        label.textContent = name;
+      }
+
+      function updateOnScroll() {
+        var worksView = document.getElementById('view_selected_works');
+        if (worksView && worksView.style.display !== 'none') {
+          applyMascot('SIGNAL');
+          return;
+        }
+        var y = window.scrollY || 0;
+        var cap = document.getElementById('capabilities');
+        var pkg = document.getElementById('packages');
+        var capTop = cap ? cap.offsetTop - 260 : 900;
+        var pkgTop = pkg ? pkg.offsetTop - 260 : 2200;
+        if (y >= pkgTop) applyMascot('APEX');
+        else if (y >= capTop) applyMascot('SIGNAL');
+        else applyMascot('IDLE');
+      }
+
+      window.addEventListener('scroll', updateOnScroll, { passive: true });
+      updateOnScroll();
+    })();
   </script>
 </body>
 </html>

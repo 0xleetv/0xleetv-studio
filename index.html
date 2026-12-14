@@ -245,14 +245,14 @@
 
     /* Refined Hero Section */
     .hero_section {
-      min-height: 88vh;
+      min-height: auto;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
       text-align: center;
-      padding-top: 170px;
-      padding-bottom: 50px;
+      padding-top: 145px;
+      padding-bottom: 72px;
     }
 
     .hero_eyebrow {
@@ -309,7 +309,7 @@
       justify-content: center;
       gap: 18px;
       flex-wrap: wrap;
-      margin-bottom: 45px;
+      margin-bottom: 16px;
     }
 
     .btn_primary {
@@ -438,8 +438,8 @@
 
     /* Authentic About 0xleetv Studio Profile Section */
     .about_studio_section {
-      padding: 140px 0 70px 0;
-      scroll-margin-top: 140px;
+      padding: 40px 0 70px 0;
+      scroll-margin-top: 110px;
       position: relative;
     }
 
@@ -507,7 +507,7 @@
 
     .about_narrative_text {
       font-size: 1.05rem;
-      color: #cbd5e1;
+      color: #e2e8f0;
       line-height: 1.8;
       display: flex;
       flex-direction: column;
@@ -1146,7 +1146,7 @@
 
     .card_desc {
       font-size: 0.95rem;
-      color: var(--silver_gray);
+      color: #cbd5e1;
       margin-bottom: 20px;
       line-height: 1.5;
     }
@@ -1172,10 +1172,12 @@
     .format_tag {
       font-size: 0.78rem;
       font-weight: 600;
-      color: #64748b;
-      background: rgba(255, 255, 255, 0.04);
-      padding: 4px 12px;
+      color: #cbd5e1;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 5px 12px;
       border-radius: 9999px;
+      letter-spacing: 0.02em;
     }
 
     /* Lightbox Modal */
@@ -1393,8 +1395,9 @@
       font-size: 1.32rem;
       font-weight: 700;
       color: #ffffff;
+      line-height: 1.3;
       margin-bottom: 12px;
-      min-height: 52px;
+      min-height: 3.9em;
     }
 
     .tier_price_box {
@@ -1404,15 +1407,17 @@
     .tier_scope_badge {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
-      font-size: 1.05rem;
+      font-size: 0.92rem;
       font-weight: 800;
       color: var(--electric_cyan);
       font-family: 'Syne', sans-serif;
       background: rgba(56, 189, 248, 0.12);
       border: 1px solid rgba(56, 189, 248, 0.35);
       border-radius: 9999px;
-      padding: 6px 16px;
+      padding: 9px 18px;
+      line-height: 1.25;
       margin-bottom: 8px;
     }
 
@@ -1429,7 +1434,7 @@
 
     .tier_scope_note {
       font-size: 0.84rem;
-      color: #64748b;
+      color: #cbd5e1;
       line-height: 1.45;
       margin-bottom: 24px;
       padding-bottom: 18px;
@@ -2032,6 +2037,17 @@
 
       .brand_logo_link {
         margin-right: 0;
+      }
+
+      .brand_wordmark {
+        white-space: nowrap;
+        font-size: 1.15rem;
+        line-height: 1.15;
+      }
+
+      .tier_turnaround {
+        font-size: 0.96rem;
+        padding: 6px 14px;
       }
 
       .nav_links {

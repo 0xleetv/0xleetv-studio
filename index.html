@@ -5725,9 +5725,155 @@
     .pricing_card.pkg_stagger_hidden .tier_scope_badge {
       transform: scale(0.82);
     }
+
+    /* ============================================================
+       IMPACT PASS: UNMISTAKABLE STRUCTURE, SCALE & REFRACTION
+       ============================================================ */
+    #opening_black_curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #02040a;
+      pointer-events: none;
+      animation: openingCurtainLift 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.08s forwards;
+    }
+    @keyframes openingCurtainLift {
+      0% { opacity: 1; }
+      100% { opacity: 0; visibility: hidden; }
+    }
+
+    /* Signature Cursor Light (driven by follow 900/50 spring) */
+    #signature_cursor_light {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 520px;
+      height: 520px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.22) 0%, rgba(37, 99, 235, 0.08) 40%, rgba(4, 7, 15, 0) 72%);
+      filter: blur(28px);
+      pointer-events: none;
+      z-index: 3;
+      transform: translate3d(-500px, -500px, 0);
+      will-change: transform;
+    }
+    @media (max-width: 768px) {
+      #signature_cursor_light { display: none; }
+    }
+
+    /* 1. Hero as a Full-Screen Moment with Refracted LEE Letters */
+    .hero_section {
+      min-height: 92vh !important;
+      padding-top: 150px !important;
+      padding-bottom: 90px !important;
+    }
+    .hero_lee_backdrop {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -52%);
+      font-family: 'Syne', sans-serif;
+      font-weight: 900;
+      font-size: clamp(11rem, 27vw, 25rem);
+      letter-spacing: -0.06em;
+      line-height: 0.85;
+      color: rgba(59, 130, 246, 0.13);
+      -webkit-text-stroke: 1.5px rgba(96, 165, 250, 0.24);
+      user-select: none;
+      pointer-events: none;
+      z-index: 0;
+      filter: url(#liquid_refract_filter);
+    }
+    .hero_refract_pane {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: min(980px, 92vw);
+      height: min(500px, 68vh);
+      transform: translate(-50%, -48%);
+      border-radius: 36px;
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.32) 0%, rgba(7, 11, 22, 0.48) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-top: 1px solid rgba(96, 165, 250, 0.5);
+      backdrop-filter: blur(18px) saturate(190%);
+      -webkit-backdrop-filter: blur(18px) saturate(190%);
+      box-shadow: 0 36px 90px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 -1px 0 rgba(59, 130, 246, 0.24);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .hero_section > *:not(.hero_opening_wash):not(.hero_lee_backdrop):not(.hero_refract_pane) {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* 2. Carry Hero Display Scale Through Every Section */
+    .section_container {
+      padding-top: 96px !important;
+      padding-bottom: 96px !important;
+    }
+    .about_studio_section {
+      padding-top: 64px !important;
+      padding-bottom: 96px !important;
+    }
+    .section_header {
+      margin-bottom: 56px !important;
+    }
+    .section_title,
+    .about_main_title {
+      font-size: clamp(2.4rem, 5vw, 4.1rem) !important;
+      line-height: 1.08 !important;
+      letter-spacing: -0.03em !important;
+    }
+    .btn_primary, .btn_glass, .btn_works, .submit_btn {
+      padding: 17px 36px !important;
+      font-size: 1.02rem !important;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, background 0.25s ease !important;
+    }
+    .btn_primary:hover, .btn_glass:hover, .btn_works:hover, .submit_btn:hover,
+    .nav_link_item a:hover, .works_filter_pill:hover, .reel_fps_btn:hover {
+      transform: translateY(-2px) scale(1.035) !important;
+    }
+
+    /* 4. Real Refraction Rim on Every Glass Surface */
+    .about_glass_panel, .showcase_card, .pricing_card, .form_outer_card, .motion_reel_panel, .work_card {
+      border-top: 1px solid rgba(96, 165, 250, 0.48) !important;
+      box-shadow: 0 28px 68px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 -1px 0 rgba(59, 130, 246, 0.18) !important;
+    }
+
+    /* 3. Settle Entrance for Every Section */
+    .d3_settle_section {
+      opacity: 0;
+      transform: translate3d(0, 38px, 0);
+      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
+    }
+    .d3_settle_section.in_view {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    @media (max-width: 768px) {
+      .hero_section { min-height: auto !important; padding-top: 120px !important; padding-bottom: 64px !important; }
+      .hero_refract_pane { height: 92%; border-radius: 24px; }
+      .section_container { padding-top: 64px !important; padding-bottom: 64px !important; }
+    }
   </style>
 </head>
 <body>
+  <!-- Real SVG Liquid Refraction Filter (distorts content behind glass) -->
+  <svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true">
+    <defs>
+      <filter id="liquid_refract_filter" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.012 0.018" numOctaves="2" seed="7" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="18" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Signature Moment: D3 Motion Pro follow (900/50) Cursor Light -->
+  <div id="signature_cursor_light" aria-hidden="true"></div>
+
+  <!-- Opening Black-to-Glow Reveal Curtain -->
+  <div id="opening_black_curtain" aria-hidden="true"></div>
 
   <!-- Cinematic Agency Intro Preloader -->
   <div id="studio_preloader" class="studio_preloader" aria-hidden="true">
@@ -5755,11 +5901,11 @@
       </a>
 
       <ul class="nav_links">
-        <li class="nav_link_item"><a href="#about" onclick="switchStudioView('overview', 'about')"><span class="nav_pill_idx">01</span><span>About</span></a></li>
-        <li class="nav_link_item"><a href="#capabilities" onclick="switchStudioView('overview', 'capabilities')"><span class="nav_pill_idx">02</span><span>Capabilities</span></a></li>
-        <li class="nav_link_item"><a href="#portfolio" class="nav_link_works" onclick="event.preventDefault(); switchStudioView('works')"><span class="nav_pill_idx">03</span><span>Portfolio</span></a></li>
-        <li class="nav_link_item"><a href="#packages" onclick="switchStudioView('overview', 'packages')"><span class="nav_pill_idx">04</span><span>Packages</span></a></li>
-        <li class="nav_link_item"><a href="#consultation" onclick="switchStudioView('overview', 'consultation')"><span class="nav_pill_idx">05</span><span>Connect</span></a></li>
+        <li class="nav_link_item"><a href="#about" onclick="switchStudioView('overview', 'about')"><span>About</span></a></li>
+        <li class="nav_link_item"><a href="#capabilities" onclick="switchStudioView('overview', 'capabilities')"><span>Capabilities</span></a></li>
+        <li class="nav_link_item"><a href="#portfolio" class="nav_link_works" onclick="event.preventDefault(); switchStudioView('works')"><span>Portfolio</span></a></li>
+        <li class="nav_link_item"><a href="#packages" onclick="switchStudioView('overview', 'packages')"><span>Packages</span></a></li>
+        <li class="nav_link_item"><a href="#consultation" onclick="switchStudioView('overview', 'consultation')"><span>Connect</span></a></li>
       </ul>
 
       <a href="#consultation" class="nav_action_btn" onclick="switchStudioView('overview', 'consultation')">Start Project</a>
@@ -5786,35 +5932,30 @@
       <ul class="mobile_drawer_links">
         <li>
           <a href="#about" onclick="toggleMobileMenu(); switchStudioView('overview', 'about')">
-            <span class="drawer_nav_num">01</span>
             <span class="drawer_nav_label">About</span>
             <span class="drawer_nav_dot"></span>
           </a>
         </li>
         <li>
           <a href="#capabilities" onclick="toggleMobileMenu(); switchStudioView('overview', 'capabilities')">
-            <span class="drawer_nav_num">02</span>
             <span class="drawer_nav_label">Capabilities</span>
             <span class="drawer_nav_dot"></span>
           </a>
         </li>
         <li>
           <a href="#portfolio" class="nav_link_works" onclick="toggleMobileMenu(); switchStudioView('works')">
-            <span class="drawer_nav_num">03</span>
             <span class="drawer_nav_label">Portfolio</span>
             <span class="drawer_nav_dot"></span>
           </a>
         </li>
         <li>
           <a href="#packages" onclick="toggleMobileMenu(); switchStudioView('overview', 'packages')">
-            <span class="drawer_nav_num">04</span>
             <span class="drawer_nav_label">Packages</span>
             <span class="drawer_nav_dot"></span>
           </a>
         </li>
         <li>
           <a href="#consultation" onclick="toggleMobileMenu(); switchStudioView('overview', 'consultation')">
-            <span class="drawer_nav_num">05</span>
             <span class="drawer_nav_label">Connect</span>
             <span class="drawer_nav_dot"></span>
           </a>
@@ -5852,8 +5993,10 @@
     <!-- VIEW 1: STUDIO OVERVIEW (Main Landing Experience) -->
     <div id="view_overview" class="studio_view active">
 
-      <!-- Refined Hero Section (Scene 01 Opening: Glow + Elastic Lead/Trail Beam + Reveal) -->
+      <!-- Refined Hero Section (Impact Pass: Black-to-Glow Opening + Refracted LEE Letters behind Glass) -->
       <section class="hero_section" id="hero_opening">
+      <div class="hero_lee_backdrop" aria-hidden="true">LEE</div>
+      <div class="hero_refract_pane" aria-hidden="true"></div>
       <div class="hero_opening_wash" aria-hidden="true"></div>
       <div class="hero_signal_beam" id="hero_signal_beam" aria-hidden="true"></div>
       <div class="hero_eyebrow">
@@ -6303,19 +6446,16 @@
             <line x1="19" y1="12" x2="5" y2="12"></line>
             <polyline points="12 19 5 12 12 5"></polyline>
           </svg>
-          Back to Studio Overview
+          Back to Home
         </button>
 
-        <div class="view_breadcrumbs">
-          <span class="pill_dot_live"></span>
-          <span>SYSTEMS ARCHIVE 2026</span>
-        </div>
+        
       </div>
 
       <!-- Section Title & Subtitle -->
       <div class="section_header" style="margin-bottom: 36px;">
         <div class="hero_eyebrow" style="margin-bottom: 14px;">
-          <span>VERIFIED PRODUCTION REPOSITORIES</span>
+          <span>0xleetv Studio</span>
         </div>
         <h2 class="section_title">
           Portfolio
@@ -9048,6 +9188,53 @@
         card.addEventListener('mouseenter', triggerRipple);
         card.addEventListener('click', triggerRipple);
       });
+    })();
+  </script>
+  <script>
+    // IMPACT PASS: D3 Motion Pro follow (900/50) signature cursor light + section settle observer
+    (function() {
+      var light = document.getElementById('signature_cursor_light');
+      if (light && window.matchMedia('(pointer: fine)').matches) {
+        var x = window.innerWidth * 0.5, y = window.innerHeight * 0.35;
+        var vx = 0, vy = 0, tx = x, ty = y;
+        var k = 900, c = 50; // D3 Motion Pro follow preset
+
+        window.addEventListener('pointermove', function(e) {
+          tx = e.clientX;
+          ty = e.clientY;
+        }, { passive: true });
+
+        var last = performance.now();
+        function stepLight(now) {
+          var dt = Math.min(0.032, (now - last) / 1000);
+          last = now;
+          var steps = 2, h = dt / steps;
+          for (var i = 0; i < steps; i++) {
+            vx += (-k * (x - tx) - c * vx) * h;
+            x += vx * h;
+            vy += (-k * (y - ty) - c * vy) * h;
+            y += vy * h;
+          }
+          light.style.transform = 'translate3d(' + (x - 260).toFixed(1) + 'px,' + (y - 260).toFixed(1) + 'px,0)';
+          requestAnimationFrame(stepLight);
+        }
+        requestAnimationFrame(stepLight);
+      }
+
+      // Settle entrance on every major section
+      var sections = document.querySelectorAll('#about, #capabilities, #showcase, #packages, #consultation');
+      if ('IntersectionObserver' in window) {
+        sections.forEach(function(sec) { sec.classList.add('d3_settle_section'); });
+        var secObs = new IntersectionObserver(function(entries) {
+          entries.forEach(function(e) {
+            if (e.isIntersecting) {
+              e.target.classList.add('in_view');
+              secObs.unobserve(e.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        sections.forEach(function(sec) { secObs.observe(sec); });
+      }
     })();
   </script>
 </body>

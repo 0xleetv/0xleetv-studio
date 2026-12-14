@@ -5417,7 +5417,7 @@
     .about_main_title { font-family: 'Syne', sans-serif; letter-spacing: -0.03em; }
     #capabilities .section_title, #showcase .section_title { font-family: 'Audiowide', 'Syne', sans-serif; letter-spacing: -0.01em; }
     #packages .section_title { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; letter-spacing: -0.035em; }
-    #consultation .section_title, #connect_section .section_title { font-family: 'Syne', sans-serif; letter-spacing: -0.03em; }
+    #consultation .section_title { font-family: 'Syne', sans-serif; letter-spacing: -0.03em; }
     .section_tag {
       font-family: 'JetBrains Mono', monospace !important;
       font-variant-numeric: tabular-nums;
@@ -5518,72 +5518,6 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Dedicated Connect Block */
-    .connect_glass_section {
-      padding: 40px 0 80px;
-      scroll-margin-top: 110px;
-    }
-
-    .connect_glass_panel {
-      border-radius: 28px;
-      padding: 40px 36px;
-      background: linear-gradient(135deg, rgba(15, 23, 42, 0.68) 0%, rgba(9, 13, 24, 0.84) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-top: 1px solid rgba(59, 130, 246, 0.45);
-      backdrop-filter: blur(28px) saturate(190%);
-      -webkit-backdrop-filter: blur(28px) saturate(190%);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
-    }
-
-    .connect_channels_grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-      margin-top: 28px;
-    }
-
-    @media (max-width: 900px) {
-      .connect_channels_grid { grid-template-columns: repeat(2, 1fr); }
-    }
-
-    @media (max-width: 520px) {
-      .connect_channels_grid { grid-template-columns: 1fr; }
-    }
-
-    .connect_channel_pill {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      padding: 18px 20px;
-      border-radius: 16px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(59, 130, 246, 0.25);
-      text-decoration: none;
-      color: #f8fafc;
-      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
-    }
-
-    .connect_channel_pill:hover {
-      transform: translateY(-3px);
-      background: rgba(37, 99, 235, 0.18);
-      border-color: #3b82f6;
-    }
-
-    .connect_channel_kicker {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: #60a5fa;
-    }
-
-    .connect_channel_value {
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: #ffffff;
-      word-break: break-word;
-    }
-
     /* Walking Mascot Companion (IDLE / SIGNAL / APEX) */
     .studio_mascot_dock {
       position: fixed;
@@ -5634,37 +5568,9 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Pinned 0xleetv² Corner Mark Bottom Right */
-    .studio_squared_mark {
-      position: fixed;
-      right: 22px;
-      bottom: 20px;
-      z-index: 90;
-      font-family: 'Syne', sans-serif;
-      font-weight: 800;
-      font-size: 1rem;
-      letter-spacing: -0.03em;
-      color: #ffffff;
-      padding: 7px 14px;
-      border-radius: 9999px;
-      background: rgba(9, 13, 24, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      user-select: none;
-      pointer-events: none;
-    }
-
-    .studio_squared_mark sup {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.65em;
-      color: #3b82f6;
-      margin-left: 1px;
-    }
-
     @media (max-width: 768px) {
       .studio_mascot_dock { display: none; }
-      .studio_squared_mark { right: 12px; bottom: 12px; font-size: 0.88rem; padding: 5px 11px; }
+      
     }
 
     /* ============================================================
@@ -5720,6 +5626,105 @@
       border-color: rgba(59, 130, 246, 0.75);
       box-shadow: 0 12px 36px rgba(37, 99, 235, 0.38);
     }
+
+    /* ============================================================
+       UPGRADE PASS 3: THE REEL IS THE SITE (SCENES 01-05 LIVE)
+       ============================================================ */
+    /* Scene 01: Opening Glow Wash + Elastic Lead/Trail Beam */
+    .hero_section {
+      position: relative;
+      overflow: visible;
+    }
+    .hero_opening_wash {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: min(760px, 92vw);
+      height: 440px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.42) 0%, rgba(59, 130, 246, 0.16) 44%, rgba(4, 7, 15, 0) 74%);
+      filter: blur(44px);
+      pointer-events: none;
+      z-index: 0;
+      will-change: transform, opacity;
+    }
+    .hero_signal_beam {
+      position: relative;
+      z-index: 2;
+      width: 0;
+      height: 3px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, rgba(37,99,235,0), #3b82f6 50%, rgba(56,189,248,0));
+      box-shadow: 0 0 24px rgba(59, 130, 246, 0.78);
+      margin-bottom: 24px;
+      will-change: width, opacity;
+    }
+    .hero_section > *:not(.hero_opening_wash) {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Scene 02: Refractive Liquid Glass Sheen & 3D Tilt */
+    .refractive_panel {
+      position: relative;
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+    }
+    .refractive_panel::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(circle 280px at var(--mx, 50%) var(--my, 20%), rgba(96, 165, 250, 0.2), transparent 70%);
+      opacity: var(--sheen-o, 0.45);
+      pointer-events: none;
+      z-index: 1;
+      transition: opacity 0.3s ease;
+    }
+
+    /* Scene 03: Double Concentric Capability Ripple */
+    .showcase_card {
+      position: relative;
+      overflow: visible !important;
+    }
+    .cap_ripple_ring {
+      position: absolute;
+      inset: -6px;
+      border-radius: 26px;
+      border: 1.5px solid rgba(59, 130, 246, 0.65);
+      opacity: 0;
+      transform: scale(0.88);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .cap_ripple_ring.outer {
+      border-width: 1px;
+      border-color: rgba(96, 165, 250, 0.45);
+    }
+    .showcase_card.rippling .cap_ripple_ring.inner {
+      animation: capRippleInner 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .showcase_card.rippling .cap_ripple_ring.outer {
+      animation: capRippleOuter 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes capRippleInner {
+      0% { opacity: 0.9; transform: scale(0.92); }
+      100% { opacity: 0; transform: scale(1.07); }
+    }
+    @keyframes capRippleOuter {
+      0% { opacity: 0.65; transform: scale(0.86); }
+      100% { opacity: 0; transform: scale(1.13); }
+    }
+
+    /* Scene 04: Package Stagger + Scope Badge Pop */
+    .pricing_card .tier_scope_badge {
+      transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .pricing_card.pkg_stagger_hidden .tier_scope_badge {
+      transform: scale(0.82);
+    }
   </style>
 </head>
 <body>
@@ -5754,7 +5759,7 @@
         <li class="nav_link_item"><a href="#capabilities" onclick="switchStudioView('overview', 'capabilities')"><span class="nav_pill_idx">02</span><span>Capabilities</span></a></li>
         <li class="nav_link_item"><a href="#portfolio" class="nav_link_works" onclick="event.preventDefault(); switchStudioView('works')"><span class="nav_pill_idx">03</span><span>Portfolio</span></a></li>
         <li class="nav_link_item"><a href="#packages" onclick="switchStudioView('overview', 'packages')"><span class="nav_pill_idx">04</span><span>Packages</span></a></li>
-        <li class="nav_link_item"><a href="#connect_section" onclick="switchStudioView('overview', 'connect_section')"><span class="nav_pill_idx">05</span><span>Connect</span></a></li>
+        <li class="nav_link_item"><a href="#consultation" onclick="switchStudioView('overview', 'consultation')"><span class="nav_pill_idx">05</span><span>Connect</span></a></li>
       </ul>
 
       <a href="#consultation" class="nav_action_btn" onclick="switchStudioView('overview', 'consultation')">Start Project</a>
@@ -5808,7 +5813,7 @@
           </a>
         </li>
         <li>
-          <a href="#connect_section" onclick="toggleMobileMenu(); switchStudioView('overview', 'connect_section')">
+          <a href="#consultation" onclick="toggleMobileMenu(); switchStudioView('overview', 'consultation')">
             <span class="drawer_nav_num">05</span>
             <span class="drawer_nav_label">Connect</span>
             <span class="drawer_nav_dot"></span>
@@ -5847,8 +5852,10 @@
     <!-- VIEW 1: STUDIO OVERVIEW (Main Landing Experience) -->
     <div id="view_overview" class="studio_view active">
 
-      <!-- Refined Hero Section -->
-      <section class="hero_section">
+      <!-- Refined Hero Section (Scene 01 Opening: Glow + Elastic Lead/Trail Beam + Reveal) -->
+      <section class="hero_section" id="hero_opening">
+      <div class="hero_opening_wash" aria-hidden="true"></div>
+      <div class="hero_signal_beam" id="hero_signal_beam" aria-hidden="true"></div>
       <div class="hero_eyebrow">
         <span>CREATIVE LAB AND DIGITAL BRANDING</span>
       </div>
@@ -6282,42 +6289,7 @@
           <button type="submit" id="submit_button" class="submit_btn">Submit Consultation Request</button>
         </form>
       </div>
-    </section>
-
-    <!-- Dedicated Direct Connect Section (05 Connect) -->
-    <section id="connect_section" class="section_container connect_glass_section">
-      <div class="signal_divider"></div>
-      <div class="connect_glass_panel">
-        <div class="section_header" style="margin-bottom: 12px; text-align: left;">
-          <span class="section_tag">05 · Direct Channels</span>
-          <h2 class="section_title" style="margin-top: 14px;">Connect With 0xleetv Studio</h2>
-          <p class="section_subtitle" style="margin: 10px 0 0; max-width: 680px;">
-            Reach out directly on your preferred channel for project inquiries, scope reviews, or ongoing design and frontend collaboration.
-          </p>
-        </div>
-
-        <div class="connect_channels_grid">
-          <a href="https://x.com/0xleetv" target="_blank" rel="noopener noreferrer" class="connect_channel_pill">
-            <span class="connect_channel_kicker">X / Twitter</span>
-            <span class="connect_channel_value">@0xleetv</span>
-          </a>
-          <a href="https://wa.me/message/NIUWBWLXZH6JC1" target="_blank" rel="noopener noreferrer" class="connect_channel_pill">
-            <span class="connect_channel_kicker">WhatsApp</span>
-            <span class="connect_channel_value">Direct Studio Line</span>
-          </a>
-          <a href="https://www.linkedin.com/in/kolawole-adeniyi-segun" target="_blank" rel="noopener noreferrer" class="connect_channel_pill">
-            <span class="connect_channel_kicker">LinkedIn</span>
-            <span class="connect_channel_value">Adeniyi Segun Kolawole</span>
-          </a>
-          <a href="mailto:kolawoleoladimeji20@gmail.com" class="connect_channel_pill">
-            <span class="connect_channel_kicker">Email</span>
-            <span class="connect_channel_value">kolawoleoladimeji20@gmail.com</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-  </div> <!-- /#view_overview -->
+    </section></div> <!-- /#view_overview -->
 
     <!-- ========================================================
          VIEW 2: DEDICATED PORTFOLIO & VISUAL SYSTEMS VIEW
@@ -8892,8 +8864,7 @@
     <span class="mascot_state_label" id="mascot_state_label">IDLE</span>
   </div>
 
-  <!-- 0xleetv² Corner Mark Bottom Right -->
-  <div class="studio_squared_mark" aria-label="0xleetv squared">0xleetv<sup>2</sup></div>
+
 
   <script>
     // D3 Motion Pro Portfolio Reel 60/120 FPS Switcher
@@ -8983,6 +8954,100 @@
         }, { threshold: 0.15 });
         obs.observe(pkgCards[0]);
       }
+    })();
+  </script>
+  <script>
+    // UPGRADE PASS 3: Live D3 Motion Pro behaviors matching all 6 reel scenes
+    (function() {
+      // Scene 01 Opening: Elastic Lead (620/36) + Trail (190/19) beam + hero spring entrance
+      var beam = document.getElementById('hero_signal_beam');
+      var wash = document.querySelector('.hero_opening_wash');
+      var heroEls = document.querySelectorAll('#hero_opening .hero_eyebrow, #hero_opening .hero_title, #hero_opening .hero_subtitle, #hero_opening .hero_actions');
+      var startT = performance.now();
+
+      function evalSpring(t, k, c) {
+        if (t <= 0) return 0;
+        var w0 = Math.sqrt(k);
+        var zeta = c / (2 * w0);
+        if (zeta < 1) {
+          var wd = w0 * Math.sqrt(1 - zeta * zeta);
+          var decay = Math.exp(-zeta * w0 * t);
+          return 1 - decay * (Math.cos(wd * t) + ((zeta * w0) / wd) * Math.sin(wd * t));
+        }
+        return 1 - Math.exp(-w0 * t) * (1 + w0 * t);
+      }
+
+      function animateOpening(now) {
+        var t = (now - startT) / 1000;
+        if (beam) {
+          var lead = evalSpring(Math.max(0, t - 0.12), 620, 36);
+          var trail = evalSpring(Math.max(0, t - 0.28), 190, 19);
+          var w = Math.max(0, Math.min(1.2, lead - trail * 0.22)) * 320;
+          beam.style.width = w + 'px';
+          beam.style.opacity = Math.min(1, t / 0.45);
+        }
+        if (wash) {
+          var dx = Math.sin(t * 1.1) * 18;
+          var dy = Math.cos(t * 0.85) * 12;
+          wash.style.transform = 'translate(calc(-50% + ' + dx + 'px), calc(-50% + ' + dy + 'px))';
+        }
+        heroEls.forEach(function(el, idx) {
+          var delay = 0.08 + idx * 0.09;
+          var p = evalSpring(Math.max(0, t - delay), 280, 22);
+          el.style.transform = 'translate3d(0,' + ((1 - p) * 28) + 'px,0)';
+          el.style.opacity = Math.min(1, Math.max(0, (t - delay) / 0.32));
+        });
+        if (t < 2.4) {
+          requestAnimationFrame(animateOpening);
+        } else {
+          heroEls.forEach(function(el) { el.style.transform = ''; el.style.opacity = '1'; });
+          // Keep gentle deterministic glow drift
+          (function driftLoop(ts) {
+            if (wash) {
+              var dt = (ts - startT) / 1000;
+              wash.style.transform = 'translate(calc(-50% + ' + (Math.sin(dt * 1.1) * 18) + 'px), calc(-50% + ' + (Math.cos(dt * 0.85) * 12) + 'px))';
+            }
+            requestAnimationFrame(driftLoop);
+          })(now);
+        }
+      }
+      requestAnimationFrame(animateOpening);
+
+      // Scene 02: Refractive Glass Panels (pointer-driven specular sheen + subtle 3D tilt)
+      document.querySelectorAll('.about_glass_panel, .form_outer_card, .motion_reel_panel').forEach(function(panel) {
+        panel.classList.add('refractive_panel');
+        panel.addEventListener('pointermove', function(e) {
+          var r = panel.getBoundingClientRect();
+          var x = (e.clientX - r.left) / r.width;
+          var y = (e.clientY - r.top) / r.height;
+          panel.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
+          panel.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+          panel.style.setProperty('--sheen-o', '0.85');
+          var rotY = (x - 0.5) * 4.5;
+          var rotX = -(y - 0.5) * 3.5;
+          panel.style.transform = 'perspective(1100px) rotateX(' + rotX.toFixed(2) + 'deg) rotateY(' + rotY.toFixed(2) + 'deg)';
+        });
+        panel.addEventListener('pointerleave', function() {
+          panel.style.setProperty('--sheen-o', '0.4');
+          panel.style.transform = 'perspective(1100px) rotateX(0deg) rotateY(0deg)';
+        });
+      });
+
+      // Scene 03: Double Concentric Capability Ripple on hover/tap + gentle showcase cadence
+      var capCards = Array.from(document.querySelectorAll('.showcase_card'));
+      capCards.forEach(function(card) {
+        var r1 = document.createElement('span'); r1.className = 'cap_ripple_ring inner';
+        var r2 = document.createElement('span'); r2.className = 'cap_ripple_ring outer';
+        card.appendChild(r1);
+        card.appendChild(r2);
+        function triggerRipple() {
+          card.classList.remove('rippling');
+          void card.offsetWidth;
+          card.classList.add('rippling');
+        }
+        card.addEventListener('mouseenter', triggerRipple);
+        card.addEventListener('click', triggerRipple);
+      });
     })();
   </script>
 </body>

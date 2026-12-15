@@ -4754,7 +4754,7 @@
       justify-content: center;
       padding: 24px;
       pointer-events: auto;
-      transition: transform 0.8s cubic-bezier(0.85, 0, 0.15, 1);
+      transition: transform 0.48s cubic-bezier(0.85, 0, 0.15, 1);
       will-change: transform;
     }
 
@@ -4769,7 +4769,7 @@
       flex-direction: column;
       align-items: center;
       gap: 14px;
-      transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.8s ease;
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.45s ease;
     }
 
     .studio_preloader.scaling .loader_inner {
@@ -4819,7 +4819,7 @@
       background: linear-gradient(90deg, rgba(37, 99, 235, 0.15), #3b82f6 50%, rgba(56, 189, 248, 0.25));
       border-radius: 9999px;
       box-shadow: 0 0 24px rgba(59, 130, 246, 0.75);
-      transition: width 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: width 0.55s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     /* ========================================================
@@ -5749,7 +5749,7 @@
       z-index: 9999;
       background: #02040a;
       pointer-events: none;
-      animation: openingCurtainLift 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.08s forwards;
+      animation: openingCurtainLift 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.04s forwards;
     }
     @keyframes openingCurtainLift {
       0% { opacity: 1; }
@@ -5858,7 +5858,7 @@
     .d3_settle_section {
       opacity: 0;
       transform: translate3d(0, 38px, 0);
-      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
+      transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
     }
     .d3_settle_section.in_view {
       opacity: 1;
@@ -8559,13 +8559,13 @@
         if (barFill) barFill.style.width = '100%';
       });
 
-      // Hold for 0.9s, scale up slightly, then slide gracefully upward
+      // Hold briskly (~0.9s total), scale up slightly, then slide upward
       setTimeout(() => {
         preloader.classList.add('scaling');
         setTimeout(() => {
           preloader.classList.add('revealed');
-        }, 180);
-      }, 900);
+        }, 120);
+      }, 780);
     })();
 
     /* Interactive Filter Tabs for Portfolio Section */
@@ -9112,12 +9112,12 @@
           entries.forEach(function(entry) {
             if (entry.isIntersecting) {
               pkgCards.forEach(function(c, i) {
-                setTimeout(function() { c.classList.remove('pkg_stagger_hidden'); }, i * 95);
+                setTimeout(function() { c.classList.remove('pkg_stagger_hidden'); }, i * 60);
               });
               obs.disconnect();
             }
           });
-        }, { threshold: 0.15 });
+        }, { threshold: 0.06 });
         obs.observe(pkgCards[0]);
       }
     })();
@@ -9158,12 +9158,12 @@
           wash.style.transform = 'translate(calc(-50% + ' + dx + 'px), calc(-50% + ' + dy + 'px))';
         }
         heroEls.forEach(function(el, idx) {
-          var delay = 0.08 + idx * 0.09;
-          var p = evalSpring(Math.max(0, t - delay), 280, 22);
-          el.style.transform = 'translate3d(0,' + ((1 - p) * 28) + 'px,0)';
-          el.style.opacity = Math.min(1, Math.max(0, (t - delay) / 0.32));
+          var delay = 0.04 + idx * 0.055;
+          var p = evalSpring(Math.max(0, t - delay), 340, 24);
+          el.style.transform = 'translate3d(0,' + ((1 - p) * 24) + 'px,0)';
+          el.style.opacity = Math.min(1, Math.max(0, (t - delay) / 0.2));
         });
-        if (t < 2.4) {
+        if (t < 1.45) {
           requestAnimationFrame(animateOpening);
         } else {
           heroEls.forEach(function(el) { el.style.transform = ''; el.style.opacity = '1'; });
@@ -9258,7 +9258,7 @@
               secObs.unobserve(e.target);
             }
           });
-        }, { threshold: 0.08 });
+        }, { threshold: 0.04 });
         sections.forEach(function(sec) { secObs.observe(sec); });
       }
     })();

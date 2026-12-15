@@ -8,7 +8,9 @@
   <!-- Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Syne:wght@600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/syne/v24/8vIS7w4qzmVxsWxjBZRjr0FKM_24vg6jTY8.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbY2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8SKtTOlOV.woff2">
+  <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Syne:wght@600;700;800;900&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
 
   <!-- Core Libraries -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
@@ -5868,6 +5870,18 @@
       .hero_refract_pane { height: 92%; border-radius: 24px; }
       .section_container { padding-top: 64px !important; padding-bottom: 64px !important; }
     }
+    .wordmark_zero {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 800;
+      font-size: 0.94em;
+      letter-spacing: 0;
+      font-variant-numeric: slashed-zero;
+      font-feature-settings: "zero" 1;
+      display: inline;
+      line-height: inherit;
+      vertical-align: baseline;
+      -webkit-text-fill-color: inherit;
+    }
   </style>
 </head>
 <body>
@@ -5893,7 +5907,7 @@
       <div class="loader_bar_track">
         <div id="loader_bar_fill" class="loader_bar_fill"></div>
       </div>
-      <div class="loader-logo">0xleetv<span class="loader-logo-studio">Studio</span></div>
+      <div class="loader-logo"><span class="wordmark_zero">0</span>xleetv<span class="loader-logo-studio">Studio</span></div>
       <div class="loader-sub">CREATIVE LAB · DIGITAL BRANDING</div>
     </div>
   </div>
@@ -5909,7 +5923,7 @@
     <nav class="navbar_pill">
       <a href="#" class="brand_logo_link" onclick="event.preventDefault(); switchStudioView('overview')">
         <span class="cobalt_beacon"></span>
-        <span class="brand_wordmark">0xleetv</span>
+        <span class="brand_wordmark"><span class="wordmark_zero">0</span>xleetv</span>
       </a>
 
       <ul class="nav_links">
@@ -5937,7 +5951,7 @@
       <div class="mobile_drawer_header">
         <div class="brand_logo_link" style="margin-right: 0;" onclick="switchStudioView('overview'); toggleMobileMenu();">
           <span class="cobalt_beacon"></span>
-          <span class="brand_wordmark">0xleetv</span>
+          <span class="brand_wordmark"><span class="wordmark_zero">0</span>xleetv</span>
         </div>
         <button type="button" class="mobile_drawer_close" onclick="toggleMobileMenu()" aria-label="Close Navigation Menu">&times;</button>
       </div>
@@ -6235,7 +6249,7 @@
               </div>
               <div class="mini_browser_stage" id="mini_browser_stage">
                 <div class="mini_site_navbar">
-                  <span class="mini_site_logo">0xleetv</span>
+                  <span class="mini_site_logo"><span class="wordmark_zero">0</span>xleetv</span>
                   <div class="mini_site_links">
                     <span class="mini_site_dot"></span>
                     <span class="mini_site_dot"></span>
@@ -7235,7 +7249,7 @@
 
     <!-- Footer -->
     <footer class="studio_footer">
-      <div class="footer_brand">0xleetv Studio</div>
+      <div class="footer_brand"><span class="wordmark_zero">0</span>xleetv Studio</div>
       <p class="footer_copy">
         0xleetv Studio. Designed by Adeniyi Segun Kolawole. All rights reserved 2026.
       </p>

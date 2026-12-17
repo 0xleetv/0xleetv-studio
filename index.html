@@ -5898,6 +5898,59 @@
     .work_card:hover {
       transform: none; /* GSAP owns the 4px hover lift */
     }
+
+    /* ============================================================
+       GSAP REBUILD PASS 5: ASYMMETRIC EDITORIAL LAYOUT ARCHITECTURE
+       ============================================================ */
+    @media (min-width: 980px) {
+      /* About: Asymmetric 1.25fr / 0.75fr editorial split */
+      .about_glass_panel {
+        display: grid !important;
+        grid-template-columns: 1.25fr 0.75fr !important;
+        gap: 40px !important;
+        align-items: start !important;
+      }
+      .studio_philosophy_card {
+        margin-top: 32px !important;
+      }
+
+      /* Capabilities: 12-col asymmetric bento rhythm (7/5 then 5/7) */
+      .showcase_grid {
+        display: grid !important;
+        grid-template-columns: repeat(12, 1fr) !important;
+        gap: 24px !important;
+      }
+      .showcase_grid > .showcase_card:nth-child(1) { grid-column: span 7; }
+      .showcase_grid > .showcase_card:nth-child(2) { grid-column: span 5; }
+      .showcase_grid > .showcase_card:nth-child(3) { grid-column: span 5; }
+      .showcase_grid > .showcase_card:nth-child(4) { grid-column: span 7; }
+
+      /* Packages: Varied column rhythm (1.12 / 0.92 / 0.92 / 1.12) + editorial offset */
+      .pricing_grid {
+        grid-template-columns: 1.12fr 0.92fr 0.92fr 1.12fr !important;
+        align-items: start !important;
+      }
+      .pricing_grid > .pricing_card:nth-child(2),
+      .pricing_grid > .pricing_card:nth-child(3) {
+        margin-top: 22px;
+      }
+
+      /* Consultation: Asymmetric 0.78fr / 1.22fr split */
+      #consultation {
+        display: grid !important;
+        grid-template-columns: 0.78fr 1.22fr !important;
+        gap: 44px !important;
+        align-items: start !important;
+      }
+      #consultation .section_header {
+        text-align: left !important;
+        margin-bottom: 0 !important;
+        padding-top: 16px;
+      }
+      #consultation .section_subtitle {
+        margin-left: 0 !important;
+      }
+    }
   </style>
 </head>
 <body>

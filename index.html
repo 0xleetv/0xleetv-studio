@@ -9636,7 +9636,7 @@
       }
 
       // 2. GSAP quickTo glass panel tilt capped at 6 degrees + pointer glow trace
-      document.querySelectorAll('.about_glass_panel, .form_outer_card, .motion_reel_panel, .hero_refract_pane').forEach(function(panel) {
+      document.querySelectorAll('.about_glass_panel, .form_outer_card, .motion_reel_panel').forEach(function(panel) {
         gsap.set(panel, { transformPerspective: 1100 });
         var rotXTo = gsap.quickTo(panel, 'rotationX', { duration: 0.35, ease: 'power3.out' });
         var rotYTo = gsap.quickTo(panel, 'rotationY', { duration: 0.35, ease: 'power3.out' });

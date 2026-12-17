@@ -5879,6 +5879,25 @@
       vertical-align: baseline;
       -webkit-text-fill-color: inherit;
     }
+
+    /* ============================================================
+       GSAP REBUILD PASS 4: SELECTIVE BLUR & CLEAN RGBA SURFACES
+       ============================================================ */
+    /* Backdrop blur ONLY on nav, hero panel, and one hero panel per section */
+    .showcase_card,
+    .pricing_card,
+    .work_card,
+    .studio_philosophy_card,
+    .hallmark_pill_badge {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      background: rgba(13, 21, 38, 0.84) !important;
+    }
+    .showcase_card:hover,
+    .pricing_card:hover,
+    .work_card:hover {
+      transform: none; /* GSAP owns the 4px hover lift */
+    }
   </style>
 </head>
 <body>
@@ -9457,6 +9476,58 @@
             scrollTo: { y: target, offsetY: 96 },
             ease: 'power3.inOut'
           });
+        });
+      });
+    });
+  </script>
+  <script id="gsap_glass_interactions">
+    window.addEventListener('DOMContentLoaded', function() {
+      if (!window.gsap) return;
+      var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var isMobile = window.matchMedia('(max-width: 768px)').matches;
+      if (reduced || isMobile) return;
+
+      // 1. GSAP quickTo pointer glow across the page
+      var light = document.getElementById('signature_cursor_light');
+      if (light) {
+        var qx = gsap.quickTo(light, 'x', { duration: 0.35, ease: 'power3.out' });
+        var qy = gsap.quickTo(light, 'y', { duration: 0.35, ease: 'power3.out' });
+        window.addEventListener('pointermove', function(e) {
+          qx(e.clientX - 260);
+          qy(e.clientY - 260);
+        }, { passive: true });
+      }
+
+      // 2. GSAP quickTo glass panel tilt capped at 6 degrees + pointer glow trace
+      document.querySelectorAll('.about_glass_panel, .form_outer_card, .motion_reel_panel, .hero_refract_pane').forEach(function(panel) {
+        gsap.set(panel, { transformPerspective: 1100 });
+        var rotXTo = gsap.quickTo(panel, 'rotationX', { duration: 0.35, ease: 'power3.out' });
+        var rotYTo = gsap.quickTo(panel, 'rotationY', { duration: 0.35, ease: 'power3.out' });
+
+        panel.addEventListener('pointermove', function(e) {
+          var r = panel.getBoundingClientRect();
+          var nx = ((e.clientX - r.left) / r.width) * 2 - 1;
+          var ny = ((e.clientY - r.top) / r.height) * 2 - 1;
+          rotYTo(Math.max(-6, Math.min(6, nx * 6)));
+          rotXTo(Math.max(-6, Math.min(6, -ny * 6)));
+          panel.style.setProperty('--mx', (((nx + 1) / 2) * 100).toFixed(1) + '%');
+          panel.style.setProperty('--my', (((ny + 1) / 2) * 100).toFixed(1) + '%');
+          panel.style.setProperty('--sheen-o', '0.9');
+        });
+        panel.addEventListener('pointerleave', function() {
+          rotXTo(0);
+          rotYTo(0);
+          panel.style.setProperty('--sheen-o', '0.4');
+        });
+      });
+
+      // 3. GSAP 4px hover lift on cards
+      document.querySelectorAll('.showcase_card, .pricing_card, .work_card').forEach(function(card) {
+        card.addEventListener('mouseenter', function() {
+          gsap.to(card, { y: -4, duration: 0.28, ease: 'power2.out', overwrite: 'auto' });
+        });
+        card.addEventListener('mouseleave', function() {
+          gsap.to(card, { y: 0, duration: 0.35, ease: 'power3.out', overwrite: 'auto' });
         });
       });
     });

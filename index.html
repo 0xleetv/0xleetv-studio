@@ -12,10 +12,10 @@
   <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbY2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8SKtTOlOV.woff2">
   <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Syne:wght@600;700;800;900&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
 
-  <!-- Core Libraries -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <!-- Local 0xleetv/gsap Fork (zero CDN at runtime) -->
+  <script src="./vendor/gsap/gsap.min.js" defer></script>
+  <script src="./vendor/gsap/ScrollTrigger.min.js" defer></script>
+  <script src="./vendor/gsap/ScrollToPlugin.min.js" defer></script>
 
   <style>
     /* Reset and High Contrast Palette Tokens */
@@ -5723,12 +5723,10 @@
     .showcase_card.rippling .cap_ripple_ring.outer {
       animation: capRippleOuter 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
-    @keyframes capRippleInner {
-      0% { opacity: 0.9; transform: scale(0.92); }
+    
       100% { opacity: 0; transform: scale(1.07); }
     }
-    @keyframes capRippleOuter {
-      0% { opacity: 0.65; transform: scale(0.86); }
+    
       100% { opacity: 0; transform: scale(1.13); }
     }
 
@@ -5751,8 +5749,7 @@
       pointer-events: none;
       animation: openingCurtainLift 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.04s forwards;
     }
-    @keyframes openingCurtainLift {
-      0% { opacity: 1; }
+    
       100% { opacity: 0; visibility: hidden; }
     }
 
@@ -5898,8 +5895,7 @@
   <!-- Signature Moment: D3 Motion Pro follow (900/50) Cursor Light -->
   <div id="signature_cursor_light" aria-hidden="true"></div>
 
-  <!-- Opening Black-to-Glow Reveal Curtain -->
-  <div id="opening_black_curtain" aria-hidden="true"></div>
+
 
   <!-- Cinematic Agency Intro Preloader (Aligned to Reel Scene 01) -->
   <div id="studio_preloader" class="studio_preloader" aria-hidden="true">
@@ -5913,7 +5909,7 @@
   </div>
 
   <!-- WebGL Three.js Exploded View LEETV Kinetic Engine Canvas -->
-  <canvas id="canvas_webgl"></canvas>
+  <!-- canvas_webgl removed: GSAP owns all motion -->
 
   <!-- Ambient Light Overlay -->
   <div class="ambient_overlay"></div>
@@ -8549,7 +8545,7 @@
     });
 
     /* Cinematic Agency Preloader Sequence */
-    (function initPreloader() {
+    (function initPreloader() { return; // Handled by GSAP Opening timeline
       const preloader = document.getElementById('studio_preloader');
       const barFill = document.getElementById('loader_bar_fill');
       if (!preloader) return;
@@ -9107,7 +9103,7 @@
       // Package stagger reveal on scroll into #packages
       var pkgCards = document.querySelectorAll('#packages .pricing_card');
       if ('IntersectionObserver' in window && pkgCards.length) {
-        pkgCards.forEach(function(c) { c.classList.add('pkg_stagger_hidden'); });
+        // Removed: GSAP ScrollTrigger owns package stagger
         var obs = new IntersectionObserver(function(entries) {
           entries.forEach(function(entry) {
             if (entry.isIntersecting) {
@@ -9164,7 +9160,7 @@
           el.style.opacity = Math.min(1, Math.max(0, (t - delay) / 0.2));
         });
         if (t < 1.45) {
-          requestAnimationFrame(animateOpening);
+          // Removed: GSAP owns opening motion
         } else {
           heroEls.forEach(function(el) { el.style.transform = ''; el.style.opacity = '1'; });
           // Keep gentle deterministic glow drift
@@ -9177,7 +9173,7 @@
           })(now);
         }
       }
-      requestAnimationFrame(animateOpening);
+      // Removed: GSAP owns opening motion
 
       // Scene 02: Refractive Glass Panels (pointer-driven specular sheen + subtle 3D tilt)
       document.querySelectorAll('.about_glass_panel, .form_outer_card, .motion_reel_panel').forEach(function(panel) {
@@ -9242,15 +9238,15 @@
             y += vy * h;
           }
           light.style.transform = 'translate3d(' + (x - 260).toFixed(1) + 'px,' + (y - 260).toFixed(1) + 'px,0)';
-          requestAnimationFrame(stepLight);
+          // Removed: GSAP quickTo owns pointer light
         }
-        requestAnimationFrame(stepLight);
+        // Removed: GSAP quickTo owns pointer light
       }
 
       // Settle entrance on every major section
       var sections = document.querySelectorAll('#about, #capabilities, #showcase, #packages, #consultation');
       if ('IntersectionObserver' in window) {
-        sections.forEach(function(sec) { sec.classList.add('d3_settle_section'); });
+        // Removed: GSAP ScrollTrigger owns section reveals
         var secObs = new IntersectionObserver(function(entries) {
           entries.forEach(function(e) {
             if (e.isIntersecting) {
@@ -9262,6 +9258,14 @@
         sections.forEach(function(sec) { secObs.observe(sec); });
       }
     })();
+  </script>
+  <script id="gsap_foundation">
+    window.addEventListener('DOMContentLoaded', function() {
+      if (window.gsap && window.ScrollTrigger && window.ScrollToPlugin) {
+        gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
+        window.__GSAP_READY__ = true;
+      }
+    });
   </script>
 </body>
 </html>

@@ -9267,6 +9267,67 @@
       }
     });
   </script>
+  <script id="gsap_opening">
+    window.addEventListener('DOMContentLoaded', function() {
+      if (!window.gsap) return;
+      var preloader = document.getElementById('studio_preloader');
+      var barFill = document.getElementById('loader_bar_fill');
+      var logo = preloader ? preloader.querySelector('.loader-logo') : null;
+      var sub = preloader ? preloader.querySelector('.loader-sub') : null;
+      var heroEls = document.querySelectorAll('#hero_opening .hero_eyebrow, #hero_opening .hero_title, #hero_opening .hero_subtitle, #hero_opening .hero_actions');
+      var beam = document.getElementById('hero_signal_beam');
+      var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (!preloader) return;
+
+      if (reduced) {
+        if (barFill) barFill.style.width = '100%';
+        gsap.to(preloader, {
+          opacity: 0,
+          duration: 0.35,
+          delay: 0.25,
+          onComplete: function() { preloader.style.display = 'none'; }
+        });
+        return;
+      }
+
+      gsap.set(preloader, { clipPath: 'inset(0% 0% 0% 0%)' });
+      if (barFill) gsap.set(barFill, { width: '100%', scaleX: 0, transformOrigin: 'left center' });
+      if (logo) gsap.set(logo, { opacity: 0, y: 14, scale: 0.97 });
+      if (sub) gsap.set(sub, { opacity: 0, y: 8 });
+      if (heroEls.length) gsap.set(heroEls, { opacity: 0, y: 24 });
+      if (beam) gsap.set(beam, { width: 280, scaleX: 0, opacity: 0, transformOrigin: 'center center' });
+
+      // Single GSAP Opening Timeline (< 1.2s total)
+      var tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+      if (barFill) tl.to(barFill, { scaleX: 1, duration: 0.30 }, 0);
+      if (logo) tl.to(logo, { opacity: 1, y: 0, scale: 1, duration: 0.28 }, 0.08);
+      if (sub) tl.to(sub, { opacity: 1, y: 0, duration: 0.22 }, 0.16);
+
+      // Clip-path wipe lift of splash
+      tl.to(preloader, {
+        clipPath: 'inset(0% 0% 100% 0%)',
+        duration: 0.40,
+        ease: 'power3.inOut',
+        onComplete: function() {
+          preloader.style.display = 'none';
+          preloader.style.pointerEvents = 'none';
+        }
+      }, 0.46);
+
+      // Hero copy staggers in as splash clears (total < 1.18s)
+      if (beam) tl.to(beam, { scaleX: 1, opacity: 1, duration: 0.30 }, 0.72);
+      if (heroEls.length) {
+        tl.to(heroEls, {
+          opacity: 1,
+          y: 0,
+          duration: 0.34,
+          stagger: 0.055,
+          clearProps: 'transform'
+        }, 0.76);
+      }
+    });
+  </script>
 </body>
 </html>
 <script async id="netlify-rum-container" src="/.netlify/scripts/rum" data-netlify-rum-site-id="4efc6991-6aec-4629-abcd-f49a5a4b4a8e" data-netlify-deploy-branch="" data-netlify-deploy-context="production" data-netlify-cwv-token="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaXRlX2lkIjoiNGVmYzY5OTEtNmFlYy00NjI5LWFiY2QtZjQ5YTVhNGI0YThlIiwiYWNjb3VudF9pZCI6IjZhYTZiZjc4YWViZDgzZjQzOWQ2NzMxMSIsImRlcGxveV9pZCI6IjZhZDg4ZTc3OGQzYTgwZTQxYjNjMjUzYiIsImlzcyI6Im5ldGxpZnkifQ.bQ1NNbDyFFo7oyb3LArhq-M4IyWIhoimQ-ScNXqb-3A"></script>

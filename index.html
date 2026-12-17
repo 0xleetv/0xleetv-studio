@@ -6,13 +6,9 @@
   <title>0xleetv Studio | 0xleetv Creative Lab</title>
   
   <!-- Typography -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="font" type="font/woff2" crossorigin href="./vendor/fonts/syne-800.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="./vendor/fonts/syne-800.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="./vendor/fonts/jetbrains-mono-800.woff2">
-  <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Syne:wght@600;700;800;900&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
-
-  <!-- Local 0xleetv/gsap Fork (zero CDN at runtime) -->
+<!-- Local 0xleetv/gsap Fork (zero CDN at runtime) -->
   <script src="./vendor/gsap/gsap.min.js" defer></script>
   <script src="./vendor/gsap/ScrollTrigger.min.js" defer></script>
   <script src="./vendor/gsap/ScrollToPlugin.min.js" defer></script>
@@ -5965,6 +5961,49 @@
         margin-left: 0 !important;
       }
     }
+
+    /* GSAP Fix Pass 2: Hero Glass Panel Mascot Orb */
+    .hero_mascot_anchor {
+      position: absolute;
+      top: 34px;
+      right: 42px;
+      width: 112px;
+      height: 112px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+    .hero_mascot_halo {
+      position: absolute;
+      inset: -12px;
+      border-radius: 36px;
+      border: 1.5px solid rgba(59, 130, 246, 0.45);
+      box-shadow: 0 0 36px rgba(37, 99, 235, 0.35);
+    }
+    .hero_mascot_orb {
+      position: relative;
+      width: 84px;
+      height: 84px;
+      border-radius: 24px;
+      background: linear-gradient(145deg, #1e3a8a 0%, #0f172a 68%, #09090b 100%);
+      border: 2px solid rgba(96, 165, 250, 0.85);
+      box-shadow: 0 18px 48px rgba(37, 99, 235, 0.55), inset 0 2px 14px rgba(96, 165, 250, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+    .hero_mascot_eye {
+      width: 11px;
+      height: 20px;
+      border-radius: 9999px;
+      background: #ffffff;
+      box-shadow: 0 0 16px rgba(96, 165, 250, 0.95);
+    }
+    @media (max-width: 768px) {
+      .hero_mascot_anchor { display: none; }
+    }
   </style>
 </head>
 <body>
@@ -6104,7 +6143,15 @@
       <!-- Refined Hero Section (Impact Pass: Black-to-Glow Opening + Refracted LEE Letters behind Glass) -->
       <section class="hero_section" id="hero_opening">
       <div class="hero_lee_backdrop" aria-hidden="true">LEE</div>
-      <div class="hero_refract_pane" aria-hidden="true"></div>
+      <div class="hero_refract_pane" aria-hidden="true">
+        <div class="hero_mascot_anchor" id="hero_mascot_anchor">
+          <div class="hero_mascot_halo"></div>
+          <div class="gsap_mascot_orb hero_mascot_orb">
+            <span class="hero_mascot_eye"></span>
+            <span class="hero_mascot_eye"></span>
+          </div>
+        </div>
+      </div>
       <div class="hero_opening_wash" aria-hidden="true"></div>
       <div class="hero_signal_beam" id="hero_signal_beam" aria-hidden="true"></div>
       <div class="hero_eyebrow">
@@ -9620,6 +9667,45 @@
           gsap.to(card, { y: 0, duration: 0.35, ease: 'power3.out', overwrite: 'auto' });
         });
       });
+    });
+  </script>
+  <script id="gsap_hero_mascot">
+    window.addEventListener('DOMContentLoaded', function() {
+      if (!window.gsap) return;
+      var orb = document.querySelector('.hero_mascot_orb');
+      var halo = document.querySelector('.hero_mascot_halo');
+      var eyes = document.querySelectorAll('.hero_mascot_eye');
+      if (!orb) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      gsap.to(orb, {
+        y: -8,
+        rotation: 4,
+        duration: 2.1,
+        repeat: -1,
+        yoyo: true,
+        ease: 'sine.inOut'
+      });
+      if (halo) {
+        gsap.to(halo, {
+          scale: 1.09,
+          opacity: 0.78,
+          duration: 2.1,
+          repeat: -1,
+          yoyo: true,
+          ease: 'sine.inOut'
+        });
+      }
+      if (eyes.length) {
+        gsap.to(eyes, {
+          scaleY: 0.25,
+          duration: 0.14,
+          repeat: -1,
+          repeatDelay: 3.2,
+          yoyo: true,
+          ease: 'power2.inOut'
+        });
+      }
     });
   </script>
 </body>

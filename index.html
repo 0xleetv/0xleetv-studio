@@ -8,8 +8,8 @@
   <!-- Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/syne/v24/8vIS7w4qzmVxsWxjBZRjr0FKM_24vg6jTY8.woff2">
-  <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbY2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8SKtTOlOV.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="./vendor/fonts/syne-800.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="./vendor/fonts/jetbrains-mono-800.woff2">
   <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Syne:wght@600;700;800;900&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
 
   <!-- Local 0xleetv/gsap Fork (zero CDN at runtime) -->
@@ -18,6 +18,20 @@
   <script src="./vendor/gsap/ScrollToPlugin.min.js" defer></script>
 
   <style>
+    @font-face {
+      font-family: 'Syne';
+      font-style: normal;
+      font-weight: 800;
+      font-display: swap;
+      src: url('./vendor/fonts/syne-800.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'JetBrains Mono';
+      font-style: normal;
+      font-weight: 800;
+      font-display: swap;
+      src: url('./vendor/fonts/jetbrains-mono-800.woff2') format('woff2');
+    }
     /* Reset and High Contrast Palette Tokens */
     *, *::before, *::after {
       box-sizing: border-box;
@@ -8060,6 +8074,29 @@
 
     /* Production Three.js Mini Viewport: Card 1 Metallic Chrome Character Bust */
     function initCardMascot() {
+      const c = document.getElementById('card_canvas_mascot');
+      if (!c || !c.parentElement) return;
+      const host = c.parentElement;
+      c.style.display = 'none';
+      if (host.querySelector('.gsap_mascot_stage')) return;
+      const stage = document.createElement('div');
+      stage.className = 'gsap_mascot_stage';
+      stage.style.cssText = 'position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;';
+      stage.innerHTML = '<div class="gsap_mascot_orb" style="width:92px;height:92px;border-radius:26px;background:linear-gradient(145deg,#1e3a8a 0%,#0f172a 68%,#09090b 100%);border:2px solid rgba(59,130,246,0.78);box-shadow:0 16px 44px rgba(37,99,235,0.45),inset 0 2px 14px rgba(96,165,250,0.35);display:flex;align-items:center;justify-content:center;gap:14px;"><span style="width:12px;height:20px;border-radius:9999px;background:#fff;box-shadow:0 0 14px rgba(96,165,250,0.9);"></span><span style="width:12px;height:20px;border-radius:9999px;background:#fff;box-shadow:0 0 14px rgba(96,165,250,0.9);"></span></div>';
+      host.appendChild(stage);
+      if (window.gsap && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        gsap.to(stage.querySelector('.gsap_mascot_orb'), {
+          y: -6,
+          rotation: 3,
+          duration: 2.2,
+          repeat: -1,
+          yoyo: true,
+          ease: 'sine.inOut'
+        });
+      }
+      return;
+    }
+    function _unusedLegacyThreeMascot() {
       const c = document.getElementById('canvas_card_mascot');
       if (!c) return;
 

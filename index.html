@@ -6143,6 +6143,84 @@
         padding-top: 28px !important;
       }
     }
+
+    /* ============================================================
+       OPENING REBUILD FINAL PASS 2: 0XLEETV 3D SLAB BACKGROUND
+       ============================================================ */
+    .op_char {
+      display: inline-block;
+      will-change: transform, opacity;
+    }
+
+    .bg_slab_stage {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1100px;
+    }
+
+    .bg_slab_stars {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.9;
+    }
+
+    .bg_slab_glass {
+      position: relative;
+      width: min(1140px, 92vw);
+      height: min(460px, 56vh);
+      border-radius: 36px;
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.24) 0%, rgba(4, 7, 15, 0.36) 100%);
+      border: 1px solid rgba(59, 130, 246, 0.14);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-style: preserve-3d;
+      will-change: transform, opacity;
+    }
+
+    .bg_slab_word {
+      display: inline-flex;
+      align-items: baseline;
+      gap: clamp(4px, 1.1vw, 16px);
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(3.4rem, 13vw, 11.5rem);
+      letter-spacing: -0.04em;
+      line-height: 0.9;
+      user-select: none;
+    }
+
+    .slab_letter {
+      display: inline-block;
+      color: rgba(15, 23, 42, 0.88);
+      -webkit-text-stroke: 1.4px rgba(59, 130, 246, 0.34);
+      text-shadow:
+        0 2px 0 rgba(30, 58, 138, 0.55),
+        0 4px 0 rgba(15, 23, 42, 0.72),
+        0 6px 0 rgba(9, 13, 24, 0.85),
+        0 18px 42px rgba(37, 99, 235, 0.22);
+      will-change: transform, opacity;
+    }
+
+    @media (max-width: 768px) {
+      .bg_slab_glass {
+        width: 94vw;
+        height: 44vh;
+        border-radius: 24px;
+      }
+      .bg_slab_word {
+        font-size: clamp(2.8rem, 14vw, 4.4rem);
+      }
+    }
   </style>
 </head>
 <body>
@@ -6167,13 +6245,40 @@
       <div class="loader_bar_track">
         <div id="loader_bar_fill" class="loader_bar_fill"></div>
       </div>
-      <div class="loader-logo"><span class="wordmark_zero">0</span>xleetv<span class="loader-logo-studio">Studio</span></div>
+      <div class="loader-logo"><span class="op_char wordmark_zero">0</span><span class="op_char">x</span><span class="op_char">l</span><span class="op_char">e</span><span class="op_char">e</span><span class="op_char">t</span><span class="op_char">v</span><span class="loader-logo-studio">Studio</span></div>
       <div class="loader-sub">CREATIVE LAB · DIGITAL BRANDING</div>
     </div>
   </div>
 
   <!-- WebGL Three.js Exploded View LEETV Kinetic Engine Canvas -->
   <!-- canvas_webgl removed: GSAP owns all motion -->
+  <!-- Restored & Grown 0XLEETV 3D Slab Background Layer (GSAP-native CSS 3D + SVG, zero Three.js) -->
+  <div id="bg_slab_0xleetv" class="bg_slab_stage" aria-hidden="true">
+    <svg class="bg_slab_stars" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none">
+      <circle cx="140" cy="180" r="1.2" fill="#93c5fd" opacity="0.35"/>
+      <circle cx="320" cy="110" r="1" fill="#e2e8f0" opacity="0.28"/>
+      <circle cx="540" cy="240" r="1.4" fill="#60a5fa" opacity="0.3"/>
+      <circle cx="880" cy="140" r="1.1" fill="#e2e8f0" opacity="0.25"/>
+      <circle cx="1120" cy="210" r="1.3" fill="#93c5fd" opacity="0.34"/>
+      <circle cx="1290" cy="120" r="1" fill="#e2e8f0" opacity="0.26"/>
+      <circle cx="210" cy="640" r="1.3" fill="#60a5fa" opacity="0.28"/>
+      <circle cx="480" cy="740" r="1" fill="#e2e8f0" opacity="0.22"/>
+      <circle cx="960" cy="710" r="1.4" fill="#93c5fd" opacity="0.3"/>
+      <circle cx="1240" cy="620" r="1.1" fill="#e2e8f0" opacity="0.24"/>
+      <ellipse class="bg_slab_orbit" cx="720" cy="450" rx="560" ry="170" stroke="#3b82f6" stroke-opacity="0.26" stroke-width="1.2" transform="rotate(-11 720 450)"/>
+    </svg>
+    <div class="bg_slab_glass" id="bg_slab_glass">
+      <div class="bg_slab_word" id="bg_slab_word">
+        <span class="slab_letter wordmark_zero">0</span>
+        <span class="slab_letter">X</span>
+        <span class="slab_letter">L</span>
+        <span class="slab_letter">E</span>
+        <span class="slab_letter">E</span>
+        <span class="slab_letter">T</span>
+        <span class="slab_letter">V</span>
+      </div>
+    </div>
+  </div>
 
   <!-- Ambient Light Overlay -->
   <div class="ambient_overlay"></div>
@@ -6282,11 +6387,6 @@
       <!-- Rebuilt Opening Hero Composition -->
       <section class="hero_section hero_rebuilt" id="hero_opening">
         <div class="hero_opening_wash" aria-hidden="true"></div>
-
-        <!-- Kinetic Scroll-Scrubbed Wordmark Ribbon -->
-        <div class="hero_kinetic_ribbon" id="hero_kinetic_wordmark" aria-hidden="true">
-          <span class="hk_glyph wordmark_zero">0</span><span class="hk_glyph">x</span><span class="hk_glyph">l</span><span class="hk_glyph">e</span><span class="hk_glyph">e</span><span class="hk_glyph">t</span><span class="hk_glyph">v</span>
-        </div>
 
         <div class="hero_eyebrow">
           <span>CREATIVE LAB · DIGITAL BRANDING</span>
@@ -9596,11 +9696,12 @@
       var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       var preloader = document.getElementById('studio_preloader');
       var barFill = document.getElementById('loader_bar_fill');
-      var logo = preloader ? preloader.querySelector('.loader-logo') : null;
+      var opChars = preloader ? preloader.querySelectorAll('.op_char') : [];
+      var opStudio = preloader ? preloader.querySelector('.loader-logo-studio') : null;
       var sub = preloader ? preloader.querySelector('.loader-sub') : null;
-      var heroEls = document.querySelectorAll('#hero_opening .hero_kinetic_ribbon, #hero_opening .hero_eyebrow, #hero_opening .hero_title, #hero_opening .hero_subtitle, #hero_opening .hero_actions, #hero_opening .hero_proof_strip');
+      var heroEls = document.querySelectorAll('#hero_opening .hero_eyebrow, #hero_opening .hero_title, #hero_opening .hero_subtitle, #hero_opening .hero_actions, #hero_opening .hero_proof_strip');
 
-      // 1. Continuous Splash -> Hero Opening Timeline (< 1.8s total)
+      // 1. Continuous Scene-01 Letter-by-Letter Opener -> Hero (< 1.85s total)
       if (preloader) {
         if (reduced) {
           if (barFill) barFill.style.width = '100%';
@@ -9613,58 +9714,93 @@
         } else {
           gsap.set(preloader, { clipPath: 'inset(0% 0% 0% 0%)' });
           if (barFill) gsap.set(barFill, { width: '100%', scaleX: 0, transformOrigin: 'left center' });
-          if (logo) gsap.set(logo, { opacity: 0, y: 12 });
+          if (opChars.length) gsap.set(opChars, { opacity: 0, y: 24 });
+          if (opStudio) gsap.set(opStudio, { opacity: 0, x: -10, y: 12 });
           if (sub) gsap.set(sub, { opacity: 0, y: 8 });
-          if (heroEls.length) gsap.set(heroEls, { opacity: 0.01, y: 20 });
+          if (heroEls.length) gsap.set(heroEls, { opacity: 0.01, y: 18 });
 
           var tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-          if (barFill) tl.to(barFill, { scaleX: 1, duration: 0.34 }, 0);
-          if (logo) tl.to(logo, { opacity: 1, y: 0, duration: 0.30 }, 0.08);
-          if (sub) tl.to(sub, { opacity: 1, y: 0, duration: 0.24 }, 0.18);
+          if (barFill) tl.to(barFill, { scaleX: 1, duration: 0.32 }, 0);
+          if (opChars.length) {
+            tl.to(opChars, { opacity: 1, y: 0, duration: 0.28, stagger: 0.05 }, 0.06);
+          }
+          if (opStudio) {
+            tl.to(opStudio, { opacity: 1, x: 0, y: 0, duration: 0.30 }, 0.44);
+          }
+          if (sub) tl.to(sub, { opacity: 1, y: 0, duration: 0.24 }, 0.56);
 
-          // Splash resolves continuously upward into hero (no hard cut)
+          // Continuous clip-path resolution into hero (no hard cut)
           tl.to(preloader, {
             clipPath: 'inset(0% 0% 100% 0%)',
-            opacity: 0.96,
             duration: 0.48,
             ease: 'power3.inOut',
             onComplete: function() {
               preloader.style.display = 'none';
               preloader.style.pointerEvents = 'none';
             }
-          }, 0.54);
+          }, 0.88);
 
           if (heroEls.length) {
             tl.to(heroEls, {
               opacity: 1,
               y: 0,
               duration: 0.42,
-              stagger: 0.06,
+              stagger: 0.055,
               clearProps: 'transform,opacity'
-            }, 0.84);
+            }, 1.16);
           }
         }
       }
 
-      // 2. Scroll-Scrubbed Kinetic 0xleetv Wordmark (subtle roll & scale tied to scroll)
-      if (!reduced && window.ScrollTrigger) {
-        var glyphs = document.querySelectorAll('#hero_kinetic_wordmark .hk_glyph');
-        if (glyphs.length) {
-          gsap.to(glyphs, {
-            rotationX: 18,
-            y: -14,
-            scale: 0.94,
-            opacity: 0.35,
-            stagger: 0.03,
+      // 2. Scroll-Scrubbed 0XLEETV 3D Slab Background (assembled at rest -> tilts & shrinks -> drifts into fragments)
+      var slabGlass = document.getElementById('bg_slab_glass');
+      var slabLetters = document.querySelectorAll('#bg_slab_word .slab_letter');
+      if (slabGlass && !reduced && window.ScrollTrigger) {
+        // Gentle idle float
+        gsap.to(slabGlass, { y: -8, duration: 3.4, repeat: -1, yoyo: true, ease: 'sine.inOut' });
+
+        // Phase 1: tilt, recede and shrink upward across upper scroll
+        gsap.to(slabGlass, {
+          rotationX: 16,
+          rotationY: -7,
+          scale: 0.78,
+          yPercent: -14,
+          opacity: 0.55,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '#view_overview',
+            start: 'top top',
+            end: '45% top',
+            scrub: 0.8
+          }
+        });
+
+        // Phase 2: letters gently break into drifting fragments deeper down
+        var drifts = [
+          { x: -46, y: -28, r: -8 },
+          { x: -24, y: 22, r: 6 },
+          { x: -12, y: -34, r: -5 },
+          { x: 6,   y: 26, r: 5 },
+          { x: 18,  y: -26, r: -6 },
+          { x: 32,  y: 24, r: 7 },
+          { x: 48,  y: -22, r: -8 }
+        ];
+        slabLetters.forEach(function(el, i) {
+          var d = drifts[i % drifts.length];
+          gsap.to(el, {
+            x: d.x,
+            y: d.y,
+            rotation: d.r,
+            opacity: 0.24,
             ease: 'none',
             scrollTrigger: {
-              trigger: '#hero_opening',
-              start: 'top top',
-              end: 'bottom top',
-              scrub: 0.7
+              trigger: '#view_overview',
+              start: '30% top',
+              end: 'bottom bottom',
+              scrub: 0.9
             }
           });
-        }
+        });
       }
 
       // 3. GSAP-Native Volumetric 3D Mascot Card Animation (float, pulse, hover parallax)
@@ -9673,15 +9809,9 @@
         var bust = mascotScene.querySelector('.mascot_bust_group');
         var ring = mascotScene.querySelector('.mascot_orbit_ring');
         var eyes = mascotScene.querySelectorAll('.mascot_eye_bar');
-        if (bust) {
-          gsap.to(bust, { y: -7, duration: 2.3, repeat: -1, yoyo: true, ease: 'sine.inOut' });
-        }
-        if (ring) {
-          gsap.to(ring, { opacity: 0.85, duration: 1.9, repeat: -1, yoyo: true, ease: 'sine.inOut' });
-        }
-        if (eyes.length) {
-          gsap.to(eyes, { scaleY: 0.25, transformOrigin: 'center center', duration: 0.14, repeat: -1, repeatDelay: 3.1, yoyo: true });
-        }
+        if (bust) gsap.to(bust, { y: -7, duration: 2.3, repeat: -1, yoyo: true, ease: 'sine.inOut' });
+        if (ring) gsap.to(ring, { opacity: 0.85, duration: 1.9, repeat: -1, yoyo: true, ease: 'sine.inOut' });
+        if (eyes.length) gsap.to(eyes, { scaleY: 0.25, transformOrigin: 'center center', duration: 0.14, repeat: -1, repeatDelay: 3.1, yoyo: true });
         var card = mascotScene.closest('.showcase_card');
         if (card && bust) {
           var px = gsap.quickTo(bust, 'x', { duration: 0.35, ease: 'power3.out' });

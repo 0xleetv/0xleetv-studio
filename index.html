@@ -9328,6 +9328,139 @@
       }
     });
   </script>
+  <script id="gsap_scroll_motion">
+    window.addEventListener('DOMContentLoaded', function() {
+      if (!window.gsap || !window.ScrollTrigger || !window.ScrollToPlugin) return;
+      var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var isMobile = window.matchMedia('(max-width: 768px)').matches;
+      var cardStagger = isMobile ? 0.04 : 0.08;
+
+      // 1. Section heading-first reveals + card stagger (transform & opacity only)
+      var sectionSpecs = [
+        { sec: '#about', heading: '.about_header_block', cards: '.hallmark_pill_badge, .studio_philosophy_card' },
+        { sec: '#capabilities', heading: '.section_header', cards: '.showcase_card' },
+        { sec: '#packages', heading: '.section_header', cards: '.pricing_card' },
+        { sec: '#consultation', heading: '.section_header', cards: '.form_outer_card' }
+      ];
+
+      sectionSpecs.forEach(function(spec) {
+        var secEl = document.querySelector(spec.sec);
+        if (!secEl) return;
+        var heading = secEl.querySelector(spec.heading);
+        var cards = secEl.querySelectorAll(spec.cards);
+
+        if (reduced) {
+          if (heading) {
+            gsap.from(heading, { opacity: 0, duration: 0.45, scrollTrigger: { trigger: secEl, start: 'top 86%', once: true } });
+          }
+          if (cards.length) {
+            gsap.from(cards, { opacity: 0, duration: 0.45, stagger: 0.04, scrollTrigger: { trigger: secEl, start: 'top 82%', once: true } });
+          }
+          return;
+        }
+
+        var tl = gsap.timeline({
+          scrollTrigger: { trigger: secEl, start: 'top 84%', once: true }
+        });
+        if (heading) {
+          tl.from(heading, { opacity: 0, y: 26, duration: 0.55, ease: 'power3.out', clearProps: 'transform' });
+        }
+        if (cards.length) {
+          tl.from(cards, {
+            opacity: 0,
+            y: 30,
+            duration: 0.55,
+            stagger: cardStagger,
+            ease: 'power3.out',
+            clearProps: 'transform'
+          }, heading ? '-=0.28' : 0);
+        }
+      });
+
+      // 2. Package turnaround numbers count up once on entry
+      document.querySelectorAll('#packages .tier_turnaround').forEach(function(el) {
+        var raw = el.textContent || '';
+        var m = raw.match(/(\d+)\s+to\s+(\d+)/i);
+        if (!m) return;
+        var a = parseInt(m[1], 10), b = parseInt(m[2], 10);
+        el.classList.add('tnum');
+        if (reduced) return;
+        var obj = { v1: 0, v2: 0 };
+        ScrollTrigger.create({
+          trigger: el,
+          start: 'top 88%',
+          once: true,
+          onEnter: function() {
+            gsap.to(obj, {
+              v1: a,
+              v2: b,
+              duration: 0.85,
+              ease: 'power2.out',
+              onUpdate: function() {
+                el.textContent = 'Turnaround: ' + Math.round(obj.v1) + ' to ' + Math.round(obj.v2) + ' days';
+              }
+            });
+          }
+        });
+      });
+
+      // 3. IO-gated video playback for Portfolio Motion Reel + Desktop Pin
+      var reelPanel = document.querySelector('.motion_reel_panel');
+      if (reelPanel) {
+        var reelVideos = reelPanel.querySelectorAll('video');
+        if ('IntersectionObserver' in window && reelVideos.length) {
+          var vObs = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+              var v = entry.target;
+              if (entry.isIntersecting) v.play().catch(function(){});
+              else v.pause();
+            });
+          }, { threshold: 0.2 });
+          reelVideos.forEach(function(v) { v.pause(); vObs.observe(v); });
+        }
+
+        // Pin reel on desktop (non-reduced motion) when Portfolio view is active
+        if (!reduced && !isMobile) {
+          var reelPinned = false;
+          var origSwitch = window.switchStudioView;
+          if (typeof origSwitch === 'function') {
+            window.switchStudioView = function(view, anchor) {
+              origSwitch.apply(this, arguments);
+              if (view === 'works' && !reelPinned) {
+                reelPinned = true;
+                setTimeout(function() {
+                  ScrollTrigger.create({
+                    trigger: reelPanel,
+                    start: 'top 96px',
+                    end: '+=420',
+                    pin: true,
+                    pinSpacing: true
+                  });
+                  ScrollTrigger.refresh();
+                }, 120);
+              }
+            };
+          }
+        }
+      }
+
+      // 4. Smooth ScrollToPlugin glide for all anchor nav links (no instant jumps)
+      document.querySelectorAll('a[href^="#"]').forEach(function(link) {
+        var href = link.getAttribute('href');
+        if (!href || href === '#' || href === '#portfolio' || href === '#selected-works') return;
+        link.addEventListener('click', function(e) {
+          var target = document.querySelector(href);
+          if (!target) return;
+          e.preventDefault();
+          gsap.to(window, {
+            duration: reduced ? 0.01 : 0.75,
+            scrollTo: { y: target, offsetY: 96 },
+            ease: 'power3.inOut'
+          });
+        });
+      });
+    });
+  </script>
 </body>
 </html>
 <script async id="netlify-rum-container" src="/.netlify/scripts/rum" data-netlify-rum-site-id="4efc6991-6aec-4629-abcd-f49a5a4b4a8e" data-netlify-deploy-branch="" data-netlify-deploy-context="production" data-netlify-cwv-token="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaXRlX2lkIjoiNGVmYzY5OTEtNmFlYy00NjI5LWFiY2QtZjQ5YTVhNGI0YThlIiwiYWNjb3VudF9pZCI6IjZhYTZiZjc4YWViZDgzZjQzOWQ2NzMxMSIsImRlcGxveV9pZCI6IjZhZDg4ZTc3OGQzYTgwZTQxYjNjMjUzYiIsImlzcyI6Im5ldGxpZnkifQ.bQ1NNbDyFFo7oyb3LArhq-M4IyWIhoimQ-ScNXqb-3A"></script>

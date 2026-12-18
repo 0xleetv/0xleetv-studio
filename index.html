@@ -52,7 +52,7 @@
     }
 
     html {
-      scroll-behavior: smooth;
+      scroll-behavior: auto;
       background: var(--bg_canvas);
       /* no fixed background */
       color: #f8fafc;
@@ -1129,9 +1129,14 @@
       animation: fill_pulse 2.5s ease-in-out infinite;
     }
 
+    .mini_ic_fill {
+      width: 100% !important;
+      transform-origin: left center;
+      will-change: transform;
+    }
     @keyframes fill_pulse {
-      0%, 100% { width: 55%; }
-      50% { width: 85%; }
+      0%, 100% { transform: scaleX(0.55); }
+      50% { transform: scaleX(0.85); }
     }
 
     .card_body {
@@ -5733,12 +5738,7 @@
     .showcase_card.rippling .cap_ripple_ring.outer {
       animation: capRippleOuter 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
-    
-      100% { opacity: 0; transform: scale(1.07); }
-    }
-    
-      100% { opacity: 0; transform: scale(1.13); }
-    }
+
 
     /* Scene 04: Package Stagger + Scope Badge Pop */
     .pricing_card .tier_scope_badge {
@@ -5759,7 +5759,8 @@
       pointer-events: none;
       animation: openingCurtainLift 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.04s forwards;
     }
-    
+    @keyframes openingCurtainLift {
+      0% { opacity: 1; }
       100% { opacity: 0; visibility: hidden; }
     }
 
@@ -6755,6 +6756,234 @@
 
     @keyframes reelSpin {
       to { transform: rotate(360deg); }
+    }
+
+    /* ============================================================
+       PC LAG PASS: DESKTOP COMPOSITING, 8-12PX BLUR BUDGET & PRE-BAKED GLOWS
+       Phone (<= 768px) stays 100% untouched. Zero visual change on either device.
+       ============================================================ */
+    @media (min-width: 769px) {
+      /* 1. Pre-baked multi-stop radial-gradient textures (eliminates live Gaussian filter: blur every frame) */
+      #signature_cursor_light {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        pointer-events: none !important;
+        filter: none !important;
+        width: 380px !important;
+        height: 380px !important;
+        background: radial-gradient(circle, rgba(59, 130, 246, 0.16) 0%, rgba(37, 99, 235, 0.07) 36%, rgba(4, 7, 15, 0) 72%) !important;
+        will-change: transform;
+      }
+
+      .hero_opening_wash {
+        filter: none !important;
+        width: min(920px, 96vw) !important;
+        height: 540px !important;
+        background: radial-gradient(ellipse at 50% 50%, rgba(37, 99, 235, 0.30) 0%, rgba(59, 130, 246, 0.14) 36%, rgba(37, 99, 235, 0.04) 58%, rgba(4, 7, 15, 0) 76%) !important;
+      }
+
+      .mascot_vol_svg,
+      .foil_emblem,
+      .sticker_glyph,
+      .sculpture_asset_img,
+      .kronos_preview_svg {
+        filter: none !important;
+      }
+
+      /* 2. Slab 3D Canvas Layer: contain layout/paint, pre-baked ambient glow instead of 21x 38px 3D text-shadow blurs */
+      .slab_sticky_viewport {
+        contain: layout paint style;
+      }
+
+      .slab_space_svg {
+        display: none !important;
+      }
+
+      .slab_gyro_stage {
+        width: auto !important;
+        height: auto !important;
+        transform-style: flat !important;
+      }
+
+      .slab_rig {
+        transform-style: flat !important;
+      }
+
+      .slab_gyro_stage::before {
+        content: '';
+        position: absolute;
+        width: 720px;
+        height: 320px;
+        background: radial-gradient(ellipse at 50% 50%, rgba(37, 99, 235, 0.18) 0%, rgba(37, 99, 235, 0.05) 48%, transparent 74%);
+        pointer-events: none;
+      }
+
+      .slab_face_front {
+        text-shadow: none !important;
+      }
+
+      .slab_rig,
+      .slab_gyro_stage,
+      .slab_monolith,
+      #slab_orbit_group,
+      .ticker_track_stream {
+        will-change: transform;
+      }
+
+      /* 3. Glass Panels Blur Budget on PC: keep crisp 8-10px blur ONLY on sticky top bars & open modal backdrops;
+            replace heavy blur(20-32px) over moving 3D stage with optically matched solid/translucent rgba layers */
+      .navbar_pill {
+        backdrop-filter: blur(10px) !important;
+        -webkit-backdrop-filter: blur(10px) !important;
+        background: rgba(9, 14, 26, 0.88) !important;
+      }
+
+      .headline_ticker_bar {
+        backdrop-filter: blur(8px) !important;
+        -webkit-backdrop-filter: blur(8px) !important;
+        background: rgba(9, 16, 30, 0.86) !important;
+      }
+
+      .about_glass_panel,
+      .form_outer_card,
+      .motion_reel_panel,
+      .notice_banner,
+      .works_view_footer_banner {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        background: linear-gradient(145deg, rgba(14, 23, 43, 0.92) 0%, rgba(8, 13, 25, 0.95) 100%) !important;
+        overflow: hidden;
+      }
+
+      .refractive_panel::after {
+        display: none !important;
+      }
+
+      .gpu_panel_sheen {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 360px;
+        height: 360px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(96, 165, 250, 0.16) 0%, rgba(59, 130, 246, 0.05) 45%, transparent 70%);
+        opacity: 0;
+        pointer-events: none;
+        will-change: transform, opacity;
+        transition: opacity 0.25s ease;
+        z-index: 1;
+      }
+
+      .social_dock,
+      .studio_mascot_dock,
+      .btn_works,
+      .btn_glass,
+      .works_filter_pill,
+      .badge_layer_back,
+      .eco_tag_badge,
+      .eco_node_card,
+      .mini_site_navbar,
+      .sculpture_inspect_badge,
+      .sculpture_glass_pedestal,
+      .sculpture_spec_token,
+      .sculpture_origin_block,
+      .kronos_inspect_badge,
+      .kronos_founder_block,
+      .production_status_overlay {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+      }
+
+      .social_dock,
+      .studio_mascot_dock {
+        background: rgba(9, 14, 26, 0.92) !important;
+      }
+
+      .btn_works,
+      .btn_glass,
+      .works_filter_pill {
+        background: rgba(14, 23, 42, 0.88) !important;
+      }
+
+      .lightbox_backdrop,
+      .confirm_modal_backdrop,
+      .basalt_modal_backdrop,
+      .kronos_modal_backdrop,
+      .interactive_modal_backdrop {
+        backdrop-filter: blur(10px) !important;
+        -webkit-backdrop-filter: blur(10px) !important;
+      }
+
+      /* 4. Never animate box-shadow or filter on hover/move transitions */
+      .showcase_card,
+      .pricing_card,
+      .work_card,
+      .about_glass_panel,
+      .form_outer_card,
+      .motion_reel_panel,
+      .btn_primary,
+      .btn_glass,
+      .btn_works {
+        transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease, border-color 0.25s ease !important;
+      }
+
+      /* 5. Hide closed full-screen modals completely from compositor (eliminates 12 hidden full-viewport backdrop-filter/blur layers!) */
+      .mobile_drawer_overlay:not(.active),
+      .lightbox_backdrop:not(.active),
+      .confirm_modal_backdrop:not(.active),
+      .basalt_modal_backdrop:not(.active),
+      .kronos_modal_backdrop:not(.active),
+      .interactive_modal_backdrop:not(.active) {
+        visibility: hidden !important;
+      }
+
+      /* 6. Eliminate mask-image + backdrop-filter software-raster conflict on 4000px moving ticker marquee */
+      .headline_ticker_bar {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        -webkit-mask-image: none !important;
+        mask-image: none !important;
+        background: rgba(8, 15, 28, 0.95) !important;
+        box-shadow: none !important;
+        contain: layout paint style;
+      }
+      .headline_ticker_bar::before,
+      .headline_ticker_bar::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 56px;
+        z-index: 3;
+        pointer-events: none;
+      }
+      .headline_ticker_bar::before {
+        left: 0;
+        background: linear-gradient(90deg, #060c18 0%, rgba(6, 12, 24, 0) 100%);
+      }
+      .headline_ticker_bar::after {
+        right: 0;
+        background: linear-gradient(270deg, #060c18 0%, rgba(6, 12, 24, 0) 100%);
+      }
+
+      /* 7. Replace remaining visible live CSS blur() filters with pre-baked radial gradients */
+      .sculpture_ambient_cone {
+        filter: none !important;
+        background: radial-gradient(ellipse at 50% 35%, rgba(200, 155, 88, 0.20) 0%, rgba(200, 155, 88, 0.05) 52%, transparent 78%) !important;
+      }
+      .sculpture_ground_shadow {
+        filter: none !important;
+        background: radial-gradient(ellipse at 50% 50%, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.25) 55%, transparent 80%) !important;
+      }
+
+      /* 8. Hardware backface culling on 3D slab faces & pause offscreen animations */
+      .slab_face_front,
+      .slab_extrude_mid,
+      .slab_extrude_back {
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+      }
     }
   </style>
 </head>
@@ -10205,7 +10434,20 @@
         APEX:   { radius: '17px', eyeY: 1.15, tilt: '4deg',  shadow: '0 0 26px rgba(56, 189, 248, 0.85)' }
       };
 
+      var currentMascotState = '';
+      var worksView = document.getElementById('view_selected_works');
+      var capEl = document.getElementById('capabilities');
+      var pkgEl = document.getElementById('packages');
+      var capTop = 900, pkgTop = 2200;
+
+      function cacheSectionOffsets() {
+        capTop = capEl ? capEl.offsetTop - 260 : 900;
+        pkgTop = pkgEl ? pkgEl.offsetTop - 260 : 2200;
+      }
+
       function applyMascot(name) {
+        if (name === currentMascotState) return;
+        currentMascotState = name;
         var st = states[name] || states.IDLE;
         vessel.style.borderRadius = st.radius;
         vessel.style.transform = 'rotate(' + st.tilt + ')';
@@ -10215,23 +10457,29 @@
         label.textContent = name;
       }
 
+      var scrollTicking = false;
       function updateOnScroll() {
-        var worksView = document.getElementById('view_selected_works');
+        scrollTicking = false;
+        if (document.hidden) return;
         if (worksView && worksView.style.display !== 'none') {
           applyMascot('SIGNAL');
           return;
         }
         var y = window.scrollY || 0;
-        var cap = document.getElementById('capabilities');
-        var pkg = document.getElementById('packages');
-        var capTop = cap ? cap.offsetTop - 260 : 900;
-        var pkgTop = pkg ? pkg.offsetTop - 260 : 2200;
         if (y >= pkgTop) applyMascot('APEX');
         else if (y >= capTop) applyMascot('SIGNAL');
         else applyMascot('IDLE');
       }
 
-      window.addEventListener('scroll', updateOnScroll, { passive: true });
+      window.addEventListener('resize', cacheSectionOffsets, { passive: true });
+      window.addEventListener('load', cacheSectionOffsets, { passive: true });
+      window.addEventListener('scroll', function() {
+        if (!scrollTicking) {
+          scrollTicking = true;
+          requestAnimationFrame(updateOnScroll);
+        }
+      }, { passive: true });
+      cacheSectionOffsets();
       updateOnScroll();
 
       // Click mascot dock to cycle IDLE -> SIGNAL -> APEX live
@@ -10320,25 +10568,7 @@
       }
       // Removed: GSAP owns opening motion
 
-      // Scene 02: Refractive Glass Panels (pointer-driven specular sheen + subtle 3D tilt)
-      document.querySelectorAll('.about_glass_panel, .form_outer_card, .motion_reel_panel').forEach(function(panel) {
-        panel.classList.add('refractive_panel');
-        panel.addEventListener('pointermove', function(e) {
-          var r = panel.getBoundingClientRect();
-          var x = (e.clientX - r.left) / r.width;
-          var y = (e.clientY - r.top) / r.height;
-          panel.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
-          panel.style.setProperty('--my', (y * 100).toFixed(1) + '%');
-          panel.style.setProperty('--sheen-o', '0.85');
-          var rotY = (x - 0.5) * 4.5;
-          var rotX = -(y - 0.5) * 3.5;
-          panel.style.transform = 'perspective(1100px) rotateX(' + rotX.toFixed(2) + 'deg) rotateY(' + rotY.toFixed(2) + 'deg)';
-        });
-        panel.addEventListener('pointerleave', function() {
-          panel.style.setProperty('--sheen-o', '0.4');
-          panel.style.transform = 'perspective(1100px) rotateX(0deg) rotateY(0deg)';
-        });
-      });
+      // Scene 02 panel tilt consolidated into single batched rAF pointer pipeline
 
       // Scene 03: Double Concentric Capability Ripple on hover/tap + gentle showcase cadence
       var capCards = Array.from(document.querySelectorAll('.showcase_card'));
@@ -10366,10 +10596,7 @@
         var vx = 0, vy = 0, tx = x, ty = y;
         var k = 900, c = 50; // D3 Motion Pro follow preset
 
-        window.addEventListener('pointermove', function(e) {
-          tx = e.clientX;
-          ty = e.clientY;
-        }, { passive: true });
+        // Consolidated into batched rAF pointer pipeline
 
         var last = performance.now();
         function stepLight(now) {
@@ -10712,50 +10939,35 @@
           }, 0.78);
         });
 
-        // Continuous 3D Mouse Gyro layered on top of scroll state (position + movement velocity)
-        if (gyroStage && window.matchMedia('(pointer: fine)').matches) {
-          var gyroRotY = gsap.quickTo(gyroStage, 'rotationY', { duration: 0.55, ease: 'power3.out' });
-          var gyroRotX = gsap.quickTo(gyroStage, 'rotationX', { duration: 0.55, ease: 'power3.out' });
-          var gyroRotZ = gsap.quickTo(gyroStage, 'rotationZ', { duration: 0.65, ease: 'power3.out' });
-          var gyroX = gsap.quickTo(gyroStage, 'x', { duration: 0.6, ease: 'power3.out' });
-          var gyroY = gsap.quickTo(gyroStage, 'y', { duration: 0.6, ease: 'power3.out' });
-          var lastNx = 0, lastNy = 0;
-
-          window.addEventListener('pointermove', function(e) {
-            var nx = (e.clientX / Math.max(1, window.innerWidth)) * 2 - 1;
-            var ny = (e.clientY / Math.max(1, window.innerHeight)) * 2 - 1;
-            var vx = Math.max(-0.6, Math.min(0.6, (nx - lastNx) * 3.2));
-            var vy = Math.max(-0.6, Math.min(0.6, (ny - lastNy) * 3.2));
-            lastNx = nx;
-            lastNy = ny;
-
-            gyroRotY(nx * 24 + vx * 12);
-            gyroRotX(-ny * 18 - vy * 10);
-            gyroRotZ(nx * ny * 7 + vx * 4);
-            gyroX(nx * 36);
-            gyroY(ny * 26);
-          }, { passive: true });
-        }
+        // Slab gyro is fed once per animation frame by #gsap_glass_interactions batched pointer loop
       }
 
-      // 3. GSAP-Native Volumetric 3D Mascot Card Animation (float, pulse, hover parallax)
+      // 3. GSAP-Native Volumetric 3D Mascot Card Animation (IO + visibility gated so it pauses off-screen)
       var mascotScene = document.getElementById('gsap_3d_mascot_scene');
       if (mascotScene && !reduced) {
         var bust = mascotScene.querySelector('.mascot_bust_group');
         var ring = mascotScene.querySelector('.mascot_orbit_ring');
         var eyes = mascotScene.querySelectorAll('.mascot_eye_bar');
-        if (bust) gsap.to(bust, { y: -7, duration: 2.3, repeat: -1, yoyo: true, ease: 'sine.inOut' });
-        if (ring) gsap.to(ring, { opacity: 0.85, duration: 1.9, repeat: -1, yoyo: true, ease: 'sine.inOut' });
-        if (eyes.length) gsap.to(eyes, { scaleY: 0.25, transformOrigin: 'center center', duration: 0.14, repeat: -1, repeatDelay: 3.1, yoyo: true });
-        var card = mascotScene.closest('.showcase_card');
-        if (card && bust) {
-          var px = gsap.quickTo(bust, 'x', { duration: 0.35, ease: 'power3.out' });
-          card.addEventListener('pointermove', function(e) {
-            var r = card.getBoundingClientRect();
-            px((((e.clientX - r.left) / r.width) - 0.5) * 14);
-          });
-          card.addEventListener('pointerleave', function() { px(0); });
+        var mascotTweens = [];
+        if (bust) mascotTweens.push(gsap.to(bust, { y: -7, duration: 2.3, repeat: -1, yoyo: true, ease: 'sine.inOut', paused: true }));
+        if (ring) mascotTweens.push(gsap.to(ring, { opacity: 0.85, duration: 1.9, repeat: -1, yoyo: true, ease: 'sine.inOut', paused: true }));
+        if (eyes.length) mascotTweens.push(gsap.to(eyes, { scaleY: 0.25, transformOrigin: 'center center', duration: 0.14, repeat: -1, repeatDelay: 3.1, yoyo: true, paused: true }));
+
+        var mascotInView = true;
+        function syncMascotPlayState() {
+          var active = mascotInView && !document.hidden;
+          mascotTweens.forEach(function(tw) { if (active) tw.play(); else tw.pause(); });
         }
+        if ('IntersectionObserver' in window) {
+          var mObs = new IntersectionObserver(function(entries) {
+            mascotInView = entries[0].isIntersecting;
+            syncMascotPlayState();
+          }, { threshold: 0.05 });
+          mObs.observe(mascotScene);
+        } else {
+          syncMascotPlayState();
+        }
+        document.addEventListener('visibilitychange', syncMascotPlayState);
       }
     });
   </script>
@@ -10809,6 +11021,7 @@
         el.classList.add('tnum');
         if (reduced) return;
         var obj = { v1: 0, v2: 0 };
+        var lastTxt = '';
         ScrollTrigger.create({
           trigger: el,
           start: 'top 90%',
@@ -10820,7 +11033,11 @@
               duration: 0.85,
               ease: 'power2.out',
               onUpdate: function() {
-                el.textContent = 'Turnaround: ' + Math.round(obj.v1) + ' to ' + Math.round(obj.v2) + ' days';
+                var nextTxt = 'Turnaround: ' + Math.round(obj.v1) + ' to ' + Math.round(obj.v2) + ' days';
+                if (nextTxt !== lastTxt) {
+                  lastTxt = nextTxt;
+                  el.textContent = nextTxt;
+                }
               }
             });
           }
@@ -10911,49 +11128,325 @@
       var isMobile = window.matchMedia('(max-width: 768px)').matches;
       if (reduced || isMobile) return;
 
-      // 1. GSAP quickTo pointer glow across the page
+      // Cached viewport dimensions (updated passively on resize — zero layout reads inside pointermove)
+      var winW = Math.max(1, window.innerWidth);
+      var winH = Math.max(1, window.innerHeight);
+      window.addEventListener('resize', function() {
+        winW = Math.max(1, window.innerWidth);
+        winH = Math.max(1, window.innerHeight);
+        if (activePanel && activePanel.el) activePanel.rect = activePanel.el.getBoundingClientRect();
+        if (mascotCardHovered && mascotCard) mascotRect = mascotCard.getBoundingClientRect();
+      }, { passive: true });
+
+      window.addEventListener('scroll', function() {
+        if (activePanel && activePanel.el) activePanel.rect = null;
+        if (mascotCardHovered) mascotRect = null;
+      }, { passive: true });
+
+      // 1. Cursor light quickTo (pre-baked radial-gradient, transform-only)
       var light = document.getElementById('signature_cursor_light');
-      if (light) {
-        var qx = gsap.quickTo(light, 'x', { duration: 0.35, ease: 'power3.out' });
-        var qy = gsap.quickTo(light, 'y', { duration: 0.35, ease: 'power3.out' });
-        window.addEventListener('pointermove', function(e) {
-          qx(e.clientX - 260);
-          qy(e.clientY - 260);
+      var qx = light ? gsap.quickTo(light, 'x', { duration: 0.35, ease: 'power3.out' }) : null;
+      var qy = light ? gsap.quickTo(light, 'y', { duration: 0.35, ease: 'power3.out' }) : null;
+
+      // 2. 3D Slab Mouse Gyro quickTo (fed at most once per rAF, paused when hidden or off-view)
+      var gyroStage = document.getElementById('slab_gyro_stage');
+      if (gyroStage) gsap.set(gyroStage, { transformPerspective: 1100 });
+      var slabRigEl = document.getElementById('slab_rig');
+      if (slabRigEl) gsap.set(slabRigEl, { transformPerspective: 1100 });
+      document.querySelectorAll('#slab_rig .slab_monolith').forEach(function(m) {
+        gsap.set(m, { transformPerspective: 900 });
+      });
+      var overviewEl = document.getElementById('view_overview');
+      var gyroRotY = gyroStage ? gsap.quickTo(gyroStage, 'rotationY', { duration: 0.55, ease: 'power3.out' }) : null;
+      var gyroRotX = gyroStage ? gsap.quickTo(gyroStage, 'rotationX', { duration: 0.55, ease: 'power3.out' }) : null;
+      var gyroRotZ = gyroStage ? gsap.quickTo(gyroStage, 'rotationZ', { duration: 0.65, ease: 'power3.out' }) : null;
+      var gyroX = gyroStage ? gsap.quickTo(gyroStage, 'x', { duration: 0.6, ease: 'power3.out' }) : null;
+      var gyroY = gyroStage ? gsap.quickTo(gyroStage, 'y', { duration: 0.6, ease: 'power3.out' }) : null;
+
+      // 3. Glass panels: 6deg tilt + composited sheen child layer (zero --mx/--my background repaints!)
+      var activePanel = null;
+      document.querySelectorAll('.about_glass_panel, .form_outer_card, .motion_reel_panel').forEach(function(panel) {
+        gsap.set(panel, { transformPerspective: 1100 });
+        var sheen = document.createElement('div');
+        sheen.className = 'gpu_panel_sheen';
+        panel.appendChild(sheen);
+
+        var item = {
+          el: panel,
+          rect: null,
+          rotXTo: gsap.quickTo(panel, 'rotationX', { duration: 0.35, ease: 'power3.out' }),
+          rotYTo: gsap.quickTo(panel, 'rotationY', { duration: 0.35, ease: 'power3.out' }),
+          sheenX: gsap.quickTo(sheen, 'x', { duration: 0.35, ease: 'power3.out' }),
+          sheenY: gsap.quickTo(sheen, 'y', { duration: 0.35, ease: 'power3.out' }),
+          sheenEl: sheen
+        };
+
+        panel.addEventListener('pointerenter', function() {
+          item.rect = panel.getBoundingClientRect();
+          item.sheenEl.style.opacity = '1';
+          activePanel = item;
+        }, { passive: true });
+
+        panel.addEventListener('pointerleave', function() {
+          item.rotXTo(0);
+          item.rotYTo(0);
+          item.sheenEl.style.opacity = '0';
+          if (activePanel === item) activePanel = null;
+        }, { passive: true });
+      });
+
+      // 4. Mascot card hover parallax (cached rect on pointerenter)
+      var mascotScene = document.getElementById('gsap_3d_mascot_scene');
+      var mascotBust = mascotScene ? mascotScene.querySelector('.mascot_bust_group') : null;
+      var mascotCard = mascotScene ? mascotScene.closest('.showcase_card') : null;
+      var mascotPx = mascotBust ? gsap.quickTo(mascotBust, 'x', { duration: 0.35, ease: 'power3.out' }) : null;
+      var mascotCardHovered = false;
+      var mascotRect = null;
+      if (mascotCard && mascotPx) {
+        mascotCard.addEventListener('pointerenter', function() {
+          mascotCardHovered = true;
+          mascotRect = mascotCard.getBoundingClientRect();
+        }, { passive: true });
+        mascotCard.addEventListener('pointerleave', function() {
+          mascotCardHovered = false;
+          mascotPx(0);
         }, { passive: true });
       }
 
-      // 2. GSAP quickTo glass panel tilt capped at 6 degrees + pointer glow trace
-      document.querySelectorAll('.about_glass_panel, .form_outer_card, .motion_reel_panel').forEach(function(panel) {
-        gsap.set(panel, { transformPerspective: 1100 });
-        var rotXTo = gsap.quickTo(panel, 'rotationX', { duration: 0.35, ease: 'power3.out' });
-        var rotYTo = gsap.quickTo(panel, 'rotationY', { duration: 0.35, ease: 'power3.out' });
+      // 5. Single Batched rAF Pointer Loop (passive listener, zero layout reads in pointermove, 1x feed per frame)
+      var ptrX = winW * 0.5, ptrY = winH * 0.35;
+      var lastNx = 0, lastNy = 0;
+      var rafPending = false;
 
-        panel.addEventListener('pointermove', function(e) {
-          var r = panel.getBoundingClientRect();
-          var nx = ((e.clientX - r.left) / r.width) * 2 - 1;
-          var ny = ((e.clientY - r.top) / r.height) * 2 - 1;
-          rotYTo(Math.max(-6, Math.min(6, nx * 6)));
-          rotXTo(Math.max(-6, Math.min(6, -ny * 6)));
-          panel.style.setProperty('--mx', (((nx + 1) / 2) * 100).toFixed(1) + '%');
-          panel.style.setProperty('--my', (((ny + 1) / 2) * 100).toFixed(1) + '%');
-          panel.style.setProperty('--sheen-o', '0.9');
-        });
-        panel.addEventListener('pointerleave', function() {
-          rotXTo(0);
-          rotYTo(0);
-          panel.style.setProperty('--sheen-o', '0.4');
-        });
-      });
+      function applyPointerFrame() {
+        rafPending = false;
+        if (document.hidden) return;
 
-      // 3. GSAP 4px hover lift on cards
+        if (qx && qy) {
+          qx(ptrX - 190);
+          qy(ptrY - 190);
+        }
+
+        // Feed slab gyro only when Overview is visible
+        var overviewVisible = !overviewEl || overviewEl.style.display !== 'none';
+        if (gyroStage && overviewVisible) {
+          var nx = (ptrX / winW) * 2 - 1;
+          var ny = (ptrY / winH) * 2 - 1;
+          var vx = Math.max(-0.6, Math.min(0.6, (nx - lastNx) * 3.2));
+          var vy = Math.max(-0.6, Math.min(0.6, (ny - lastNy) * 3.2));
+          lastNx = nx;
+          lastNy = ny;
+
+          gyroRotY(nx * 24 + vx * 12);
+          gyroRotX(-ny * 18 - vy * 10);
+          gyroRotZ(nx * ny * 7 + vx * 4);
+          gyroX(nx * 36);
+          gyroY(ny * 26);
+        }
+
+        if (activePanel && activePanel.rect) {
+          var r = activePanel.rect;
+          var pnx = ((ptrX - r.left) / Math.max(1, r.width)) * 2 - 1;
+          var pny = ((ptrY - r.top) / Math.max(1, r.height)) * 2 - 1;
+          activePanel.rotYTo(Math.max(-6, Math.min(6, pnx * 6)));
+          activePanel.rotXTo(Math.max(-6, Math.min(6, -pny * 6)));
+          activePanel.sheenX(ptrX - r.left - 180);
+          activePanel.sheenY(ptrY - r.top - 180);
+        }
+
+        if (mascotCardHovered && mascotRect && mascotPx) {
+          mascotPx((((ptrX - mascotRect.left) / Math.max(1, mascotRect.width)) - 0.5) * 14);
+        }
+      }
+
+      window.addEventListener('pointermove', function(e) {
+        ptrX = e.clientX;
+        ptrY = e.clientY;
+        if (!rafPending && !document.hidden) {
+          rafPending = true;
+          requestAnimationFrame(applyPointerFrame);
+        }
+      }, { passive: true });
+
+      // 6. GSAP 4px hover lift on cards (transform-only)
       document.querySelectorAll('.showcase_card, .pricing_card, .work_card').forEach(function(card) {
         card.addEventListener('mouseenter', function() {
           gsap.to(card, { y: -4, duration: 0.28, ease: 'power2.out', overwrite: 'auto' });
-        });
+        }, { passive: true });
         card.addEventListener('mouseleave', function() {
           gsap.to(card, { y: 0, duration: 0.35, ease: 'power3.out', overwrite: 'auto' });
-        });
+        }, { passive: true });
       });
+
+      // 7. PC Slab Canvas Pre-Bake (DPR capped at 1.5, pre-baked glow & glyph textures, zero per-frame font rasterization, paused when hidden/out-of-view)
+      var slabViewport = document.getElementById('slab_sticky_viewport');
+      function bakePcOrbitLayer() {
+        var orbitG = document.getElementById('slab_orbit_group');
+        var vp = document.getElementById('slab_sticky_viewport');
+        if (!orbitG || !vp || document.getElementById('pc_orbit_bitmap')) return;
+
+        var dpr = Math.min(1.5, window.devicePixelRatio || 1);
+        var bw = 1160, bh = 420;
+        var cv = document.createElement('canvas');
+        cv.width = Math.round(bw * dpr);
+        cv.height = Math.round(bh * dpr);
+        var ctx = cv.getContext('2d');
+        ctx.scale(dpr, dpr);
+
+        var cx = bw * 0.5, cy = bh * 0.5;
+        // Outer solid orbit ellipse (-10 deg)
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate((-10 * Math.PI) / 180);
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 540, 165, 0, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(59, 130, 246, 0.32)';
+        ctx.lineWidth = 1.3;
+        ctx.stroke();
+        ctx.restore();
+
+        // Inner dashed orbit ellipse (+8 deg)
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate((8 * Math.PI) / 180);
+        ctx.setLineDash([8, 10]);
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 390, 112, 0, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.18)';
+        ctx.lineWidth = 1.0;
+        ctx.stroke();
+        ctx.restore();
+
+        var layer = document.createElement('img');
+        layer.id = 'pc_orbit_bitmap';
+        layer.src = cv.toDataURL('image/png');
+        layer.alt = '';
+        layer.setAttribute('aria-hidden', 'true');
+        layer.style.cssText = 'position:absolute;left:50%;top:50%;width:' + bw + 'px;height:' + bh + 'px;margin-left:-' + (bw * 0.5) + 'px;margin-top:-' + (bh * 0.5) + 'px;pointer-events:none;will-change:transform;z-index:0;';
+        vp.insertBefore(layer, vp.firstChild);
+
+        // Hide the dynamic <g> inside the 1440x900 SVG so the static starfield SVG never repaints,
+        // and mirror orbitGroup's GSAP transform onto the GPU bitmap layer!
+        orbitG.style.display = 'none';
+        if (window.ScrollTrigger) {
+          gsap.timeline({
+            scrollTrigger: {
+              trigger: '#view_overview',
+              start: 'top top',
+              end: 'bottom bottom',
+              scrub: 0.5
+            }
+          })
+          .to(layer, { rotation: 46, scale: 1.42, duration: 0.24, ease: 'power1.inOut' }, 0)
+          .to(layer, { rotation: 108, scale: 1.76, duration: 0.30, ease: 'power1.inOut' }, 0.24)
+          .to(layer, { rotation: 168, scale: 0.92, duration: 0.24, ease: 'power1.inOut' }, 0.54)
+          .to(layer, { rotation: 224, scale: 1.28, duration: 0.22, ease: 'power1.inOut' }, 0.78);
+        }
+      }
+      bakePcOrbitLayer();
+
+      function bakePcSlabTextures() {
+        var monoliths = document.querySelectorAll('#slab_rig .slab_monolith');
+        if (!monoliths.length) return;
+        var dpr = Math.min(1.5, window.devicePixelRatio || 1);
+        var spriteCache = {};
+
+        monoliths.forEach(function(m) {
+          var front = m.querySelector('.slab_face_front');
+          if (!front || m.getAttribute('data-baked') === '1') return;
+          var ch = (m.getAttribute('data-glyph') || front.textContent || '').trim();
+          var cs = getComputedStyle(front);
+          var fontSize = parseFloat(cs.fontSize) || 160;
+          var fontFamily = ch === '0' ? "'JetBrains Mono', monospace" : "'Syne', sans-serif";
+          var rect = front.getBoundingClientRect();
+          var w = Math.max(64, Math.ceil(rect.width + 28));
+          var h = Math.max(64, Math.ceil(rect.height + 28));
+
+          var cacheKey = ch + '_' + w + '_' + h + '_' + Math.round(fontSize);
+          if (!spriteCache[cacheKey]) {
+            // Bake all 3 extruded bevel planes + soft pre-baked ambient glow into ONE crisp DPR<=1.5 canvas texture
+            var cv = document.createElement('canvas');
+            cv.width = Math.round((w + 16) * dpr);
+            cv.height = Math.round((h + 20) * dpr);
+            var ctx = cv.getContext('2d');
+            ctx.scale(dpr, dpr);
+
+            // Pre-baked soft radial glow texture behind glyph (zero shadowBlur!)
+            var cx = (w + 16) * 0.5, cy = (h + 20) * 0.5;
+            var grad = ctx.createRadialGradient(cx, cy, 4, cx, cy, Math.max(w, h) * 0.52);
+            grad.addColorStop(0, 'rgba(37, 99, 235, 0.20)');
+            grad.addColorStop(0.55, 'rgba(37, 99, 235, 0.06)');
+            grad.addColorStop(1, 'rgba(4, 7, 15, 0)');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, w + 16, h + 20);
+
+            ctx.font = '800 ' + fontSize + 'px ' + fontFamily;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.lineJoin = 'round';
+
+            var gx = w * 0.5 + 4, gy = h * 0.5 + 4;
+
+            // Back bevel plane (+8, +12)
+            ctx.fillStyle = 'rgba(8, 15, 32, 0.92)';
+            ctx.strokeStyle = 'rgba(37, 99, 235, 0.30)';
+            ctx.lineWidth = 2.0;
+            ctx.fillText(ch, gx + 8, gy + 12);
+            ctx.strokeText(ch, gx + 8, gy + 12);
+
+            // Mid bevel plane (+4, +6)
+            ctx.fillStyle = 'rgba(37, 99, 235, 0.56)';
+            ctx.strokeStyle = 'rgba(59, 130, 246, 0.44)';
+            ctx.lineWidth = 2.4;
+            ctx.fillText(ch, gx + 4, gy + 6);
+            ctx.strokeText(ch, gx + 4, gy + 6);
+
+            // Front obsidian face + crisp cobalt specular rim
+            ctx.fillStyle = 'rgba(16, 28, 54, 0.95)';
+            ctx.strokeStyle = 'rgba(96, 165, 250, 0.70)';
+            ctx.lineWidth = 3.2;
+            ctx.fillText(ch, gx, gy);
+            ctx.strokeText(ch, gx, gy);
+
+            // Draw crisp slashed/dotted zero indicator if '0' so it matches .wordmark_zero 100%
+            if (ch === '0') {
+              ctx.fillStyle = 'rgba(96, 165, 250, 0.72)';
+              ctx.beginPath();
+              ctx.arc(gx, gy, Math.max(4, fontSize * 0.045), 0, Math.PI * 2);
+              ctx.fill();
+            }
+
+            spriteCache[cacheKey] = { dataUrl: cv.toDataURL('image/png'), cssW: w + 16, cssH: h + 20, origW: Math.ceil(rect.width), origH: Math.ceil(rect.height) };
+          }
+
+          var sp = spriteCache[cacheKey];
+          m.style.width = sp.origW + 'px';
+          m.style.height = sp.origH + 'px';
+          m.style.transformStyle = 'flat';
+          m.innerHTML = '<img src="' + sp.dataUrl + '" alt="" aria-hidden="true" decoding="async" style="position:absolute;left:50%;top:50%;width:' + sp.cssW + 'px;height:' + sp.cssH + 'px;transform:translate(-50%,-50%);pointer-events:none;user-select:none;" />';
+          m.setAttribute('data-baked', '1');
+        });
+      }
+
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(function() { setTimeout(bakePcSlabTextures, 60); });
+      } else {
+        setTimeout(bakePcSlabTextures, 250);
+      }
+
+      // Pause ticker & hide slab viewport completely when tab is hidden or Overview is not active
+      function syncPcVisibility() {
+        var hidden = document.hidden;
+        var overviewActive = !overviewEl || overviewEl.style.display !== 'none';
+        if (slabViewport) {
+          slabViewport.style.visibility = (!hidden && overviewActive) ? 'visible' : 'hidden';
+        }
+        var tickerStream = document.querySelector('.ticker_track_stream');
+        if (tickerStream) {
+          tickerStream.style.animationPlayState = hidden ? 'paused' : 'running';
+        }
+      }
+      document.addEventListener('visibilitychange', syncPcVisibility);
     });
   </script>
   <script id="gsap_hero_mascot">

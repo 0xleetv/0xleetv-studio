@@ -6620,6 +6620,142 @@
         font-size: clamp(2.55rem, 12.2vw, 3.8rem);
       }
     }
+
+    /* ============================================================
+       FIX PASS: 3D GYRO SLAB, PORTFOLIO SPACING, ON-DEMAND REEL UI
+       ============================================================ */
+    .slab_gyro_stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .slab_face_front {
+      color: rgba(16, 28, 54, 0.94) !important;
+      -webkit-text-stroke: 1.8px rgba(96, 165, 250, 0.68) !important;
+      text-shadow: 0 0 38px rgba(37, 99, 235, 0.36) !important;
+    }
+
+    .slab_extrude_mid {
+      color: rgba(37, 99, 235, 0.56) !important;
+      -webkit-text-stroke: 1.3px rgba(59, 130, 246, 0.44) !important;
+      transform: translate3d(4px, 6px, -16px) !important;
+    }
+
+    .slab_extrude_back {
+      color: rgba(8, 15, 32, 0.92) !important;
+      -webkit-text-stroke: 1px rgba(37, 99, 235, 0.30) !important;
+      transform: translate3d(8px, 12px, -32px) !important;
+    }
+
+    /* Portfolio view spacing: real breathing room below ticker bar */
+    .works_view_topbar {
+      padding: 174px 0 24px 0 !important;
+      margin-bottom: 36px !important;
+    }
+
+    @media (max-width: 768px) {
+      .works_view_topbar {
+        padding: 152px 0 20px 0 !important;
+        margin-bottom: 28px !important;
+      }
+    }
+
+    /* On-Demand Reel Player UI (idle / loading / playing / error) */
+    .reel_clip_card {
+      cursor: pointer;
+      transition: border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .reel_clip_card:hover {
+      border-color: rgba(59, 130, 246, 0.52);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .reel_media_stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #04070f;
+      overflow: hidden;
+    }
+
+    .reel_media_stage video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .reel_state_overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle, rgba(4, 7, 15, 0.24) 0%, rgba(4, 7, 15, 0.48) 100%);
+      transition: opacity 0.22s ease;
+      pointer-events: none;
+    }
+
+    .reel_play_pill,
+    .reel_loading_pill,
+    .reel_retry_btn {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 9999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #ffffff;
+      background: rgba(9, 14, 28, 0.86);
+      border: 1px solid rgba(96, 165, 250, 0.55);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+    }
+
+    .reel_retry_btn {
+      pointer-events: auto;
+      cursor: pointer;
+      background: rgba(30, 58, 138, 0.92);
+      border-color: #60a5fa;
+    }
+
+    .reel_clip_card[data-state="idle"] .reel_play_pill {
+      display: inline-flex;
+    }
+
+    .reel_clip_card[data-state="loading"] .reel_loading_pill {
+      display: inline-flex;
+    }
+
+    .reel_clip_card[data-state="error"] .reel_retry_btn {
+      display: inline-flex;
+    }
+
+    .reel_clip_card[data-state="playing"] .reel_state_overlay {
+      opacity: 0;
+    }
+
+    .reel_spin_ring {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      border: 2px solid rgba(96, 165, 250, 0.28);
+      border-top-color: #60a5fa;
+      animation: reelSpin 0.75s linear infinite;
+    }
+
+    @keyframes reelSpin {
+      to { transform: rotate(360deg); }
+    }
   </style>
 </head>
 <body>
@@ -6780,6 +6916,7 @@
             </g>
           </svg>
 
+          <div id="slab_gyro_stage" class="slab_gyro_stage">
           <div id="slab_rig" class="slab_rig">
             <div class="slab_monolith" data-glyph="0"><span class="slab_extrude_back wordmark_zero">0</span><span class="slab_extrude_mid wordmark_zero">0</span><span class="slab_face_front wordmark_zero">0</span></div>
             <div class="slab_monolith" data-glyph="X"><span class="slab_extrude_back">X</span><span class="slab_extrude_mid">X</span><span class="slab_face_front">X</span></div>
@@ -6788,6 +6925,7 @@
             <div class="slab_monolith" data-glyph="E"><span class="slab_extrude_back">E</span><span class="slab_extrude_mid">E</span><span class="slab_face_front">E</span></div>
             <div class="slab_monolith" data-glyph="T"><span class="slab_extrude_back">T</span><span class="slab_extrude_mid">T</span><span class="slab_face_front">T</span></div>
             <div class="slab_monolith" data-glyph="V"><span class="slab_extrude_back">V</span><span class="slab_extrude_mid">V</span><span class="slab_face_front">V</span></div>
+          </div>
           </div>
         </div>
       </div>
@@ -7308,12 +7446,77 @@
           </div>
         </div>
         <div class="motion_reel_grid">
-          <div class="reel_clip_card"><video data-clip-base="clips/scene-01-opening" src="clips/scene-01-opening-60fps.mp4" autoplay loop muted playsinline></video><div class="reel_clip_meta"><span>0xleetv Studio</span><span class="reel_fps_badge">60 FPS</span></div></div>
-          <div class="reel_clip_card"><video data-clip-base="clips/scene-02-glass-panel" src="clips/scene-02-glass-panel-60fps.mp4" autoplay loop muted playsinline></video><div class="reel_clip_meta"><span>Interactive Web Development</span><span class="reel_fps_badge">60 FPS</span></div></div>
-          <div class="reel_clip_card"><video data-clip-base="clips/scene-03-capability-ripple" src="clips/scene-03-capability-ripple-60fps.mp4" autoplay loop muted playsinline></video><div class="reel_clip_meta"><span>Studio Capabilities</span><span class="reel_fps_badge">60 FPS</span></div></div>
-          <div class="reel_clip_card"><video data-clip-base="clips/scene-04-package-stagger" src="clips/scene-04-package-stagger-60fps.mp4" autoplay loop muted playsinline></video><div class="reel_clip_meta"><span>Studio Packages</span><span class="reel_fps_badge">60 FPS</span></div></div>
-          <div class="reel_clip_card"><video data-clip-base="clips/scene-05-mascot-morph" src="clips/scene-05-mascot-morph-60fps.mp4" autoplay loop muted playsinline></video><div class="reel_clip_meta"><span>3D Mascot Design</span><span class="reel_fps_badge">60 FPS</span></div></div>
-          <div class="reel_clip_card"><video data-clip-base="clips/scene-06-outro" src="clips/scene-06-outro-60fps.mp4" autoplay loop muted playsinline></video><div class="reel_clip_meta"><span>Start Your Project</span><span class="reel_fps_badge">60 FPS</span></div></div>
+          <div class="reel_clip_card" data-state="idle" onclick="togglePortfolioReelClip(this, event)">
+            <div class="reel_media_stage">
+              <video data-clip-base="clips/scene-01-opening" data-poster="clips/poster-scene-01.webp" poster="clips/poster-scene-01.webp" preload="none" loop muted playsinline></video>
+              <div class="reel_state_overlay">
+                <span class="reel_play_pill">&#9654; Play</span>
+                <span class="reel_loading_pill"><span class="reel_spin_ring"></span><span class="reel_loading_txt">Loading&hellip;</span></span>
+                <button type="button" class="reel_retry_btn" onclick="retryPortfolioReelClip(this, event)">Retry &#8635;</button>
+              </div>
+            </div>
+            <div class="reel_clip_meta"><span>0xleetv Studio</span><span class="reel_fps_badge">60 FPS</span></div>
+          </div>
+
+          <div class="reel_clip_card" data-state="idle" onclick="togglePortfolioReelClip(this, event)">
+            <div class="reel_media_stage">
+              <video data-clip-base="clips/scene-02-glass-panel" data-poster="clips/poster-scene-02.webp" poster="clips/poster-scene-02.webp" preload="none" loop muted playsinline></video>
+              <div class="reel_state_overlay">
+                <span class="reel_play_pill">&#9654; Play</span>
+                <span class="reel_loading_pill"><span class="reel_spin_ring"></span><span class="reel_loading_txt">Loading&hellip;</span></span>
+                <button type="button" class="reel_retry_btn" onclick="retryPortfolioReelClip(this, event)">Retry &#8635;</button>
+              </div>
+            </div>
+            <div class="reel_clip_meta"><span>Interactive Web Development</span><span class="reel_fps_badge">60 FPS</span></div>
+          </div>
+
+          <div class="reel_clip_card" data-state="idle" onclick="togglePortfolioReelClip(this, event)">
+            <div class="reel_media_stage">
+              <video data-clip-base="clips/scene-03-capability-ripple" data-poster="clips/poster-scene-03.webp" poster="clips/poster-scene-03.webp" preload="none" loop muted playsinline></video>
+              <div class="reel_state_overlay">
+                <span class="reel_play_pill">&#9654; Play</span>
+                <span class="reel_loading_pill"><span class="reel_spin_ring"></span><span class="reel_loading_txt">Loading&hellip;</span></span>
+                <button type="button" class="reel_retry_btn" onclick="retryPortfolioReelClip(this, event)">Retry &#8635;</button>
+              </div>
+            </div>
+            <div class="reel_clip_meta"><span>Studio Capabilities</span><span class="reel_fps_badge">60 FPS</span></div>
+          </div>
+
+          <div class="reel_clip_card" data-state="idle" onclick="togglePortfolioReelClip(this, event)">
+            <div class="reel_media_stage">
+              <video data-clip-base="clips/scene-04-package-stagger" data-poster="clips/poster-scene-04.webp" poster="clips/poster-scene-04.webp" preload="none" loop muted playsinline></video>
+              <div class="reel_state_overlay">
+                <span class="reel_play_pill">&#9654; Play</span>
+                <span class="reel_loading_pill"><span class="reel_spin_ring"></span><span class="reel_loading_txt">Loading&hellip;</span></span>
+                <button type="button" class="reel_retry_btn" onclick="retryPortfolioReelClip(this, event)">Retry &#8635;</button>
+              </div>
+            </div>
+            <div class="reel_clip_meta"><span>Studio Packages</span><span class="reel_fps_badge">60 FPS</span></div>
+          </div>
+
+          <div class="reel_clip_card" data-state="idle" onclick="togglePortfolioReelClip(this, event)">
+            <div class="reel_media_stage">
+              <video data-clip-base="clips/scene-05-mascot-morph" data-poster="clips/poster-scene-05.webp" poster="clips/poster-scene-05.webp" preload="none" loop muted playsinline></video>
+              <div class="reel_state_overlay">
+                <span class="reel_play_pill">&#9654; Play</span>
+                <span class="reel_loading_pill"><span class="reel_spin_ring"></span><span class="reel_loading_txt">Loading&hellip;</span></span>
+                <button type="button" class="reel_retry_btn" onclick="retryPortfolioReelClip(this, event)">Retry &#8635;</button>
+              </div>
+            </div>
+            <div class="reel_clip_meta"><span>3D Mascot Design</span><span class="reel_fps_badge">60 FPS</span></div>
+          </div>
+
+          <div class="reel_clip_card" data-state="idle" onclick="togglePortfolioReelClip(this, event)">
+            <div class="reel_media_stage">
+              <video data-clip-base="clips/scene-06-outro" data-poster="clips/poster-scene-06.webp" poster="clips/poster-scene-06.webp" preload="none" loop muted playsinline></video>
+              <div class="reel_state_overlay">
+                <span class="reel_play_pill">&#9654; Play</span>
+                <span class="reel_loading_pill"><span class="reel_spin_ring"></span><span class="reel_loading_txt">Loading&hellip;</span></span>
+                <button type="button" class="reel_retry_btn" onclick="retryPortfolioReelClip(this, event)">Retry &#8635;</button>
+              </div>
+            </div>
+            <div class="reel_clip_meta"><span>Start Your Project</span><span class="reel_fps_badge">60 FPS</span></div>
+          </div>
         </div>
       </div>
 
@@ -9860,22 +10063,133 @@
 
 
   <script>
-    // D3 Motion Pro Portfolio Reel 60/120 FPS Switcher
-    window.setPortfolioReelFps = function(fps) {
-      document.querySelectorAll('.reel_fps_btn').forEach(function(btn) {
-        btn.classList.toggle('active', Number(btn.getAttribute('data-reel-fps')) === fps);
-      });
-      document.querySelectorAll('.reel_clip_card video').forEach(function(v) {
-        var base = v.getAttribute('data-clip-base');
-        if (base) {
-          v.src = base + '-' + fps + 'fps.mp4';
-          v.play().catch(function(){});
+    // On-Demand Portfolio Reel Player: 60fps default, 120fps on toggle, zero preload-all-six, auto-retry once, poster + retry fallback
+    (function() {
+      window.__REEL_FPS__ = 60;
+
+      function clearCardTimers(card) {
+        if (card.__reelTimer) {
+          clearTimeout(card.__reelTimer);
+          card.__reelTimer = null;
         }
-      });
-      document.querySelectorAll('.reel_fps_badge').forEach(function(b) {
-        b.textContent = fps + ' FPS';
-      });
-    };
+      }
+
+      function failToPoster(card, video) {
+        clearCardTimers(card);
+        try { video.pause(); } catch (e) {}
+        video.removeAttribute('src');
+        try { video.load(); } catch (e) {}
+        card.setAttribute('data-state', 'error');
+      }
+
+      function loadAndPlayCard(card, attempt) {
+        var video = card.querySelector('video');
+        if (!video) return;
+        var base = video.getAttribute('data-clip-base');
+        if (!base) return;
+
+        // Pause any other playing card so bandwidth focuses 100% on clicked clip
+        document.querySelectorAll('.reel_clip_card').forEach(function(other) {
+          if (other !== card && other.getAttribute('data-state') === 'playing') {
+            clearCardTimers(other);
+            var ov = other.querySelector('video');
+            if (ov) { try { ov.pause(); } catch (e) {} }
+            other.setAttribute('data-state', 'idle');
+          }
+        });
+
+        clearCardTimers(card);
+        var fps = window.__REEL_FPS__ || 60;
+        var txt = card.querySelector('.reel_loading_txt');
+        if (txt) txt.textContent = attempt > 1 ? 'Retrying ' + fps + ' FPS…' : 'Loading ' + fps + ' FPS…';
+        card.setAttribute('data-state', 'loading');
+
+        var targetSrc = base + '-' + fps + 'fps.mp4' + (attempt > 1 ? '?retry=' + attempt : '');
+        var settled = false;
+
+        function cleanupListeners() {
+          video.removeEventListener('playing', onPlaying);
+          video.removeEventListener('error', onError);
+        }
+
+        function onPlaying() {
+          if (settled) return;
+          settled = true;
+          cleanupListeners();
+          clearCardTimers(card);
+          card.setAttribute('data-state', 'playing');
+        }
+
+        function onError() {
+          if (settled) return;
+          settled = true;
+          cleanupListeners();
+          clearCardTimers(card);
+          if (attempt === 1) {
+            setTimeout(function() { loadAndPlayCard(card, 2); }, 350);
+          } else {
+            failToPoster(card, video);
+          }
+        }
+
+        video.addEventListener('playing', onPlaying);
+        video.addEventListener('error', onError);
+
+        // Buffer watchdog (8s per attempt)
+        card.__reelTimer = setTimeout(function() {
+          if (!settled && card.getAttribute('data-state') === 'loading') {
+            onError();
+          }
+        }, 8000);
+
+        if (video.getAttribute('src') !== targetSrc) {
+          video.setAttribute('src', targetSrc);
+          video.load();
+        }
+
+        var p = video.play();
+        if (p && typeof p.catch === 'function') {
+          p.catch(function() {
+            if (!settled) onError();
+          });
+        }
+      }
+
+      window.togglePortfolioReelClip = function(card, ev) {
+        if (ev && ev.target && ev.target.closest('.reel_retry_btn')) return;
+        var state = card.getAttribute('data-state') || 'idle';
+        var video = card.querySelector('video');
+        if (state === 'playing' && video) {
+          clearCardTimers(card);
+          video.pause();
+          card.setAttribute('data-state', 'idle');
+          return;
+        }
+        if (state === 'loading') return;
+        loadAndPlayCard(card, 1);
+      };
+
+      window.retryPortfolioReelClip = function(btn, ev) {
+        if (ev) ev.stopPropagation();
+        var card = btn.closest('.reel_clip_card');
+        if (card) loadAndPlayCard(card, 1);
+      };
+
+      window.setPortfolioReelFps = function(fps) {
+        window.__REEL_FPS__ = fps === 120 ? 120 : 60;
+        document.querySelectorAll('.reel_fps_btn').forEach(function(btn) {
+          btn.classList.toggle('active', Number(btn.getAttribute('data-reel-fps')) === window.__REEL_FPS__);
+        });
+        document.querySelectorAll('.reel_fps_badge').forEach(function(b) {
+          b.textContent = window.__REEL_FPS__ + ' FPS';
+        });
+        // Only switch an actively playing clip — never preload all six!
+        var activeCard = document.querySelector('.reel_clip_card[data-state="playing"]');
+        if (activeCard) {
+          loadAndPlayCard(activeCard, 1);
+        }
+      };
+    })();
 
     // Walking Mascot State Machine (IDLE -> SIGNAL -> APEX tied to sections)
     (function() {
@@ -10193,7 +10507,8 @@
         }
       }
 
-      // 2. Per-Section Scroll-Scrubbed 0XLEETV 3D Slab Choreography (Ikoko vessel model, reversible both ways)
+      // 2. Deepened Per-Section Scroll-Scrubbed 0XLEETV 3D Slab Choreography + Continuous 3D Mouse Gyro
+      var gyroStage = document.getElementById('slab_gyro_stage');
       var rig = document.getElementById('slab_rig');
       var orbitGroup = document.getElementById('slab_orbit_group');
       var monoliths = document.querySelectorAll('#slab_rig .slab_monolith');
@@ -10202,192 +10517,225 @@
         var vw = function(v) { return (window.innerWidth * v) / 100; };
         var vh = function(v) { return (window.innerHeight * v) / 100; };
 
-        gsap.set(rig, { rotationX: 6, rotationY: -5, rotationZ: 0, scale: 1 });
+        gsap.set(rig, { rotationX: 8, rotationY: -6, rotationZ: 0, scale: 1 });
 
         var master = gsap.timeline({
           scrollTrigger: {
             trigger: '#view_overview',
             start: 'top top',
             end: 'bottom bottom',
-            scrub: 0.55,
+            scrub: 0.5,
             invalidateOnRefresh: true
           }
         });
 
-        // SECTION 1 -> ABOUT (0.00 -> 0.25): Rig travels right, scales up, tilts, and slabs unlatch into a stepped 3D arc
+        // STAGE 1 -> ABOUT (0.00 -> 0.24): Dramatic scale-up (1.56x), steep 3D turn, right shift + spiral 3D staircase
         master.to(rig, {
-          x: function() { return vw(14); },
-          y: function() { return vh(-5); },
-          scale: 1.32,
-          rotationX: 20,
-          rotationY: -24,
-          rotationZ: -4,
-          duration: 0.25,
+          x: function() { return vw(18); },
+          y: function() { return vh(-7); },
+          scale: 1.56,
+          rotationX: 34,
+          rotationY: -38,
+          rotationZ: -11,
+          duration: 0.24,
           ease: 'power1.inOut'
         }, 0);
 
         if (orbitGroup) {
           master.to(orbitGroup, {
-            rotation: 28,
-            scale: 1.25,
-            duration: 0.25,
+            rotation: 46,
+            scale: 1.42,
+            duration: 0.24,
             ease: 'power1.inOut'
           }, 0);
         }
 
-        var aboutSpread = [
-          { x: -6,  y: -7,  rY: -18, rZ: -6, s: 1.06 },
-          { x: -3,  y: 5,   rY: 14,  rZ: 4,  s: 1.02 },
-          { x: -1,  y: -5,  rY: -12, rZ: -3, s: 1.04 },
-          { x: 1,   y: 6,   rY: 16,  rZ: 5,  s: 1.00 },
-          { x: 3,   y: -6,  rY: -14, rZ: -4, s: 1.05 },
-          { x: 5,   y: 5,   rY: 18,  rZ: 6,  s: 1.03 },
-          { x: 8,   y: -4,  rY: -20, rZ: -7, s: 1.08 }
+        var aboutSpiral = [
+          { x: -10, y: -14, z: 70,  rX: 22,  rY: -36, rZ: -14, s: 1.14 },
+          { x: -5,  y: 11,  z: -50, rX: -18, rY: 28,  rZ: 10,  s: 0.94 },
+          { x: -2,  y: -10, z: 55,  rX: 16,  rY: -24, rZ: -8,  s: 1.10 },
+          { x: 2,   y: 13,  z: -65, rX: -20, rY: 32,  rZ: 12,  s: 0.92 },
+          { x: 5,   y: -12, z: 60,  rX: 18,  rY: -28, rZ: -10, s: 1.12 },
+          { x: 8,   y: 10,  z: -45, rX: -16, rY: 30,  rZ: 11,  s: 0.96 },
+          { x: 12,  y: -9,  z: 80,  rX: 24,  rY: -40, rZ: -15, s: 1.18 }
         ];
         monoliths.forEach(function(el, i) {
-          var st = aboutSpread[i];
+          var st = aboutSpiral[i];
           master.to(el, {
             x: function() { return vw(st.x); },
             y: function() { return vh(st.y); },
+            z: st.z,
+            rotationX: st.rX,
             rotationY: st.rY,
             rotationZ: st.rZ,
             scale: st.s,
-            duration: 0.25,
+            duration: 0.24,
             ease: 'power1.inOut'
           }, 0);
         });
 
-        // SECTION 2 -> CAPABILITIES (0.25 -> 0.55): Rig sweeps center, scales up further, and dismantles wide across viewport
+        // STAGE 2 -> CAPABILITIES (0.24 -> 0.54): Huge 1.82x expansion & full-quadrant 3D dismantle across viewport
         master.to(rig, {
-          x: function() { return vw(-3); },
-          y: function() { return vh(2); },
-          scale: 1.48,
-          rotationX: -14,
-          rotationY: 16,
-          rotationZ: 3,
+          x: function() { return vw(-4); },
+          y: function() { return vh(3); },
+          scale: 1.82,
+          rotationX: -28,
+          rotationY: 34,
+          rotationZ: 14,
           duration: 0.30,
           ease: 'power1.inOut'
-        }, 0.25);
+        }, 0.24);
 
         if (orbitGroup) {
           master.to(orbitGroup, {
-            rotation: 72,
-            scale: 1.56,
+            rotation: 108,
+            scale: 1.76,
             duration: 0.30,
             ease: 'power1.inOut'
-          }, 0.25);
+          }, 0.24);
         }
 
-        var capSpread = [
-          { x: -13, y: -18, rY: -42, rZ: -16, s: 1.16, o: 0.68 },
-          { x: -8,  y: 20,  rY: 36,  rZ: 14,  s: 1.10, o: 0.62 },
-          { x: -3,  y: -22, rY: -30, rZ: -12, s: 1.14, o: 0.64 },
-          { x: 2,   y: 22,  rY: 40,  rZ: 15,  s: 1.08, o: 0.60 },
-          { x: 6,   y: -19, rY: -34, rZ: -13, s: 1.15, o: 0.64 },
-          { x: 10,  y: 18,  rY: 38,  rZ: 14,  s: 1.12, o: 0.62 },
-          { x: 14,  y: -15, rY: -44, rZ: -18, s: 1.18, o: 0.68 }
+        var capExplosion = [
+          { x: -16, y: -22, z: 110,  rX: -42, rY: -68, rZ: -26, s: 1.24, o: 0.78 },
+          { x: -11, y: 24,  z: -110, rX: 38,  rY: 62,  rZ: 22,  s: 0.88, o: 0.68 },
+          { x: -4,  y: -26, z: 85,   rX: -34, rY: -54, rZ: -18, s: 1.18, o: 0.74 },
+          { x: 2,   y: 26,  z: -95,  rX: 44,  rY: 66,  rZ: 24,  s: 0.90, o: 0.66 },
+          { x: 8,   y: -23, z: 95,   rX: -38, rY: -58, rZ: -20, s: 1.20, o: 0.74 },
+          { x: 13,  y: 21,  z: -85,  rX: 36,  rY: 60,  rZ: 20,  s: 0.92, o: 0.68 },
+          { x: 18,  y: -18, z: 120,  rX: -46, rY: -72, rZ: -28, s: 1.28, o: 0.80 }
         ];
         monoliths.forEach(function(el, i) {
-          var st = capSpread[i];
+          var st = capExplosion[i];
           master.to(el, {
             x: function() { return vw(st.x); },
             y: function() { return vh(st.y); },
+            z: st.z,
+            rotationX: st.rX,
             rotationY: st.rY,
             rotationZ: st.rZ,
             scale: st.s,
             opacity: st.o,
             duration: 0.30,
             ease: 'power1.inOut'
-          }, 0.25);
+          }, 0.24);
         });
 
-        // SECTION 3 -> PACKAGES (0.55 -> 0.80): Pieces rearrange into a sweeping diagonal architectural lattice
+        // STAGE 3 -> PACKAGES (0.54 -> 0.78): Unmistakable scale compression (0.78x) into steep inverted diagonal helix
         master.to(rig, {
-          x: function() { return vw(-10); },
-          y: function() { return vh(-4); },
-          scale: 1.26,
-          rotationX: 22,
-          rotationY: 24,
-          rotationZ: -6,
-          duration: 0.25,
+          x: function() { return vw(-14); },
+          y: function() { return vh(-5); },
+          scale: 0.78,
+          rotationX: 38,
+          rotationY: -44,
+          rotationZ: -18,
+          duration: 0.24,
           ease: 'power1.inOut'
-        }, 0.55);
+        }, 0.54);
 
         if (orbitGroup) {
           master.to(orbitGroup, {
-            rotation: 118,
-            scale: 1.34,
-            duration: 0.25,
+            rotation: 168,
+            scale: 0.92,
+            duration: 0.24,
             ease: 'power1.inOut'
-          }, 0.55);
+          }, 0.54);
         }
 
-        var pkgLattice = [
-          { x: -12, y: 22,  rY: 28,  rZ: -12, s: 1.05, o: 0.58 },
-          { x: -8,  y: 15,  rY: -24, rZ: 8,   s: 1.02, o: 0.56 },
-          { x: -4,  y: 7,   rY: 22,  rZ: -10, s: 1.08, o: 0.60 },
-          { x: 0,   y: 0,   rY: -26, rZ: 10,  s: 1.04, o: 0.56 },
-          { x: 4,   y: -7,  rY: 24,  rZ: -8,  s: 1.06, o: 0.60 },
-          { x: 8,   y: -15, rY: -28, rZ: 12,  s: 1.02, o: 0.56 },
-          { x: 12,  y: -22, rY: 32,  rZ: -14, s: 1.10, o: 0.62 }
+        var pkgHelix = [
+          { x: -18, y: 30,  z: 90,  rX: 32,  rY: 54,  rZ: -20, s: 1.16, o: 0.72 },
+          { x: -12, y: 20,  z: -60, rX: -28, rY: -48, rZ: 16,  s: 1.06, o: 0.68 },
+          { x: -6,  y: 10,  z: 70,  rX: 26,  rY: 46,  rZ: -14, s: 1.14, o: 0.72 },
+          { x: 0,   y: 0,   z: -70, rX: -30, rY: -52, rZ: 18,  s: 1.08, o: 0.68 },
+          { x: 6,   y: -10, z: 75,  rX: 28,  rY: 50,  rZ: -16, s: 1.14, o: 0.72 },
+          { x: 12,  y: -20, z: -55, rX: -26, rY: -46, rZ: 14,  s: 1.06, o: 0.68 },
+          { x: 18,  y: -30, z: 95,  rX: 34,  rY: 58,  rZ: -22, s: 1.18, o: 0.74 }
         ];
         monoliths.forEach(function(el, i) {
-          var st = pkgLattice[i];
+          var st = pkgHelix[i];
           master.to(el, {
             x: function() { return vw(st.x); },
             y: function() { return vh(st.y); },
+            z: st.z,
+            rotationX: st.rX,
             rotationY: st.rY,
             rotationZ: st.rZ,
             scale: st.s,
             opacity: st.o,
-            duration: 0.25,
+            duration: 0.24,
             ease: 'power1.inOut'
-          }, 0.55);
+          }, 0.54);
         });
 
-        // SECTION 4 -> CONSULTATION (0.80 -> 1.00): Pieces converge left into a poised sculptural cluster framing Initiate Your Project
+        // STAGE 4 -> CONSULTATION (0.78 -> 1.00): Re-expands to 1.38x on left flank as an orbital crown
         master.to(rig, {
-          x: function() { return vw(-20); },
+          x: function() { return vw(-22); },
           y: function() { return vh(4); },
-          scale: 1.14,
-          rotationX: 12,
-          rotationY: 22,
-          rotationZ: -2,
-          duration: 0.20,
+          scale: 1.38,
+          rotationX: -16,
+          rotationY: 36,
+          rotationZ: 8,
+          duration: 0.22,
           ease: 'power1.inOut'
-        }, 0.80);
+        }, 0.78);
 
         if (orbitGroup) {
           master.to(orbitGroup, {
-            rotation: 156,
-            scale: 1.12,
-            duration: 0.20,
+            rotation: 224,
+            scale: 1.28,
+            duration: 0.22,
             ease: 'power1.inOut'
-          }, 0.80);
+          }, 0.78);
         }
 
-        var consultCluster = [
-          { x: -6,  y: -16, rY: 16,  rZ: -6, s: 0.96, o: 0.62 },
-          { x: 4,   y: -10, rY: -14, rZ: 5,  s: 0.94, o: 0.58 },
-          { x: -5,  y: -4,  rY: 12,  rZ: -4, s: 0.98, o: 0.60 },
-          { x: 5,   y: 2,   rY: -16, rZ: 6,  s: 0.95, o: 0.58 },
-          { x: -4,  y: 8,   rY: 14,  rZ: -5, s: 0.96, o: 0.60 },
-          { x: 4,   y: 14,  rY: -12, rZ: 4,  s: 0.94, o: 0.58 },
-          { x: -3,  y: 20,  rY: 18,  rZ: -6, s: 1.00, o: 0.64 }
+        var consultCrown = [
+          { x: -10, y: -18, z: 65,  rX: -18, rY: 32,  rZ: -12, s: 1.04, o: 0.74 },
+          { x: 6,   y: -14, z: -45, rX: 16,  rY: -28, rZ: 10,  s: 0.96, o: 0.68 },
+          { x: -12, y: -3,  z: 50,  rX: -14, rY: 26,  rZ: -8,  s: 1.02, o: 0.72 },
+          { x: 8,   y: 0,   z: -55, rX: 20,  rY: -30, rZ: 12,  s: 0.94, o: 0.68 },
+          { x: -10, y: 12,  z: 60,  rX: -16, rY: 28,  rZ: -10, s: 1.04, o: 0.72 },
+          { x: 6,   y: 16,  z: -40, rX: 14,  rY: -26, rZ: 8,   s: 0.96, o: 0.68 },
+          { x: -2,  y: 24,  z: 75,  rX: -22, rY: 34,  rZ: -14, s: 1.08, o: 0.76 }
         ];
         monoliths.forEach(function(el, i) {
-          var st = consultCluster[i];
+          var st = consultCrown[i];
           master.to(el, {
             x: function() { return vw(st.x); },
             y: function() { return vh(st.y); },
+            z: st.z,
+            rotationX: st.rX,
             rotationY: st.rY,
             rotationZ: st.rZ,
             scale: st.s,
             opacity: st.o,
-            duration: 0.20,
+            duration: 0.22,
             ease: 'power1.inOut'
-          }, 0.80);
+          }, 0.78);
         });
+
+        // Continuous 3D Mouse Gyro layered on top of scroll state (position + movement velocity)
+        if (gyroStage && window.matchMedia('(pointer: fine)').matches) {
+          var gyroRotY = gsap.quickTo(gyroStage, 'rotationY', { duration: 0.55, ease: 'power3.out' });
+          var gyroRotX = gsap.quickTo(gyroStage, 'rotationX', { duration: 0.55, ease: 'power3.out' });
+          var gyroRotZ = gsap.quickTo(gyroStage, 'rotationZ', { duration: 0.65, ease: 'power3.out' });
+          var gyroX = gsap.quickTo(gyroStage, 'x', { duration: 0.6, ease: 'power3.out' });
+          var gyroY = gsap.quickTo(gyroStage, 'y', { duration: 0.6, ease: 'power3.out' });
+          var lastNx = 0, lastNy = 0;
+
+          window.addEventListener('pointermove', function(e) {
+            var nx = (e.clientX / Math.max(1, window.innerWidth)) * 2 - 1;
+            var ny = (e.clientY / Math.max(1, window.innerHeight)) * 2 - 1;
+            var vx = Math.max(-0.6, Math.min(0.6, (nx - lastNx) * 3.2));
+            var vy = Math.max(-0.6, Math.min(0.6, (ny - lastNy) * 3.2));
+            lastNx = nx;
+            lastNy = ny;
+
+            gyroRotY(nx * 24 + vx * 12);
+            gyroRotX(-ny * 18 - vy * 10);
+            gyroRotZ(nx * ny * 7 + vx * 4);
+            gyroX(nx * 36);
+            gyroY(ny * 26);
+          }, { passive: true });
+        }
       }
 
       // 3. GSAP-Native Volumetric 3D Mascot Card Animation (float, pulse, hover parallax)
@@ -10483,7 +10831,7 @@
       var reelPanel = document.querySelector('.motion_reel_panel');
       if (reelPanel) {
         var reelVideos = reelPanel.querySelectorAll('video');
-        if ('IntersectionObserver' in window && reelVideos.length) {
+        if (false && 'IntersectionObserver' in window && reelVideos.length) { // Disabled: clips load strictly on-demand on click
           var vObs = new IntersectionObserver(function(entries) {
             entries.forEach(function(entry) {
               var v = entry.target;

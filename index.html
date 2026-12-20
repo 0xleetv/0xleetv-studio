@@ -6985,6 +6985,179 @@
         -webkit-backface-visibility: hidden;
       }
     }
+
+    /* ============================================================
+       MOBILE-FIRST TIGHTENING PASS (LAYOUT, SCALE & SPACING ONLY)
+       ============================================================ */
+    /* Quiet atmospheric background weight (0XLEETV slab + soft glows) */
+    .slab_monolith {
+      font-size: clamp(2.1rem, 8.4vw, 7.6rem) !important;
+      opacity: 0.42;
+    }
+
+    .slab_rig {
+      opacity: 0.62;
+    }
+
+    .slab_space_svg,
+    #pc_orbit_bitmap {
+      opacity: 0.48;
+    }
+
+    .hero_opening_wash {
+      opacity: 0.46 !important;
+      background: radial-gradient(ellipse at 50% 50%, rgba(37, 99, 235, 0.22) 0%, rgba(59, 130, 246, 0.09) 38%, rgba(4, 7, 15, 0) 74%) !important;
+    }
+
+    /* Generous vertical breathing room between all sections on desktop */
+    .section_container {
+      padding-top: 120px !important;
+      padding-bottom: 120px !important;
+    }
+
+    .hero_rebuilt {
+      padding-top: 164px !important;
+      padding-bottom: 84px !important;
+    }
+
+    .hero_rebuilt .hero_eyebrow {
+      margin-bottom: 24px !important;
+    }
+
+    .hero_rebuilt .hero_title {
+      font-size: clamp(2.15rem, 4.1vw, 3.55rem) !important;
+      line-height: 1.14 !important;
+      margin-bottom: 24px !important;
+    }
+
+    .hero_rebuilt .hero_subtitle {
+      margin-bottom: 36px !important;
+    }
+
+    .hero_rebuilt .hero_actions {
+      gap: 18px !important;
+      margin-bottom: 40px !important;
+    }
+
+    /* Dedicated Live Systems & Visuals Band below Hero */
+    .live_systems_section {
+      padding-top: 48px !important;
+      padding-bottom: 48px !important;
+    }
+
+    .live_systems_band {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 36px 40px;
+      border-radius: 26px;
+      background: linear-gradient(145deg, rgba(14, 23, 43, 0.78) 0%, rgba(8, 13, 25, 0.88) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-top: 1px solid rgba(96, 165, 250, 0.36);
+    }
+
+    .live_systems_heading {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.5rem, 2.8vw, 2.2rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: #ffffff;
+      margin-top: 12px;
+    }
+
+    /* Mobile-First Tightening (<= 768px / 390px default phone view) */
+    @media (max-width: 768px) {
+      /* Quiet atmosphere on mobile */
+      .slab_rig {
+        opacity: 0.28 !important;
+      }
+
+      .slab_monolith {
+        font-size: clamp(1.9rem, 9.2vw, 2.8rem) !important;
+      }
+
+      .hero_opening_wash {
+        opacity: 0.34 !important;
+      }
+
+      /* Smooth full-bleed notice strip with soft wide edge fades (no clipped pill fragment) */
+      .headline_ticker_bar {
+        top: 80px !important;
+        left: 0 !important;
+        right: 0 !important;
+        width: 100% !important;
+        border-radius: 0 !important;
+        border-left: none !important;
+        border-right: none !important;
+        border-top: 1px solid rgba(56, 189, 248, 0.14) !important;
+        border-bottom: 1px solid rgba(56, 189, 248, 0.16) !important;
+        padding: 8px 0 !important;
+        background: rgba(6, 12, 24, 0.84) !important;
+        -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 14%, #000 86%, transparent 100%) !important;
+        mask-image: linear-gradient(90deg, transparent 0%, #000 14%, #000 86%, transparent 100%) !important;
+      }
+
+      .ticker_segment {
+        font-size: 0.68rem !important;
+        letter-spacing: 0.05em !important;
+      }
+
+      /* Mobile Hero: headline in 2-3 lines, body in 3-4 lines, generous vertical rhythm */
+      .hero_rebuilt {
+        padding-top: 146px !important;
+        padding-bottom: 64px !important;
+      }
+
+      .hero_rebuilt .hero_eyebrow {
+        margin-bottom: 24px !important;
+      }
+
+      .hero_title,
+      .hero_rebuilt .hero_title {
+        font-size: clamp(1.08rem, 3.45vw, 1.32rem) !important;
+        line-height: 1.26 !important;
+        letter-spacing: -0.02em !important;
+        margin-bottom: 22px !important;
+        max-width: 100% !important;
+      }
+
+      .hero_rebuilt .hero_subtitle {
+        font-size: clamp(0.76rem, 2.95vw, 0.84rem) !important;
+        line-height: 1.56 !important;
+        margin-bottom: 32px !important;
+        max-width: 100% !important;
+      }
+
+      .hero_rebuilt .hero_actions {
+        gap: 14px !important;
+        margin-bottom: 34px !important;
+      }
+
+      /* Generous section breathing room on mobile */
+      .section_container {
+        padding-top: 84px !important;
+        padding-bottom: 84px !important;
+      }
+
+      .live_systems_section {
+        padding-top: 24px !important;
+        padding-bottom: 36px !important;
+      }
+
+      .live_systems_band {
+        padding: 26px 20px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+      }
+
+      .live_systems_cta {
+        width: 100%;
+        justify-content: center;
+      }
+    }
   </style>
 </head>
 <body>
@@ -7177,9 +7350,6 @@
 
         <div class="hero_actions">
           <a href="#showcase" class="btn_primary">Explore Showcase</a>
-          <a href="#portfolio" class="btn_works" onclick="event.preventDefault(); switchStudioView('works')">
-            <span>Inspect Live Systems &amp; Visuals &rarr;</span>
-          </a>
           <a href="#consultation" class="btn_glass">Request Consultation</a>
         </div>
 
@@ -7190,6 +7360,19 @@
           <div class="hero_proof_item"><span class="proof_dot"></span><span>Interactive Web Frontends</span></div>
         </div>
       </section>
+
+    <!-- Dedicated Live Systems & Visuals Section (reachable by scroll below hero & from Portfolio menu) -->
+    <section id="live-systems" class="section_container live_systems_section">
+      <div class="live_systems_band">
+        <div class="live_systems_copy">
+          <span class="section_tag">Portfolio</span>
+          <h2 class="live_systems_heading">Live Systems &amp; Visuals</h2>
+        </div>
+        <a href="#portfolio" class="btn_works live_systems_cta" onclick="event.preventDefault(); switchStudioView('works')">
+          <span>Inspect Live Systems &amp; Visuals &rarr;</span>
+        </a>
+      </div>
+    </section>
 
     <!-- Dedicated About 0xleetv Studio Profile Section -->
     <section id="about" class="section_container about_studio_section">

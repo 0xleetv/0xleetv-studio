@@ -1,0 +1,692 @@
+/* GSAP Fix Pass 2: Hero Glass Panel Mascot Orb */
+    .hero_mascot_anchor {
+      position: absolute;
+      top: 34px;
+      right: 42px;
+      width: 112px;
+      height: 112px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+    .hero_mascot_halo {
+      position: absolute;
+      inset: -12px;
+      border-radius: 36px;
+      border: 1.5px solid rgba(59, 130, 246, 0.45);
+      box-shadow: 0 0 36px rgba(37, 99, 235, 0.35);
+    }
+    .hero_mascot_orb {
+      position: relative;
+      width: 84px;
+      height: 84px;
+      border-radius: 24px;
+      background: linear-gradient(145deg, #1e3a8a 0%, #0f172a 68%, #09090b 100%);
+      border: 2px solid rgba(96, 165, 250, 0.85);
+      box-shadow: 0 18px 48px rgba(37, 99, 235, 0.55), inset 0 2px 14px rgba(96, 165, 250, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+    .hero_mascot_eye {
+      width: 11px;
+      height: 20px;
+      border-radius: 9999px;
+      background: #ffffff;
+      box-shadow: 0 0 16px rgba(96, 165, 250, 0.95);
+    }
+    @media (max-width: 768px) {
+      .hero_mascot_anchor { display: none; }
+    }
+
+    /* ============================================================
+       OPENING PAGE REBUILD: MASCOT SVG, NAV/TICKER GAP, 375PX SAFE
+       ============================================================ */
+    /* Real separation between sticky navbar and scrolling headline ticker */
+    .headline_ticker_bar {
+      top: 94px !important;
+    }
+
+    .hero_rebuilt {
+      min-height: auto !important;
+      padding-top: 152px !important;
+      padding-bottom: 52px !important;
+      gap: 0;
+    }
+
+    .hero_kinetic_ribbon {
+      display: inline-flex;
+      align-items: baseline;
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2.8rem, 8.5vw, 6.2rem);
+      letter-spacing: -0.04em;
+      line-height: 0.95;
+      color: rgba(255, 255, 255, 0.12);
+      -webkit-text-stroke: 1px rgba(96, 165, 250, 0.34);
+      margin-bottom: 18px;
+      user-select: none;
+      perspective: 700px;
+    }
+
+    .hk_glyph {
+      display: inline-block;
+      will-change: transform;
+    }
+
+    .hero_rebuilt .hero_eyebrow {
+      margin-bottom: 16px !important;
+    }
+
+    .hero_rebuilt .hero_title {
+      margin-bottom: 16px !important;
+    }
+
+    .hero_rebuilt .hero_subtitle {
+      margin-bottom: 26px !important;
+    }
+
+    .hero_rebuilt .hero_actions {
+      margin-bottom: 28px !important;
+    }
+
+    .hero_proof_strip {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px 22px;
+      padding: 12px 22px;
+      border-radius: 9999px;
+      background: rgba(15, 20, 32, 0.72);
+      border: 1px solid rgba(59, 130, 246, 0.28);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      color: #cbd5e1;
+      max-width: 100%;
+    }
+
+    .hero_proof_item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .proof_dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #3b82f6;
+      box-shadow: 0 0 10px #3b82f6;
+    }
+
+    /* Volumetric 3D Mascot SVG Stage (Capability Card 1) */
+    .gsap_3d_mascot_scene {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 190px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 45%, rgba(37, 99, 235, 0.24) 0%, rgba(4, 7, 15, 0.94) 72%);
+    }
+
+    .mascot_vol_svg {
+      width: 220px;
+      height: 185px;
+      max-width: 90%;
+      position: relative;
+      z-index: 2;
+      filter: drop-shadow(0 16px 28px rgba(37, 99, 235, 0.35));
+    }
+
+    /* 375px Phone Width Safety: Zero clipping, zero horizontal overflow */
+    @media (max-width: 768px) {
+      .headline_ticker_bar {
+        top: 78px !important;
+      }
+      .hero_rebuilt {
+        padding-top: 132px !important;
+        padding-bottom: 40px !important;
+        padding-left: 12px !important;
+        padding-right: 12px !important;
+      }
+      .hero_kinetic_ribbon {
+        font-size: clamp(2.2rem, 11vw, 3.1rem);
+        margin-bottom: 12px;
+      }
+      .hero_rebuilt .hero_title {
+        font-size: clamp(1.65rem, 6.8vw, 2.3rem) !important;
+        line-height: 1.16 !important;
+      }
+      .hero_rebuilt .btn_primary,
+      .hero_rebuilt .btn_glass,
+      .hero_rebuilt .btn_works {
+        width: 100%;
+        padding: 14px 18px !important;
+        font-size: 0.92rem !important;
+      }
+      .hero_proof_strip {
+        border-radius: 18px;
+        padding: 12px 14px;
+        font-size: 0.72rem;
+      }
+      .about_studio_section {
+        padding-top: 28px !important;
+      }
+    }
+
+    /* ============================================================
+       OPENING REBUILD FINAL PASS 2: 0XLEETV 3D SLAB BACKGROUND
+       ============================================================ */
+    .op_char {
+      display: inline-block;
+      will-change: transform, opacity;
+    }
+
+    .bg_slab_stage {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1100px;
+    }
+
+    .bg_slab_stars {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.9;
+    }
+
+    .bg_slab_glass {
+      position: relative;
+      width: min(1140px, 92vw);
+      height: min(460px, 56vh);
+      border-radius: 36px;
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.24) 0%, rgba(4, 7, 15, 0.36) 100%);
+      border: 1px solid rgba(59, 130, 246, 0.14);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-style: preserve-3d;
+      will-change: transform, opacity;
+    }
+
+    .bg_slab_word {
+      display: inline-flex;
+      align-items: baseline;
+      gap: clamp(4px, 1.1vw, 16px);
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(3.4rem, 13vw, 11.5rem);
+      letter-spacing: -0.04em;
+      line-height: 0.9;
+      user-select: none;
+    }
+
+    .slab_letter {
+      display: inline-block;
+      color: rgba(15, 23, 42, 0.88);
+      -webkit-text-stroke: 1.4px rgba(59, 130, 246, 0.34);
+      text-shadow:
+        0 2px 0 rgba(30, 58, 138, 0.55),
+        0 4px 0 rgba(15, 23, 42, 0.72),
+        0 6px 0 rgba(9, 13, 24, 0.85),
+        0 18px 42px rgba(37, 99, 235, 0.22);
+      will-change: transform, opacity;
+    }
+
+    @media (max-width: 768px) {
+      .bg_slab_glass {
+        width: 94vw;
+        height: 44vh;
+        border-radius: 24px;
+      }
+      .bg_slab_word {
+        font-size: clamp(2.8rem, 14vw, 4.4rem);
+      }
+    }
+
+    /* ============================================================
+       OPENING NEW BUILD: SPLIT-SHUTTER ARCHITECTURAL APERTURE
+       ============================================================ */
+    .aperture_intro {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      pointer-events: auto;
+      overflow: hidden;
+    }
+
+    .ap_shutter {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 50%;
+      background: #03060d;
+      will-change: transform;
+    }
+
+    .ap_shutter_top {
+      top: 0;
+      border-bottom: 1px solid rgba(59, 130, 246, 0.25);
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-start;
+      padding: 0 clamp(24px, 6vw, 84px) 22px;
+      background: linear-gradient(180deg, #02040a 0%, #061026 100%);
+    }
+
+    .ap_shutter_bot {
+      bottom: 0;
+      border-top: 1px solid rgba(59, 130, 246, 0.25);
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-end;
+      padding: 20px clamp(24px, 6vw, 84px) 0;
+      background: linear-gradient(0deg, #02040a 0%, #050c1d 100%);
+    }
+
+    .ap_laser_seam {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      transform: translateY(-50%) scaleX(0);
+      transform-origin: left center;
+      background: linear-gradient(90deg, #2563eb 0%, #38bdf8 55%, #ffffff 100%);
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.85), 0 0 60px rgba(37, 99, 235, 0.65);
+      z-index: 3;
+      will-change: transform, opacity;
+    }
+
+    .ap_top_stamp {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 14px;
+    }
+
+    .ap_wordmark {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2.1rem, 5.5vw, 4.4rem);
+      letter-spacing: -0.04em;
+      line-height: 1;
+      color: #ffffff;
+    }
+
+    .ap_studio_tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(0.75rem, 1.3vw, 0.92rem);
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      color: #3b82f6;
+    }
+
+    .ap_telemetry {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(0.8rem, 1.4vw, 0.95rem);
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: #60a5fa;
+    }
+
+    .ap_corner {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-color: rgba(59, 130, 246, 0.55);
+      border-style: solid;
+      border-width: 0;
+    }
+    .ap_tl { top: 24px; left: 24px; border-top-width: 1.5px; border-left-width: 1.5px; }
+    .ap_tr { top: 24px; right: 24px; border-top-width: 1.5px; border-right-width: 1.5px; }
+    .ap_bl { bottom: 24px; left: 24px; border-bottom-width: 1.5px; border-left-width: 1.5px; }
+    .ap_br { bottom: 24px; right: 24px; border-bottom-width: 1.5px; border-right-width: 1.5px; }
+
+    /* ============================================================
+       FULL PASS: ENGINEERED LETTER-BY-LETTER OPENING + IKOKO SLAB + 390PX FIXES
+       ============================================================ */
+    .reel_stage_opening {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background: #03060e;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 0 clamp(24px, 10vw, 168px);
+      overflow: hidden;
+      pointer-events: auto;
+    }
+
+    .ro_grid_plane {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(59, 130, 246, 0.07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(59, 130, 246, 0.07) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse 75% 65% at 38% 50%, #000 20%, transparent 80%);
+      -webkit-mask-image: radial-gradient(ellipse 75% 65% at 38% 50%, #000 20%, transparent 80%);
+      pointer-events: none;
+    }
+
+    .ro_beam_cone {
+      position: absolute;
+      left: -10%;
+      top: 18%;
+      width: 72vw;
+      height: 64vh;
+      background: radial-gradient(ellipse at 30% 50%, rgba(37, 99, 235, 0.36) 0%, rgba(56, 189, 248, 0.12) 45%, transparent 75%);
+      filter: blur(42px);
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+
+    .ro_stage_frame {
+      position: relative;
+      z-index: 2;
+      border-left: 2px solid rgba(59, 130, 246, 0.75);
+      padding-left: clamp(18px, 3vw, 36px);
+      max-width: 100%;
+    }
+
+    .ro_meta_kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: #60a5fa;
+      margin-bottom: 14px;
+    }
+
+    .ro_word_row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.24em;
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2.35rem, 7.2vw, 5.8rem);
+      letter-spacing: -0.035em;
+      line-height: 1.04;
+    }
+
+    .ro_word_mask {
+      display: inline-flex;
+      align-items: baseline;
+      overflow: hidden;
+      padding-bottom: 4px;
+    }
+
+    .ro_char {
+      display: inline-block;
+      color: #ffffff;
+      will-change: transform, opacity;
+    }
+
+    .ro_studio_mask {
+      display: inline-flex;
+      overflow: hidden;
+      padding-bottom: 4px;
+    }
+
+    .ro_studio_word {
+      display: inline-block;
+      color: #3b82f6;
+      font-weight: 700;
+      text-shadow: 0 0 32px rgba(59, 130, 246, 0.55);
+      will-change: transform, opacity;
+    }
+
+    .ro_horizon_bar {
+      width: min(440px, 74vw);
+      height: 2px;
+      background: rgba(59, 130, 246, 0.16);
+      margin: 16px 0 12px;
+      overflow: hidden;
+      border-radius: 9999px;
+    }
+
+    .ro_horizon_fill {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, #2563eb 0%, #38bdf8 70%, #ffffff 100%);
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.85);
+      transform-origin: left center;
+      will-change: transform;
+    }
+
+    .ro_sub_caption {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(0.68rem, 1.4vw, 0.82rem);
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      color: #94a3b8;
+    }
+
+    /* Persistent Non-Fixed Sticky 0XLEETV 3D Slab Stage */
+    #view_overview {
+      position: relative;
+    }
+
+    #view_overview > section {
+      position: relative;
+      z-index: 2;
+    }
+
+    .slab_scroll_canvas {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 100vw;
+      transform: translateX(-50%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .slab_sticky_viewport {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1200px;
+    }
+
+    .slab_space_svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    #slab_orbit_group {
+      transform-origin: 720px 450px;
+      will-change: transform;
+    }
+
+    .slab_rig {
+      position: relative;
+      display: inline-flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: clamp(6px, 1.3vw, 20px);
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .slab_monolith {
+      position: relative;
+      display: inline-block;
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(3.3rem, 12.5vw, 11.2rem);
+      letter-spacing: -0.04em;
+      line-height: 0.9;
+      transform-style: preserve-3d;
+      user-select: none;
+      will-change: transform, opacity;
+    }
+
+    .slab_face_front {
+      position: relative;
+      display: inline-block;
+      color: rgba(11, 19, 36, 0.92);
+      -webkit-text-stroke: 1.6px rgba(59, 130, 246, 0.52);
+      text-shadow: 0 0 34px rgba(37, 99, 235, 0.28);
+      transform: translateZ(0px);
+    }
+
+    .slab_extrude_mid,
+    .slab_extrude_back {
+      position: absolute;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+    }
+
+    .slab_extrude_mid {
+      color: rgba(30, 58, 138, 0.62);
+      -webkit-text-stroke: 1.2px rgba(37, 99, 235, 0.36);
+      transform: translate3d(3px, 4px, -10px);
+    }
+
+    .slab_extrude_back {
+      color: rgba(6, 12, 26, 0.88);
+      -webkit-text-stroke: 1px rgba(29, 78, 216, 0.24);
+      transform: translate3d(6px, 8px, -20px);
+    }
+
+    /* Ticker framed cleanly with edge fade mask (no raw left-edge letter clipping) */
+    .headline_ticker_bar {
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 4%, #000 96%, transparent 100%);
+      mask-image: linear-gradient(90deg, transparent 0%, #000 4%, #000 96%, transparent 100%);
+    }
+
+    /* 390px & Mobile Fixes: Zero right-edge heading clipping, framed ticker box, non-overlapping social dock */
+    @media (max-width: 768px) {
+      .app_container {
+        padding: 0 18px !important;
+      }
+
+      .headline_ticker_bar {
+        top: 84px !important;
+        left: 12px !important;
+        right: 12px !important;
+        width: auto !important;
+        border-radius: 9999px !important;
+        border: 1px solid rgba(56, 189, 248, 0.24) !important;
+        padding: 7px 0 !important;
+        -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 9%, #000 91%, transparent 100%) !important;
+        mask-image: linear-gradient(90deg, transparent 0%, #000 9%, #000 91%, transparent 100%) !important;
+      }
+
+      .hero_rebuilt {
+        padding-top: 144px !important;
+        padding-bottom: 36px !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+      }
+
+      .hero_title,
+      .hero_rebuilt .hero_title {
+        font-size: clamp(1.32rem, 5.3vw, 1.82rem) !important;
+        line-height: 1.18 !important;
+        letter-spacing: -0.025em !important;
+        max-width: 100% !important;
+        overflow-wrap: break-word !important;
+      }
+
+      .about_glass_panel {
+        padding: 26px 18px !important;
+      }
+
+      .about_main_title,
+      .section_title {
+        font-size: clamp(1.30rem, 5.2vw, 1.78rem) !important;
+        line-height: 1.16 !important;
+        letter-spacing: -0.025em !important;
+        max-width: 100% !important;
+        overflow-wrap: break-word !important;
+      }
+
+      /* Move social rail into clean centered dock above footer below 768px so it never overlaps content */
+      .social_dock {
+        position: relative !important;
+        bottom: auto !important;
+        right: auto !important;
+        left: auto !important;
+        flex-direction: row !important;
+        justify-content: center !important;
+        align-items: center !important;
+        width: fit-content !important;
+        margin: 12px auto 28px !important;
+        padding: 8px 14px !important;
+        gap: 10px !important;
+        z-index: 20 !important;
+      }
+
+      .social_link {
+        width: 38px !important;
+        height: 38px !important;
+        min-width: 38px !important;
+        min-height: 38px !important;
+      }
+
+      .slab_monolith {
+        font-size: clamp(2.55rem, 12.2vw, 3.8rem);
+      }
+    }
+
+    /* ============================================================
+       FIX PASS: 3D GYRO SLAB, PORTFOLIO SPACING, ON-DEMAND REEL UI
+       ============================================================ */
+    .slab_gyro_stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .slab_face_front {
+      color: rgba(16, 28, 54, 0.94) !important;
+      -webkit-text-stroke: 1.8px rgba(96, 165, 250, 0.68) !important;
+      text-shadow: 0 0 38px rgba(37, 99, 235, 0.36) !important;
+    }
+
+    .slab_extrude_mid {
+      color: rgba(37, 99, 235, 0.56) !important;
+      -webkit-text-stroke: 1.3px rgba(59, 130, 246, 0.44) !important;
+      transform: translate3d(4px, 6px, -16px) !important;
+    }
+
+    .slab_extrude_back {
+      color: rgba(8, 15, 32, 0.92) !important;
+      -webkit-text-stroke: 1px rgba(37, 99, 235, 0.30) !important;
+      transform: translate3d(8px, 12px, -32px) !important;
+    }
+
+    

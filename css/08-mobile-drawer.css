@@ -1,0 +1,567 @@
+/* Mobile Drawer: Pill-Tab Grid (replaces stacked numbered rows) */
+    .mobile_drawer_links {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      gap: 10px !important;
+      padding: 12px 0 22px !important;
+    }
+
+    .mobile_drawer_links li {
+      border-bottom: none !important;
+      flex: 1 1 calc(50% - 10px);
+    }
+
+    .mobile_drawer_links li a {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: flex-start !important;
+      gap: 8px !important;
+      width: 100%;
+      padding: 12px 16px !important;
+      border-radius: 9999px !important;
+      background: rgba(15, 20, 32, 0.78) !important;
+      border: 1px solid rgba(59, 130, 246, 0.28) !important;
+      color: #f8fafc !important;
+      font-size: 0.88rem !important;
+      font-weight: 600 !important;
+    }
+
+    .mobile_drawer_links li a:hover {
+      background: #2563eb !important;
+      border-color: #3b82f6 !important;
+    }
+
+    .drawer_nav_dot { display: none !important; }
+
+    /* Accent Signal Line Divider */
+    .signal_divider {
+      width: min(320px, 60vw);
+      height: 2px;
+      margin: 0 auto 24px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, rgba(37,99,235,0), #3b82f6 50%, rgba(56,189,248,0));
+      box-shadow: 0 0 18px rgba(59, 130, 246, 0.65);
+    }
+
+    /* Catalog Typography Variation across sections */
+    .about_main_title { font-family: 'Syne', sans-serif; letter-spacing: -0.03em; }
+    #capabilities .section_title, #showcase .section_title { font-family: 'Audiowide', 'Syne', sans-serif; letter-spacing: -0.01em; }
+    #packages .section_title { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; letter-spacing: -0.035em; }
+    #consultation .section_title { font-family: 'Syne', sans-serif; letter-spacing: -0.03em; }
+    .section_tag {
+      font-family: 'JetBrains Mono', monospace !important;
+      font-variant-numeric: tabular-nums;
+      border-radius: 9999px !important;
+      padding: 6px 16px !important;
+      background: rgba(37, 99, 235, 0.14) !important;
+      border: 1px solid rgba(59, 130, 246, 0.35) !important;
+    }
+
+    /* Portfolio Motion Reel Panel */
+    .motion_reel_panel {
+      margin: 0 auto 44px;
+      padding: 32px 28px;
+      border-radius: 28px;
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.66) 0%, rgba(9, 13, 24, 0.82) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-top: 1px solid rgba(59, 130, 246, 0.48);
+      backdrop-filter: blur(28px) saturate(190%);
+      -webkit-backdrop-filter: blur(28px) saturate(190%);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .motion_reel_header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .reel_fps_toggle {
+      display: inline-flex;
+      padding: 4px;
+      border-radius: 9999px;
+      background: rgba(4, 7, 15, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .reel_fps_btn {
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 9999px;
+      cursor: pointer;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .reel_fps_btn.active {
+      background: #2563eb;
+      color: #ffffff;
+      box-shadow: 0 0 18px rgba(37, 99, 235, 0.5);
+    }
+
+    .motion_reel_grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 960px) {
+      .motion_reel_grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 640px) {
+      .motion_reel_grid { grid-template-columns: 1fr; }
+    }
+
+    .reel_clip_card {
+      border-radius: 16px;
+      overflow: hidden;
+      background: rgba(4, 7, 15, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .reel_clip_card video {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      display: block;
+      background: #04070f;
+    }
+
+    .reel_clip_meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      color: #cbd5e1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Walking Mascot Companion (IDLE / SIGNAL / APEX) */
+    .studio_mascot_dock {
+      position: fixed;
+      left: 20px;
+      bottom: 20px;
+      z-index: 90;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px 8px 10px;
+      border-radius: 9999px;
+      background: rgba(9, 13, 24, 0.82);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      pointer-events: none;
+    }
+
+    .mascot_vessel_mini {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(145deg, #1e3a8a 0%, #0f172a 70%, #09090b 100%);
+      border: 1.5px solid rgba(59, 130, 246, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: border-radius 0.35s cubic-bezier(0.22, 1, 0.36, 1), transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+
+    .mascot_eye_mini {
+      width: 4px;
+      height: 8px;
+      border-radius: 9999px;
+      background: #ffffff;
+      box-shadow: 0 0 8px rgba(96, 165, 250, 0.9);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .mascot_state_label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #60a5fa;
+      font-variant-numeric: tabular-nums;
+    }
+
+    @media (max-width: 768px) {
+      .studio_mascot_dock { display: none; }
+      
+    }
+
+    /* ============================================================
+       PORTFOLIO ADDENDUM: REFRACTIVE MENU + LIVE REEL CLAIMS
+       ============================================================ */
+    .mobile_drawer_content {
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.84) 0%, rgba(7, 11, 22, 0.94) 100%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.14) !important;
+      border-top: 1px solid rgba(59, 130, 246, 0.58) !important;
+      border-radius: 28px !important;
+      backdrop-filter: blur(32px) saturate(190%) !important;
+      -webkit-backdrop-filter: blur(32px) saturate(190%) !important;
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+    }
+
+    /* Live Capability Ripple Rings on Hover & Tap */
+    .showcase_card {
+      position: relative;
+      overflow: hidden;
+    }
+    .showcase_card::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: inherit;
+      border: 1.5px solid rgba(59, 130, 246, 0.55);
+      opacity: 0;
+      transform: scale(0.94);
+      pointer-events: none;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
+    }
+    .showcase_card:hover::after,
+    .showcase_card:active::after {
+      opacity: 1;
+      transform: scale(1.015);
+    }
+
+    /* Package Stagger Spring Reveal */
+    .pricing_card {
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, border-color 0.3s ease, box-shadow 0.3s ease !important;
+    }
+    .pricing_card.pkg_stagger_hidden {
+      opacity: 0;
+      transform: translate3d(0, 32px, 0) scale(0.96);
+    }
+
+    /* Interactive Mascot Dock (clickable to morph IDLE / SIGNAL / APEX) */
+    .studio_mascot_dock {
+      pointer-events: auto !important;
+      cursor: pointer;
+    }
+    .studio_mascot_dock:hover {
+      border-color: rgba(59, 130, 246, 0.75);
+      box-shadow: 0 12px 36px rgba(37, 99, 235, 0.38);
+    }
+
+    /* ============================================================
+       UPGRADE PASS 3: THE REEL IS THE SITE (SCENES 01-05 LIVE)
+       ============================================================ */
+    /* Scene 01: Opening Glow Wash + Elastic Lead/Trail Beam */
+    .hero_section {
+      position: relative;
+      overflow: visible;
+    }
+    .hero_opening_wash {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: min(760px, 92vw);
+      height: 440px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.42) 0%, rgba(59, 130, 246, 0.16) 44%, rgba(4, 7, 15, 0) 74%);
+      filter: blur(44px);
+      pointer-events: none;
+      z-index: 0;
+      will-change: transform, opacity;
+    }
+    .hero_signal_beam {
+      position: relative;
+      z-index: 2;
+      width: 0;
+      height: 3px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, rgba(37,99,235,0), #3b82f6 50%, rgba(56,189,248,0));
+      box-shadow: 0 0 24px rgba(59, 130, 246, 0.78);
+      margin-bottom: 24px;
+      will-change: width, opacity;
+    }
+    .hero_section > *:not(.hero_opening_wash) {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Scene 02: Refractive Liquid Glass Sheen & 3D Tilt */
+    .refractive_panel {
+      position: relative;
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+    }
+    .refractive_panel::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(circle 280px at var(--mx, 50%) var(--my, 20%), rgba(96, 165, 250, 0.2), transparent 70%);
+      opacity: var(--sheen-o, 0.45);
+      pointer-events: none;
+      z-index: 1;
+      transition: opacity 0.3s ease;
+    }
+
+    /* Scene 03: Double Concentric Capability Ripple */
+    .showcase_card {
+      position: relative;
+      overflow: visible !important;
+    }
+    .cap_ripple_ring {
+      position: absolute;
+      inset: -6px;
+      border-radius: 26px;
+      border: 1.5px solid rgba(59, 130, 246, 0.65);
+      opacity: 0;
+      transform: scale(0.88);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .cap_ripple_ring.outer {
+      border-width: 1px;
+      border-color: rgba(96, 165, 250, 0.45);
+    }
+    .showcase_card.rippling .cap_ripple_ring.inner {
+      animation: capRippleInner 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .showcase_card.rippling .cap_ripple_ring.outer {
+      animation: capRippleOuter 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+
+    /* Scene 04: Package Stagger + Scope Badge Pop */
+    .pricing_card .tier_scope_badge {
+      transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .pricing_card.pkg_stagger_hidden .tier_scope_badge {
+      transform: scale(0.82);
+    }
+
+    /* ============================================================
+       IMPACT PASS: UNMISTAKABLE STRUCTURE, SCALE & REFRACTION
+       ============================================================ */
+    #opening_black_curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #02040a;
+      pointer-events: none;
+      animation: openingCurtainLift 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.04s forwards;
+    }
+    @keyframes openingCurtainLift {
+      0% { opacity: 1; }
+      100% { opacity: 0; visibility: hidden; }
+    }
+
+    /* Signature Cursor Light (driven by follow 900/50 spring) */
+    #signature_cursor_light {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 520px;
+      height: 520px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.22) 0%, rgba(37, 99, 235, 0.08) 40%, rgba(4, 7, 15, 0) 72%);
+      filter: blur(28px);
+      pointer-events: none;
+      z-index: 3;
+      transform: translate3d(-500px, -500px, 0);
+      will-change: transform;
+    }
+    @media (max-width: 768px) {
+      #signature_cursor_light { display: none; }
+    }
+
+    /* 1. Hero as a Full-Screen Moment with Refracted LEE Letters */
+    .hero_section {
+      min-height: auto !important;
+      padding-top: 120px !important;
+      padding-bottom: 90px !important;
+    }
+    .hero_lee_backdrop {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -52%);
+      font-family: 'Syne', sans-serif;
+      font-weight: 900;
+      font-size: clamp(11rem, 27vw, 25rem);
+      letter-spacing: -0.06em;
+      line-height: 0.85;
+      color: rgba(59, 130, 246, 0.13);
+      -webkit-text-stroke: 1.5px rgba(96, 165, 250, 0.24);
+      user-select: none;
+      pointer-events: none;
+      z-index: 0;
+      filter: url(#liquid_refract_filter);
+    }
+    .hero_refract_pane {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: min(980px, 92vw);
+      height: min(500px, 68vh);
+      transform: translate(-50%, -48%);
+      border-radius: 36px;
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.32) 0%, rgba(7, 11, 22, 0.48) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-top: 1px solid rgba(96, 165, 250, 0.5);
+      backdrop-filter: blur(18px) saturate(190%);
+      -webkit-backdrop-filter: blur(18px) saturate(190%);
+      box-shadow: 0 36px 90px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 -1px 0 rgba(59, 130, 246, 0.24);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .hero_section > *:not(.hero_opening_wash):not(.hero_lee_backdrop):not(.hero_refract_pane) {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* 2. Carry Hero Display Scale Through Every Section */
+    .section_container {
+      padding-top: 96px !important;
+      padding-bottom: 96px !important;
+    }
+    .about_studio_section {
+      padding-top: 64px !important;
+      padding-bottom: 96px !important;
+    }
+    .section_header {
+      margin-bottom: 56px !important;
+    }
+    .section_title,
+    .about_main_title {
+      font-size: clamp(2.4rem, 5vw, 4.1rem) !important;
+      line-height: 1.08 !important;
+      letter-spacing: -0.03em !important;
+    }
+    .btn_primary, .btn_glass, .btn_works, .submit_btn {
+      padding: 17px 36px !important;
+      font-size: 1.02rem !important;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, background 0.25s ease !important;
+    }
+    .btn_primary:hover, .btn_glass:hover, .btn_works:hover, .submit_btn:hover,
+    .nav_link_item a:hover, .works_filter_pill:hover, .reel_fps_btn:hover {
+      transform: translateY(-2px) scale(1.035) !important;
+    }
+
+    /* 4. Real Refraction Rim on Every Glass Surface */
+    .about_glass_panel, .showcase_card, .pricing_card, .form_outer_card, .motion_reel_panel, .work_card {
+      border-top: 1px solid rgba(96, 165, 250, 0.48) !important;
+      box-shadow: 0 28px 68px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 -1px 0 rgba(59, 130, 246, 0.18) !important;
+    }
+
+    /* 3. Settle Entrance for Every Section */
+    .d3_settle_section {
+      opacity: 0;
+      transform: translate3d(0, 38px, 0);
+      transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
+    }
+    .d3_settle_section.in_view {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    @media (max-width: 768px) {
+      .hero_section { min-height: auto !important; padding-top: 120px !important; padding-bottom: 64px !important; }
+      .hero_refract_pane { height: 92%; border-radius: 24px; }
+      .section_container { padding-top: 64px !important; padding-bottom: 64px !important; }
+    }
+    .wordmark_zero {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 800;
+      font-size: 0.94em;
+      letter-spacing: 0;
+      font-variant-numeric: slashed-zero;
+      font-feature-settings: "zero" 1;
+      display: inline;
+      line-height: inherit;
+      vertical-align: baseline;
+      -webkit-text-fill-color: inherit;
+    }
+
+    /* ============================================================
+       GSAP REBUILD PASS 4: SELECTIVE BLUR & CLEAN RGBA SURFACES
+       ============================================================ */
+    /* Backdrop blur ONLY on nav, hero panel, and one hero panel per section */
+    .showcase_card,
+    .pricing_card,
+    .work_card,
+    .studio_philosophy_card,
+    .hallmark_pill_badge {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      background: rgba(13, 21, 38, 0.84) !important;
+    }
+    .showcase_card:hover,
+    .pricing_card:hover,
+    .work_card:hover {
+      transform: none; /* GSAP owns the 4px hover lift */
+    }
+
+    /* ============================================================
+       GSAP REBUILD PASS 5: ASYMMETRIC EDITORIAL LAYOUT ARCHITECTURE
+       ============================================================ */
+    @media (min-width: 980px) {
+      /* About: Asymmetric 1.25fr / 0.75fr editorial split */
+      .about_glass_panel {
+        display: grid !important;
+        grid-template-columns: 1.25fr 0.75fr !important;
+        gap: 40px !important;
+        align-items: start !important;
+      }
+      .studio_philosophy_card {
+        margin-top: 32px !important;
+      }
+
+      /* Capabilities: 12-col asymmetric bento rhythm (7/5 then 5/7) */
+      .showcase_grid {
+        display: grid !important;
+        grid-template-columns: repeat(12, 1fr) !important;
+        gap: 24px !important;
+      }
+      .showcase_grid > .showcase_card:nth-child(1) { grid-column: span 7; }
+      .showcase_grid > .showcase_card:nth-child(2) { grid-column: span 5; }
+      .showcase_grid > .showcase_card:nth-child(3) { grid-column: span 5; }
+      .showcase_grid > .showcase_card:nth-child(4) { grid-column: span 7; }
+
+      /* Packages: Varied column rhythm (1.12 / 0.92 / 0.92 / 1.12) + editorial offset */
+      .pricing_grid {
+        grid-template-columns: 1.12fr 0.92fr 0.92fr 1.12fr !important;
+        align-items: start !important;
+      }
+      .pricing_grid > .pricing_card:nth-child(2),
+      .pricing_grid > .pricing_card:nth-child(3) {
+        margin-top: 22px;
+      }
+
+      /* Consultation: Asymmetric 0.78fr / 1.22fr split */
+      #consultation {
+        display: grid !important;
+        grid-template-columns: 0.78fr 1.22fr !important;
+        gap: 44px !important;
+        align-items: start !important;
+      }
+      #consultation .section_header {
+        text-align: left !important;
+        margin-bottom: 0 !important;
+        padding-top: 16px;
+      }
+      #consultation .section_subtitle {
+        margin-left: 0 !important;
+      }
+    }
+
+    

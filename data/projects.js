@@ -1,0 +1,110 @@
+window.PROJECTS = [
+  {
+    "slug": "strata-flow",
+    "title": "Strata Flow",
+    "live": "https://0xleetv.github.io/studio/strata-flow/",
+    "image": "strata-live-preview.webp",
+    "summary": "Strata Flow live homepage: 35mm film-frame archival editorial hero.",
+    "kind": "",
+    "brief": "",
+    "role": "",
+    "process": "",
+    "result": ""
+  },
+  {
+    "slug": "aether-phone-1",
+    "title": "Aether Phone 1",
+    "live": "https://0xleetv.github.io/studio/aether/",
+    "image": "aether-live-preview.webp",
+    "summary": "Aether Phone 1 live homepage: FORGED IN TITANIUM hero with spec cards.",
+    "kind": "",
+    "brief": "",
+    "role": "",
+    "process": "",
+    "result": ""
+  },
+  {
+    "slug": "unicon-global",
+    "title": "Unicon Global",
+    "live": "https://0xleetv.github.io/studio/unicon-global/",
+    "image": "unicon-live-preview.webp",
+    "summary": "Unicon Global live homepage: Engineering High Voltage Power Systems and Modern Civil Infrastructure Across Nigeria.",
+    "kind": "",
+    "brief": "",
+    "role": "",
+    "process": "",
+    "result": ""
+  },
+  {
+    "slug": "fameweaver",
+    "title": "FameWeaver",
+    "live": "https://0xleetv.github.io/studio/fameweaver/",
+    "image": "fameweaver-live-preview.webp",
+    "summary": "FameWeaver live homepage: Your Story Deserves to Be Read hero with gold CTAs and stats bar.",
+    "kind": "",
+    "brief": "",
+    "role": "",
+    "process": "",
+    "result": ""
+  },
+  {
+    "slug": "ikoko",
+    "title": "IKÒKÒ",
+    "live": "https://ikokoarchive.netlify.app",
+    "image": "ikoko-live-preview.webp",
+    "summary": "IKÒKÒ live homepage: The Flesh of Ọbàtálá hero with the red terracotta vessel on a starfield.",
+    "kind": "",
+    "brief": "",
+    "role": "",
+    "process": "",
+    "result": ""
+  },
+  {
+    "slug": "canon-eos-r5-mark-ii",
+    "title": "Canon EOS R5 Mark II",
+    "live": "https://0xleetv.github.io/studio/canon-r5/",
+    "image": "canon-hero.webp",
+    "summary": "Canon EOS R5 Mark II live homepage",
+    "kind": "",
+    "brief": "",
+    "role": "",
+    "process": "",
+    "result": ""
+  },
+  {
+    "slug": "eclipse-horizon",
+    "title": "Eclipse Horizon",
+    "live": "https://0xleetv.github.io/studio/eclipse-horizon/",
+    "image": "eclipse-live-preview.webp",
+    "summary": "Eclipse Horizon live homepage: the opening frame of the total solar eclipse",
+    "kind": "",
+    "brief": "",
+    "role": "",
+    "process": "",
+    "result": ""
+  },
+  {
+    "slug": "shade",
+    "title": "SHADE",
+    "live": "https://0xleetv.github.io/studio/shade/",
+    "image": "shade-live-preview.webp",
+    "summary": "SHADE live homepage: the monolith with its photograph face and render face",
+    "kind": "",
+    "brief": "",
+    "role": "",
+    "process": "",
+    "result": ""
+  },
+  {
+    "slug": "airborne",
+    "title": "AIRBORNE",
+    "live": "https://0xleetv.github.io/studio/snkr/",
+    "image": "airborne-live-preview.webp",
+    "summary": "AIRBORNE live homepage: the concept store hero with the first pair on stage",
+    "kind": "",
+    "brief": "",
+    "role": "",
+    "process": "",
+    "result": ""
+  }
+];

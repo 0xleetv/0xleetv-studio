@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case study | 0xleetv Studio</title>
+<style>
+body{margin:0;background:#050913;color:#f8fafc;font:1rem/1.6 system-ui,sans-serif}
+main{max-width:46rem;margin:auto;padding:1.5rem}
+a{color:#38bdf8}img{max-width:100%;border-radius:12px}
+</style>
+</head>
+<body>
+<main id="case"><a href="./#portfolio">Back to portfolio</a></main>
+<script src="./data/projects.js"></script>
+<script>
+const p = PROJECTS.find(x => x.slug === new URLSearchParams(location.search).get('p'));
+const root = document.getElementById('case');
+const add = (tag, text, props) => { const e = Object.assign(document.createElement(tag), props); if (text) e.textContent = text; root.append(e); };
+if (!p) add('h1', 'Project not found');
+else {
+  document.title = p.title + ' | 0xleetv Studio';
+  add('h1', p.title);
+  if (p.kind) add('p', p.kind);
+  add('img', '', { src: p.image, alt: p.summary });
+  add('p', p.summary);
+  for (const [key, label] of [['brief','Brief'],['role','Role'],['process','Process'],['result','Result']])
+    if (p[key]) { add('h2', label); add('p', p[key]); }
+  add('a', 'Open the live site', { href: p.live, target: '_blank', rel: 'noopener' });
+}
+</script>
+</body>
+</html>

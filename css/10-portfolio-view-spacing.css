@@ -1,0 +1,512 @@
+/* Portfolio view spacing: real breathing room below ticker bar */
+    .works_view_topbar {
+      padding: 174px 0 24px 0 !important;
+      margin-bottom: 36px !important;
+    }
+
+    @media (max-width: 768px) {
+      .works_view_topbar {
+        padding: 152px 0 20px 0 !important;
+        margin-bottom: 28px !important;
+      }
+    }
+
+    /* On-Demand Reel Player UI (idle / loading / playing / error) */
+    .reel_clip_card {
+      cursor: pointer;
+      transition: border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .reel_clip_card:hover {
+      border-color: rgba(59, 130, 246, 0.52);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .reel_media_stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #04070f;
+      overflow: hidden;
+    }
+
+    .reel_media_stage video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .reel_state_overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle, rgba(4, 7, 15, 0.24) 0%, rgba(4, 7, 15, 0.48) 100%);
+      transition: opacity 0.22s ease;
+      pointer-events: none;
+    }
+
+    .reel_play_pill,
+    .reel_loading_pill,
+    .reel_retry_btn {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 9999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #ffffff;
+      background: rgba(9, 14, 28, 0.86);
+      border: 1px solid rgba(96, 165, 250, 0.55);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+    }
+
+    .reel_retry_btn {
+      pointer-events: auto;
+      cursor: pointer;
+      background: rgba(30, 58, 138, 0.92);
+      border-color: #60a5fa;
+    }
+
+    .reel_clip_card[data-state="idle"] .reel_play_pill {
+      display: inline-flex;
+    }
+
+    .reel_clip_card[data-state="loading"] .reel_loading_pill {
+      display: inline-flex;
+    }
+
+    .reel_clip_card[data-state="error"] .reel_retry_btn {
+      display: inline-flex;
+    }
+
+    .reel_clip_card[data-state="playing"] .reel_state_overlay {
+      opacity: 0;
+    }
+
+    .reel_spin_ring {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      border: 2px solid rgba(96, 165, 250, 0.28);
+      border-top-color: #60a5fa;
+      animation: reelSpin 0.75s linear infinite;
+    }
+
+    @keyframes reelSpin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* ============================================================
+       PC LAG PASS: DESKTOP COMPOSITING, 8-12PX BLUR BUDGET & PRE-BAKED GLOWS
+       Phone (<= 768px) stays 100% untouched. Zero visual change on either device.
+       ============================================================ */
+    @media (min-width: 769px) {
+      /* 1. Pre-baked multi-stop radial-gradient textures (eliminates live Gaussian filter: blur every frame) */
+      #signature_cursor_light {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        pointer-events: none !important;
+        filter: none !important;
+        width: 380px !important;
+        height: 380px !important;
+        background: radial-gradient(circle, rgba(59, 130, 246, 0.16) 0%, rgba(37, 99, 235, 0.07) 36%, rgba(4, 7, 15, 0) 72%) !important;
+        will-change: transform;
+      }
+
+      .hero_opening_wash {
+        filter: none !important;
+        width: min(920px, 96vw) !important;
+        height: 540px !important;
+        background: radial-gradient(ellipse at 50% 50%, rgba(37, 99, 235, 0.30) 0%, rgba(59, 130, 246, 0.14) 36%, rgba(37, 99, 235, 0.04) 58%, rgba(4, 7, 15, 0) 76%) !important;
+      }
+
+      .mascot_vol_svg,
+      .foil_emblem,
+      .sticker_glyph,
+      .sculpture_asset_img,
+      .kronos_preview_svg {
+        filter: none !important;
+      }
+
+      /* 2. Slab 3D Canvas Layer: contain layout/paint, pre-baked ambient glow instead of 21x 38px 3D text-shadow blurs */
+      .slab_sticky_viewport {
+        contain: layout paint style;
+      }
+
+      .slab_space_svg {
+        display: none !important;
+      }
+
+      .slab_gyro_stage {
+        width: auto !important;
+        height: auto !important;
+        transform-style: flat !important;
+      }
+
+      .slab_rig {
+        transform-style: flat !important;
+      }
+
+      .slab_gyro_stage::before {
+        content: '';
+        position: absolute;
+        width: 720px;
+        height: 320px;
+        background: radial-gradient(ellipse at 50% 50%, rgba(37, 99, 235, 0.18) 0%, rgba(37, 99, 235, 0.05) 48%, transparent 74%);
+        pointer-events: none;
+      }
+
+      .slab_face_front {
+        text-shadow: none !important;
+      }
+
+      .slab_rig,
+      .slab_gyro_stage,
+      .slab_monolith,
+      #slab_orbit_group,
+      .ticker_track_stream {
+        will-change: transform;
+      }
+
+      /* 3. Glass Panels Blur Budget on PC: keep crisp 8-10px blur ONLY on sticky top bars & open modal backdrops;
+            replace heavy blur(20-32px) over moving 3D stage with optically matched solid/translucent rgba layers */
+      .navbar_pill {
+        backdrop-filter: blur(10px) !important;
+        -webkit-backdrop-filter: blur(10px) !important;
+        background: rgba(9, 14, 26, 0.88) !important;
+      }
+
+      .headline_ticker_bar {
+        backdrop-filter: blur(8px) !important;
+        -webkit-backdrop-filter: blur(8px) !important;
+        background: rgba(9, 16, 30, 0.86) !important;
+      }
+
+      .about_glass_panel,
+      .form_outer_card,
+      .motion_reel_panel,
+      .notice_banner,
+      .works_view_footer_banner {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        background: linear-gradient(145deg, rgba(14, 23, 43, 0.92) 0%, rgba(8, 13, 25, 0.95) 100%) !important;
+        overflow: hidden;
+      }
+
+      .refractive_panel::after {
+        display: none !important;
+      }
+
+      .gpu_panel_sheen {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 360px;
+        height: 360px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(96, 165, 250, 0.16) 0%, rgba(59, 130, 246, 0.05) 45%, transparent 70%);
+        opacity: 0;
+        pointer-events: none;
+        will-change: transform, opacity;
+        transition: opacity 0.25s ease;
+        z-index: 1;
+      }
+
+      .social_dock,
+      .studio_mascot_dock,
+      .btn_works,
+      .btn_glass,
+      .works_filter_pill,
+      .badge_layer_back,
+      .eco_tag_badge,
+      .eco_node_card,
+      .mini_site_navbar,
+      .sculpture_inspect_badge,
+      .sculpture_glass_pedestal,
+      .sculpture_spec_token,
+      .sculpture_origin_block,
+      .kronos_inspect_badge,
+      .kronos_founder_block,
+      .production_status_overlay {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+      }
+
+      .social_dock,
+      .studio_mascot_dock {
+        background: rgba(9, 14, 26, 0.92) !important;
+      }
+
+      .btn_works,
+      .btn_glass,
+      .works_filter_pill {
+        background: rgba(14, 23, 42, 0.88) !important;
+      }
+
+      .lightbox_backdrop,
+      .confirm_modal_backdrop,
+      .basalt_modal_backdrop,
+      .kronos_modal_backdrop,
+      .interactive_modal_backdrop {
+        backdrop-filter: blur(10px) !important;
+        -webkit-backdrop-filter: blur(10px) !important;
+      }
+
+      /* 4. Never animate box-shadow or filter on hover/move transitions */
+      .showcase_card,
+      .pricing_card,
+      .work_card,
+      .about_glass_panel,
+      .form_outer_card,
+      .motion_reel_panel,
+      .btn_primary,
+      .btn_glass,
+      .btn_works {
+        transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease, border-color 0.25s ease !important;
+      }
+
+      /* 5. Hide closed full-screen modals completely from compositor (eliminates 12 hidden full-viewport backdrop-filter/blur layers!) */
+      .mobile_drawer_overlay:not(.active),
+      .lightbox_backdrop:not(.active),
+      .confirm_modal_backdrop:not(.active),
+      .basalt_modal_backdrop:not(.active),
+      .kronos_modal_backdrop:not(.active),
+      .interactive_modal_backdrop:not(.active) {
+        visibility: hidden !important;
+      }
+
+      /* 6. Eliminate mask-image + backdrop-filter software-raster conflict on 4000px moving ticker marquee */
+      .headline_ticker_bar {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        -webkit-mask-image: none !important;
+        mask-image: none !important;
+        background: rgba(8, 15, 28, 0.95) !important;
+        box-shadow: none !important;
+        contain: layout paint style;
+      }
+      .headline_ticker_bar::before,
+      .headline_ticker_bar::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 56px;
+        z-index: 3;
+        pointer-events: none;
+      }
+      .headline_ticker_bar::before {
+        left: 0;
+        background: linear-gradient(90deg, #060c18 0%, rgba(6, 12, 24, 0) 100%);
+      }
+      .headline_ticker_bar::after {
+        right: 0;
+        background: linear-gradient(270deg, #060c18 0%, rgba(6, 12, 24, 0) 100%);
+      }
+
+      /* 7. Replace remaining visible live CSS blur() filters with pre-baked radial gradients */
+      .sculpture_ambient_cone {
+        filter: none !important;
+        background: radial-gradient(ellipse at 50% 35%, rgba(200, 155, 88, 0.20) 0%, rgba(200, 155, 88, 0.05) 52%, transparent 78%) !important;
+      }
+      .sculpture_ground_shadow {
+        filter: none !important;
+        background: radial-gradient(ellipse at 50% 50%, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.25) 55%, transparent 80%) !important;
+      }
+
+      /* 8. Hardware backface culling on 3D slab faces & pause offscreen animations */
+      .slab_face_front,
+      .slab_extrude_mid,
+      .slab_extrude_back {
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+      }
+    }
+
+    /* ============================================================
+       MOBILE-FIRST TIGHTENING PASS (LAYOUT, SCALE & SPACING ONLY)
+       ============================================================ */
+    /* Quiet atmospheric background weight (0XLEETV slab + soft glows) */
+    .slab_monolith {
+      font-size: clamp(2.1rem, 8.4vw, 7.6rem) !important;
+      opacity: 0.42;
+    }
+
+    .slab_rig {
+      opacity: 0.62;
+    }
+
+    .slab_space_svg,
+    #pc_orbit_bitmap {
+      opacity: 0.48;
+    }
+
+    .hero_opening_wash {
+      opacity: 0.46 !important;
+      background: radial-gradient(ellipse at 50% 50%, rgba(37, 99, 235, 0.22) 0%, rgba(59, 130, 246, 0.09) 38%, rgba(4, 7, 15, 0) 74%) !important;
+    }
+
+    /* Generous vertical breathing room between all sections on desktop */
+    .section_container {
+      padding-top: 120px !important;
+      padding-bottom: 120px !important;
+    }
+
+    .hero_rebuilt {
+      padding-top: 164px !important;
+      padding-bottom: 84px !important;
+    }
+
+    .hero_rebuilt .hero_eyebrow {
+      margin-bottom: 24px !important;
+    }
+
+    .hero_rebuilt .hero_title {
+      font-size: clamp(2.15rem, 4.1vw, 3.55rem) !important;
+      line-height: 1.14 !important;
+      margin-bottom: 24px !important;
+    }
+
+    .hero_rebuilt .hero_subtitle {
+      margin-bottom: 36px !important;
+    }
+
+    .hero_rebuilt .hero_actions {
+      gap: 18px !important;
+      margin-bottom: 40px !important;
+    }
+
+    /* Dedicated Live Systems & Visuals Band below Hero */
+    .live_systems_section {
+      padding-top: 48px !important;
+      padding-bottom: 48px !important;
+    }
+
+    .live_systems_band {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 36px 40px;
+      border-radius: 26px;
+      background: linear-gradient(145deg, rgba(14, 23, 43, 0.78) 0%, rgba(8, 13, 25, 0.88) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-top: 1px solid rgba(96, 165, 250, 0.36);
+    }
+
+    .live_systems_heading {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.5rem, 2.8vw, 2.2rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: #ffffff;
+      margin-top: 12px;
+    }
+
+    /* Mobile-First Tightening (<= 768px / 390px default phone view) */
+    @media (max-width: 768px) {
+      /* Quiet atmosphere on mobile */
+      .slab_rig {
+        opacity: 0.28 !important;
+      }
+
+      .slab_monolith {
+        font-size: clamp(1.9rem, 9.2vw, 2.8rem) !important;
+      }
+
+      .hero_opening_wash {
+        opacity: 0.34 !important;
+      }
+
+      /* Smooth full-bleed notice strip with soft wide edge fades (no clipped pill fragment) */
+      .headline_ticker_bar {
+        top: 80px !important;
+        left: 0 !important;
+        right: 0 !important;
+        width: 100% !important;
+        border-radius: 0 !important;
+        border-left: none !important;
+        border-right: none !important;
+        border-top: 1px solid rgba(56, 189, 248, 0.14) !important;
+        border-bottom: 1px solid rgba(56, 189, 248, 0.16) !important;
+        padding: 8px 0 !important;
+        background: rgba(6, 12, 24, 0.84) !important;
+        -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 14%, #000 86%, transparent 100%) !important;
+        mask-image: linear-gradient(90deg, transparent 0%, #000 14%, #000 86%, transparent 100%) !important;
+      }
+
+      .ticker_segment {
+        font-size: 0.68rem !important;
+        letter-spacing: 0.05em !important;
+      }
+
+      /* Mobile Hero: headline in 2-3 lines, body in 3-4 lines, generous vertical rhythm */
+      .hero_rebuilt {
+        padding-top: 146px !important;
+        padding-bottom: 64px !important;
+      }
+
+      .hero_rebuilt .hero_eyebrow {
+        margin-bottom: 24px !important;
+      }
+
+      .hero_title,
+      .hero_rebuilt .hero_title {
+        font-size: clamp(1.08rem, 3.45vw, 1.32rem) !important;
+        line-height: 1.26 !important;
+        letter-spacing: -0.02em !important;
+        margin-bottom: 22px !important;
+        max-width: 100% !important;
+      }
+
+      .hero_rebuilt .hero_subtitle {
+        font-size: clamp(0.71rem, 2.75vw, 0.8rem) !important;
+        line-height: 1.54 !important;
+        margin-bottom: 32px !important;
+        margin-left: -6px !important;
+        margin-right: -6px !important;
+        max-width: calc(100% + 12px) !important;
+        letter-spacing: -0.02em !important;
+      }
+
+      .app_container {
+        padding: 0 12px !important;
+      }
+
+      .hero_rebuilt .hero_actions {
+        gap: 14px !important;
+        margin-bottom: 34px !important;
+      }
+
+      /* Generous section breathing room on mobile */
+      .section_container {
+        padding-top: 84px !important;
+        padding-bottom: 84px !important;
+      }
+
+      .live_systems_section {
+        padding-top: 24px !important;
+        padding-bottom: 36px !important;
+      }
+
+      .live_systems_band {
+        padding: 26px 20px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+      }
+
+      .live_systems_cta {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  

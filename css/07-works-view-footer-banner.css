@@ -1,0 +1,680 @@
+/* Works View Footer Banner */
+    .works_view_footer_banner {
+      background: rgba(13, 23, 42, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-top: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: var(--card_radius);
+      padding: 40px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      margin: 40px 0 80px 0;
+      backdrop-filter: blur(28px);
+      flex-wrap: wrap;
+    }
+
+    .wv_banner_text h3 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .wv_banner_text p {
+      font-size: 0.95rem;
+      color: #94a3b8;
+    }
+
+    .wv_banner_actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    /* ========================================================
+       CINEMATIC AGENCY INTRO PRELOADER (Strata Minimal Elegance)
+       ======================================================== */
+    .studio_preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background:
+        radial-gradient(ellipse 72% 55% at 50% 48%, rgba(37, 99, 235, 0.44) 0%, rgba(59, 130, 246, 0.18) 42%, rgba(4, 7, 15, 0) 74%),
+        linear-gradient(180deg, #060d1f 0%, #03060d 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      pointer-events: auto;
+      transition: transform 0.48s cubic-bezier(0.85, 0, 0.15, 1);
+      will-change: transform;
+    }
+
+    .studio_preloader.revealed {
+      transform: translateY(-100%);
+      pointer-events: none;
+    }
+
+    .loader_inner {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.45s ease;
+    }
+
+    .studio_preloader.scaling .loader_inner {
+      transform: scale(1.05);
+    }
+
+    .loader-logo {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.6rem, 6.8vw, 5.4rem);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      color: #ffffff;
+      line-height: 1;
+      text-shadow: 0 12px 42px rgba(37, 99, 235, 0.35);
+    }
+
+    .loader-logo-studio {
+      color: #3b82f6;
+      font-weight: 700;
+      margin-left: 0.22em;
+      text-shadow: 0 0 28px rgba(59, 130, 246, 0.55);
+    }
+
+    .loader-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(0.76rem, 1.6vw, 0.88rem);
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #94a3b8;
+      margin-top: 8px;
+    }
+
+    .loader_bar_track {
+      width: min(320px, 68vw);
+      height: 3px;
+      background: rgba(59, 130, 246, 0.14);
+      border-radius: 9999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      box-shadow: 0 0 24px rgba(59, 130, 246, 0.45);
+    }
+
+    .loader_bar_fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, rgba(37, 99, 235, 0.15), #3b82f6 50%, rgba(56, 189, 248, 0.25));
+      border-radius: 9999px;
+      box-shadow: 0 0 24px rgba(59, 130, 246, 0.75);
+      transition: width 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* ========================================================
+       Card 2: Aether Phone 1 Preview Viewport (High-Contrast Titanium)
+       ======================================================== */
+    #aetherphone-preview,
+    .aether_preview_bg {
+      background: radial-gradient(circle at 60% 30%, #151d2c 0%, #060810 100%);
+    }
+
+    #aetherphone-preview .aether_frame,
+    .aether_frame {
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-top: 1.5px solid rgba(203, 213, 225, 0.55);
+      background: #090d16;
+    }
+
+    #aetherphone-preview .aether_status_chip,
+    .aether_status_chip {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #CBD5E1;
+      background: rgba(203, 213, 225, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 2px 8px;
+      border-radius: 9999px;
+      letter-spacing: 0.04em;
+    }
+
+    #aetherphone-preview .aether_stage,
+    .aether_stage {
+      flex: 1;
+      position: relative;
+      background: radial-gradient(circle at 65% 25%, rgba(56, 189, 248, 0.12) 0%, rgba(6, 8, 16, 0.98) 78%);
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    #aetherphone-preview .aether_brand_row,
+    .aether_brand_row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    #aetherphone-preview .aether_brand_title,
+    .aether_brand_title {
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      font-size: 0.88rem;
+      letter-spacing: 0.18em;
+      color: #F0F2F8;
+      text-transform: uppercase;
+    }
+
+    /* Subtitle: Clear muted silver (#94A3B8) */
+    #aetherphone-preview .aether_subhead_badge,
+    .aether_subhead_badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: #94A3B8;
+      background: rgba(148, 163, 184, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 9999px;
+      padding: 2px 8px;
+      margin: 4px 0;
+      align-self: flex-start;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* Headline: Crisp off-white (#F0F2F8) */
+    #aetherphone-preview .aether_core_headline,
+    .aether_core_headline {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #F0F2F8;
+      line-height: 1.32;
+      margin: 4px 0 8px 0;
+      letter-spacing: 0.04em;
+    }
+
+    #aetherphone-preview .aether_core_headline .aether_cyan,
+    .aether_core_headline .aether_cyan {
+      color: #38bdf8;
+      text-shadow: 0 0 14px rgba(56, 189, 248, 0.5);
+    }
+
+    #aetherphone-preview .aether_specs_row,
+    .aether_specs_row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    /* Spec badges: Light slate (#CBD5E1) with subtle high-contrast borders (rgba(255, 255, 255, 0.15)) */
+    #aetherphone-preview .aether_spec_card,
+    .aether_spec_card {
+      background: rgba(18, 24, 38, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-top: 1.5px solid rgba(203, 213, 225, 0.45);
+      border-radius: 10px;
+      padding: 7px 10px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+    }
+
+    #aetherphone-preview .aether_spec_label,
+    .aether_spec_label {
+      font-size: 0.62rem;
+      color: #94A3B8;
+      display: block;
+      margin-bottom: 2px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    #aetherphone-preview .aether_spec_val,
+    .aether_spec_val {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 800;
+      font-size: 0.88rem;
+      color: #CBD5E1;
+      display: block;
+    }
+
+    #aetherphone-preview .aether_footer_strip,
+    .aether_footer_strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.68rem;
+      color: #94A3B8;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding-top: 6px;
+    }
+
+    /* ========================================================
+       Card 5: IKÒKÒ Preview Viewport (Sacred Yoruba Monolith)
+       ======================================================== */
+    .ikoko_preview_bg {
+      background: radial-gradient(circle at 65% 25%, #2a140d 0%, #050403 100%);
+    }
+
+    .ikoko_frame {
+      border: 1px solid rgba(212, 163, 89, 0.2);
+      border-top: 1.5px solid rgba(212, 163, 89, 0.55);
+      background: #0d0a08;
+    }
+
+    .ikoko_toolbar {
+      background: rgba(21, 18, 16, 0.85);
+      border-bottom: 1px solid rgba(212, 163, 89, 0.15);
+    }
+
+    .ikoko_url_pill {
+      color: #C8C2B7;
+    }
+
+    .ikoko_status_chip {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #D4A359;
+      background: rgba(212, 163, 89, 0.14);
+      border: 1px solid rgba(212, 163, 89, 0.35);
+      padding: 2px 8px;
+      border-radius: 9999px;
+      letter-spacing: 0.04em;
+    }
+
+    .ikoko_stage {
+      flex: 1;
+      position: relative;
+      background: radial-gradient(circle at 65% 25%, rgba(168, 75, 43, 0.18) 0%, rgba(5, 4, 3, 0.98) 78%);
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .ikoko_brand_row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .ikoko_brand_title {
+      font-family: 'Cinzel Decorative', 'Cinzel', serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      letter-spacing: 0.14em;
+      color: #FBF9F4;
+      text-transform: uppercase;
+    }
+
+    .ikoko_subhead_badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: #D4A359;
+      background: rgba(212, 163, 89, 0.12);
+      border: 1px solid rgba(212, 163, 89, 0.25);
+      border-radius: 9999px;
+      padding: 2px 8px;
+      margin: 4px 0;
+      align-self: flex-start;
+      letter-spacing: 0.06em;
+    }
+
+    .ikoko_core_headline {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #FBF9F4;
+      line-height: 1.32;
+      margin: 4px 0 8px 0;
+      letter-spacing: 0.03em;
+    }
+
+    .ikoko_brass {
+      color: #D4A359;
+      text-shadow: 0 0 14px rgba(212, 163, 89, 0.45);
+    }
+
+    .ikoko_specs_row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .ikoko_spec_card {
+      background: rgba(21, 18, 16, 0.85);
+      border: 1px solid rgba(212, 163, 89, 0.18);
+      border-top: 1.5px solid rgba(212, 163, 89, 0.45);
+      border-radius: 10px;
+      padding: 7px 10px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
+    }
+
+    .ikoko_spec_label {
+      font-size: 0.62rem;
+      color: #A84B2B;
+      display: block;
+      margin-bottom: 2px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .ikoko_spec_val {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 800;
+      font-size: 0.86rem;
+      color: #FBF9F4;
+      display: block;
+    }
+
+    .ikoko_footer_strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.68rem;
+      color: #C8C2B7;
+      border-top: 1px solid rgba(212, 163, 89, 0.15);
+      padding-top: 6px;
+    }
+
+    .ikoko_live_indicator {
+      color: #D4A359;
+      font-weight: 700;
+      font-size: 0.68rem;
+      letter-spacing: 0.05em;
+    }
+
+    .ikoko_subtag_badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #D4A359;
+      background: rgba(212, 163, 89, 0.12);
+      border: 1px solid rgba(212, 163, 89, 0.28);
+      border-radius: 9999px;
+      padding: 2px 10px;
+      letter-spacing: 0.04em;
+    }
+
+    .ikoko_action_btns {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .open-project-btn,
+    .ikoko_launch_btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 9999px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #050403;
+      background: linear-gradient(135deg, #D4A359 0%, #A84B2B 100%);
+      border: 1px solid rgba(212, 163, 89, 0.4);
+      box-shadow: 0 4px 18px rgba(168, 75, 43, 0.35);
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      text-decoration: none;
+    }
+
+    .open-project-btn:hover,
+    .ikoko_launch_btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(212, 163, 89, 0.5);
+      filter: brightness(1.1);
+    }
+
+    /* ========================================================
+       Interactive Experience Fullscreen In-Browser Modal Lightbox
+       ======================================================== */
+    .interactive_modal_backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 99990;
+      background: rgba(5, 4, 3, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.26s ease;
+    }
+
+    .interactive_modal_backdrop.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .interactive_modal_container {
+      width: 100%;
+      max-width: 1360px;
+      height: 90vh;
+      background: #090807;
+      border: 1px solid rgba(212, 163, 89, 0.28);
+      border-radius: 20px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9), 0 0 40px rgba(168, 75, 43, 0.15);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: scale(0.97);
+      transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .interactive_modal_backdrop.active .interactive_modal_container {
+      transform: scale(1);
+    }
+
+    .interactive_modal_header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 22px;
+      background: rgba(18, 15, 13, 0.95);
+      border-bottom: 1px solid rgba(212, 163, 89, 0.2);
+      gap: 16px;
+    }
+
+    .interactive_modal_title_group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      overflow: hidden;
+    }
+
+    .interactive_modal_badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #D4A359;
+      background: rgba(212, 163, 89, 0.15);
+      border: 1px solid rgba(212, 163, 89, 0.35);
+      padding: 3px 10px;
+      border-radius: 9999px;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+    }
+
+    .interactive_modal_title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #FBF9F4;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .interactive_modal_controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .interactive_modal_popout_btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #CBD5E1;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 6px 14px;
+      border-radius: 9999px;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .interactive_modal_popout_btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border-color: rgba(212, 163, 89, 0.4);
+    }
+
+    .interactive_modal_close_btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #94a3b8;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .interactive_modal_close_btn:hover {
+      background: rgba(239, 68, 68, 0.2);
+      border-color: rgba(239, 68, 68, 0.4);
+      color: #ef4444;
+    }
+
+    .interactive_modal_body {
+      flex: 1;
+      position: relative;
+      background: #050403;
+      overflow: hidden;
+    }
+
+    .interactive_modal_iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    .interactive_modal_loader {
+      position: absolute;
+      inset: 0;
+      background: #050403;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      color: #C8C2B7;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.9rem;
+      z-index: 2;
+    }
+
+    .im_spinner {
+      width: 36px;
+      height: 36px;
+      border: 3px solid rgba(212, 163, 89, 0.2);
+      border-top-color: #D4A359;
+      border-radius: 50%;
+      animation: im_spin 0.8s linear infinite;
+    }
+
+    @keyframes im_spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* ============================================================
+       SHOWCASE MIGRATION LAYER: D3 MOTION PRO + GLASS + PILL NAV
+       ============================================================ */
+    .tnum { font-variant-numeric: tabular-nums; }
+
+    /* Showcase Sticky Glass Pill Navbar */
+    .navbar_pill {
+      background: rgba(9, 13, 24, 0.78) !important;
+      border: 1px solid rgba(255, 255, 255, 0.1) !important;
+      border-top: 1px solid rgba(59, 130, 246, 0.42) !important;
+      backdrop-filter: blur(28px) saturate(190%) !important;
+      -webkit-backdrop-filter: blur(28px) saturate(190%) !important;
+      box-shadow: 0 16px 44px rgba(0, 0, 0, 0.55) !important;
+    }
+
+    .nav_links {
+      gap: 6px !important;
+      padding: 4px !important;
+      border-radius: 9999px;
+      background: rgba(15, 20, 32, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      margin-right: 18px !important;
+    }
+
+    .nav_link_item a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 9999px;
+      font-size: 0.8rem !important;
+      font-weight: 600;
+      color: #cbd5e1 !important;
+      transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .nav_link_item a:hover,
+    .nav_link_item a.active_nav_pill {
+      background: #2563eb;
+      color: #ffffff !important;
+      box-shadow: 0 0 18px rgba(37, 99, 235, 0.48);
+    }
+
+    .nav_pill_idx {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      opacity: 0.78;
+      font-variant-numeric: tabular-nums;
+    }
+
+    

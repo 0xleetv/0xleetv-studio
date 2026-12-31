@@ -1,0 +1,781 @@
+/* Basalt Geometric Feline Sculpture Viewport & Pedestal */
+    .basalt_sculpture_stage {
+      position: relative;
+      height: 330px;
+      max-height: 380px;
+      width: 100%;
+      background: radial-gradient(circle at 50% 28%, #161a24 0%, #0c0f17 55%, #05070c 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      overflow: hidden;
+      padding: 16px 20px 14px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      cursor: pointer;
+      box-sizing: border-box;
+    }
+
+    .sculpture_inspect_badge {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 9999px;
+      background: rgba(12, 16, 26, 0.85);
+      border: 1px solid rgba(200, 155, 88, 0.35);
+      color: #e2ba7d;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      z-index: 6;
+      opacity: 0.9;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
+    }
+
+    .basalt_sculpture_stage:hover .sculpture_inspect_badge {
+      opacity: 1;
+      background: rgba(200, 155, 88, 0.2);
+      border-color: rgba(241, 211, 155, 0.7);
+      color: #ffffff;
+      box-shadow: 0 0 16px rgba(200, 155, 88, 0.35);
+      transform: translateY(-2px);
+    }
+
+    .sculpture_viewport {
+      position: relative;
+      width: 100%;
+      height: 245px;
+      max-height: 260px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .sculpture_ambient_cone {
+      position: absolute;
+      top: 5px;
+      width: 240px;
+      height: 240px;
+      background: radial-gradient(ellipse at 50% 20%, rgba(200, 155, 88, 0.16) 0%, rgba(56, 189, 248, 0.04) 45%, transparent 70%);
+      pointer-events: none;
+      filter: blur(14px);
+    }
+
+    /* Soft Radial Ground Shadow */
+    .sculpture_ground_shadow {
+      position: absolute;
+      bottom: 24px;
+      width: 220px;
+      height: 30px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.65) 45%, transparent 75%);
+      filter: blur(8px);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Subtle Dark Glass Pedestal */
+    .sculpture_glass_pedestal {
+      position: absolute;
+      bottom: 32px;
+      width: 185px;
+      height: 26px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at 50% 30%, rgba(45, 52, 68, 0.75) 0%, rgba(18, 22, 32, 0.92) 65%, rgba(200, 155, 88, 0.15) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-top: 1.5px solid rgba(200, 155, 88, 0.45);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.8), 0 0 16px rgba(200, 155, 88, 0.12);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transform: perspective(350px) rotateX(50deg);
+      z-index: 2;
+    }
+
+    .sculpture_glass_pedestal::after {
+      content: '';
+      position: absolute;
+      inset: 3px;
+      border-radius: 50%;
+      border: 1px solid rgba(200, 155, 88, 0.25);
+    }
+
+    .sculpture_picture_wrapper {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 88%;
+      height: auto;
+      aspect-ratio: 1 / 1;
+    }
+
+    /* Sculpture Asset Render */
+    .sculpture_asset_img {
+      position: relative;
+      z-index: 3;
+      object-fit: contain;
+      max-height: 380px;
+      width: 100%;
+      height: 100%;
+      aspect-ratio: 1 / 1;
+      filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.75));
+      transition: transform 0.3s ease, filter 0.3s ease;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .basalt_sculpture_stage:hover .sculpture_asset_img,
+    .work_card:hover .sculpture_asset_img {
+      transform: translateY(-4px) scale(1.02);
+      filter: drop-shadow(0 20px 28px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 18px rgba(200, 155, 88, 0.2));
+    }
+
+    /* Bottom Material Specification Tokens */
+    .sculpture_spec_tokens_row {
+      position: relative;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      width: 100%;
+      padding-top: 10px;
+    }
+
+    .sculpture_spec_token {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(12, 16, 26, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 9999px;
+      padding: 5px 11px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.69rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      letter-spacing: 0.02em;
+      transition: border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .sculpture_spec_token:hover {
+      border-color: rgba(200, 155, 88, 0.4);
+      background: rgba(20, 25, 38, 0.95);
+      color: #ffffff;
+    }
+
+    .token_swatch {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .token_swatch_graphite {
+      background: #1A1A1E;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 0 3px rgba(0, 0, 0, 0.8);
+    }
+
+    .token_swatch_brass {
+      background: #C89B58;
+      box-shadow: 0 0 6px rgba(200, 155, 88, 0.65);
+    }
+
+    .token_icon_gold {
+      color: #e2ba7d;
+      font-size: 0.72rem;
+      line-height: 1;
+    }
+
+    /* Subtitle Badge & Typography Hierarchy */
+    .sculpture_card_badges {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 2px;
+    }
+
+    .sculpture_subtitle_badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 9999px;
+      background: rgba(200, 155, 88, 0.12);
+      border: 1px solid rgba(200, 155, 88, 0.35);
+      color: #e2ba7d;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      line-height: 1.35;
+    }
+
+    .work_card[data-category="mascots"] .work-link-btn {
+      color: #f1d39b;
+      background: rgba(200, 155, 88, 0.12);
+      border: 1px solid rgba(200, 155, 88, 0.35);
+      border-top: 1px solid rgba(241, 211, 155, 0.6);
+    }
+
+    .work_card[data-category="mascots"] .work-link-btn:hover,
+    .work_card[data-category="mascots"]:hover .work-link-btn {
+      background: rgba(200, 155, 88, 0.25);
+      border-color: #f1d39b;
+      color: #ffffff;
+      box-shadow: 0 0 22px rgba(200, 155, 88, 0.45);
+      transform: translateX(4px);
+    }
+
+    /* Refined Studio Philosophy Statement Card (Clean Typography, Zero Mascot Imagery) */
+    .studio_philosophy_card {
+      margin-top: 36px;
+      padding: 30px 34px;
+      border-radius: var(--card_radius);
+      background: rgba(12, 16, 26, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-left: 3px solid #e2ba7d;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .philosophy_card_inner {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 860px;
+    }
+
+    .philosophy_eyebrow_badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #e2ba7d;
+      margin-bottom: 2px;
+    }
+
+    .eyebrow_amber_dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #e2ba7d;
+      box-shadow: 0 0 8px #e2ba7d;
+    }
+
+    .philosophy_headline {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.28;
+      margin: 0;
+      letter-spacing: -0.015em;
+    }
+
+    .philosophy_body_copy {
+      font-size: 1rem;
+      color: #cbd5e1;
+      line-height: 1.75;
+      margin: 0;
+    }
+
+    @media (max-width: 768px) {
+      .studio_philosophy_card {
+        margin-top: 28px;
+        padding: 22px 20px;
+      }
+      .philosophy_headline {
+        font-size: 1.35rem;
+      }
+      .philosophy_body_copy {
+        font-size: 0.94rem;
+        line-height: 1.65;
+      }
+    }
+
+    /* Compact Architectural Origin Narrative Block */
+    .sculpture_origin_block {
+      background: rgba(12, 16, 26, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-left: 2.5px solid #e2ba7d;
+      border-radius: 10px;
+      padding: 13px 16px;
+      margin: 4px 0 2px 0;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .sculpture_origin_tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #e2ba7d;
+      margin-bottom: 6px;
+    }
+
+    .origin_tag_pulse {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #e2ba7d;
+      box-shadow: 0 0 8px #e2ba7d;
+    }
+
+    .sculpture_origin_copy {
+      font-size: 0.86rem;
+      line-height: 1.62;
+      color: #cbd5e1;
+      margin: 0;
+      font-weight: 400;
+      letter-spacing: -0.005em;
+    }
+
+    /* ==========================================================================
+       Basalt 3D Perspective Inspection Lightbox Modal Architecture
+       ========================================================================== */
+    .basalt_modal_backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(5, 5, 10, 0.94);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      opacity: 0;
+      transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+      padding: 20px;
+      box-sizing: border-box;
+      overflow: hidden;
+    }
+
+    .basalt_modal_backdrop.active {
+      opacity: 1;
+    }
+
+    /* Lightbox Context Row: Discreet Collapsible / Tabbed Note */
+    .basalt_modal_context_row {
+      position: absolute;
+      top: 24px;
+      left: 28px;
+      z-index: 10003;
+      max-width: 540px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .basalt_context_toggle_btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 16px;
+      border-radius: 9999px;
+      background: rgba(14, 18, 28, 0.88);
+      border: 1px solid rgba(200, 155, 88, 0.35);
+      color: #e2ba7d;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      cursor: pointer;
+      transition: all 0.25s ease;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+    }
+
+    .basalt_context_toggle_btn:hover,
+    .basalt_context_toggle_btn.is_open {
+      background: rgba(200, 155, 88, 0.2);
+      border-color: rgba(241, 211, 155, 0.6);
+      color: #ffffff;
+      box-shadow: 0 0 16px rgba(200, 155, 88, 0.3);
+    }
+
+    .context_chevron_icon {
+      font-size: 0.72rem;
+      transition: transform 0.25s ease;
+      display: inline-block;
+    }
+
+    .basalt_context_toggle_btn.is_open .context_chevron_icon {
+      transform: rotate(180deg);
+    }
+
+    .basalt_context_panel {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      background: rgba(10, 14, 24, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-left: 2px solid #e2ba7d;
+      border-radius: 10px;
+      padding: 0 16px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .basalt_context_panel.is_open {
+      max-height: 140px;
+      opacity: 1;
+      padding: 10px 16px;
+    }
+
+    .basalt_context_text {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.82rem;
+      color: #e2e8f0;
+      line-height: 1.55;
+      margin: 0;
+      letter-spacing: 0.01em;
+    }
+
+    @media (max-width: 880px) {
+      .basalt_modal_context_row {
+        top: 20px;
+        left: 20px;
+        max-width: calc(100% - 110px);
+      }
+      .basalt_context_text {
+        font-size: 0.76rem;
+      }
+    }
+
+    /* Sleek Close Button */
+    .basalt_modal_close_btn {
+      position: absolute;
+      top: 24px;
+      right: 28px;
+      z-index: 10003;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 18px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #cbd5e1;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .basalt_modal_close_btn:hover {
+      background: rgba(200, 155, 88, 0.22);
+      border-color: rgba(200, 155, 88, 0.55);
+      color: #ffffff;
+      box-shadow: 0 0 20px rgba(200, 155, 88, 0.35);
+      transform: translateY(-2px);
+    }
+
+    .basalt_modal_close_btn .close_cross_icon {
+      font-size: 1.15rem;
+      line-height: 1;
+    }
+
+    /* Centerpiece 3D Tilt Viewport */
+    .basalt_3d_stage_container {
+      position: relative;
+      width: 100%;
+      max-width: 960px;
+      height: 74vh;
+      max-height: 700px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      perspective: 1200px;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .basalt_reactive_glow {
+      position: absolute;
+      width: 440px;
+      height: 440px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(200, 155, 88, 0.22) 0%, rgba(56, 189, 248, 0.07) 45%, transparent 70%);
+      pointer-events: none;
+      filter: blur(45px);
+      transition: transform 0.15s ease-out;
+      z-index: 1;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .basalt_3d_tilt_plane {
+      position: relative;
+      z-index: 2;
+      transform-style: preserve-3d;
+      transition: transform 0.12s ease-out;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .basalt_sculpture_wrapper {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: zoom-in;
+    }
+
+    .basalt_modal_picture_wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      max-height: 52vh;
+      max-width: 80vw;
+      aspect-ratio: 1 / 1;
+    }
+
+    .basalt_modal_sculpture_img {
+      max-height: 52vh;
+      max-width: 80vw;
+      width: 100%;
+      height: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: contain;
+      filter: drop-shadow(0 28px 38px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 24px rgba(200, 155, 88, 0.18));
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      transform-origin: center center;
+      pointer-events: auto;
+    }
+
+    .basalt_modal_sculpture_img.is_zoomed {
+      transform: scale(1.5);
+      cursor: zoom-out;
+    }
+
+    .modal_sculpture_pedestal {
+      width: 260px;
+      height: 32px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at 50% 30%, rgba(50, 60, 80, 0.8) 0%, rgba(18, 24, 36, 0.95) 70%, rgba(200, 155, 88, 0.2) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-top: 2px solid rgba(200, 155, 88, 0.55);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.85), 0 0 20px rgba(200, 155, 88, 0.15);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transform: perspective(400px) rotateX(50deg) translateY(-10px);
+      margin-top: -15px;
+      pointer-events: none;
+    }
+
+    .modal_sculpture_shadow {
+      width: 320px;
+      height: 36px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.6) 45%, transparent 75%);
+      filter: blur(10px);
+      margin-top: -24px;
+      pointer-events: none;
+    }
+
+    /* Zoom Toggle Control */
+    .basalt_zoom_control {
+      position: absolute;
+      bottom: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 16px;
+      border-radius: 9999px;
+      background: rgba(12, 16, 26, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #cbd5e1;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 600;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      cursor: pointer;
+      z-index: 10;
+      transition: all 0.25s ease;
+    }
+
+    .basalt_zoom_control:hover,
+    .basalt_zoom_control.active {
+      background: rgba(200, 155, 88, 0.2);
+      border-color: rgba(200, 155, 88, 0.5);
+      color: #ffffff;
+      box-shadow: 0 0 16px rgba(200, 155, 88, 0.3);
+    }
+
+    /* Floating HUD Spec Overlay */
+    .basalt_modal_hud {
+      position: absolute;
+      bottom: max(24px, env(safe-area-inset-bottom, 24px));
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 48px);
+      max-width: 1040px;
+      z-index: 10005;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 14px 26px;
+      border-radius: 9999px;
+      background: rgba(10, 14, 24, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-top: 1px solid rgba(200, 155, 88, 0.45);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 16px 45px rgba(0, 0, 0, 0.75);
+      box-sizing: border-box;
+    }
+
+    .basalt_hud_left {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      max-width: 520px;
+    }
+
+    .basalt_hud_title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 0.01em;
+    }
+
+    .basalt_hud_desc {
+      font-size: 0.74rem;
+      color: #cbd5e1;
+      line-height: 1.45;
+    }
+
+    .basalt_hud_center {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #e2ba7d;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .basalt_hud_center::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #e2ba7d;
+      box-shadow: 0 0 8px #e2ba7d;
+    }
+
+    .basalt_hud_right {
+      display: flex;
+      align-items: center;
+    }
+
+    .basalt_hud_inquire_btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 22px;
+      border-radius: 9999px;
+      background: rgba(200, 155, 88, 0.16);
+      border: 1px solid rgba(200, 155, 88, 0.45);
+      border-top: 1px solid rgba(241, 211, 155, 0.7);
+      color: #f8fafc;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      white-space: nowrap;
+    }
+
+    .basalt_hud_inquire_btn:hover {
+      background: rgba(200, 155, 88, 0.32);
+      border-color: #f1d39b;
+      box-shadow: 0 0 24px rgba(200, 155, 88, 0.5);
+      transform: translateX(4px);
+    }
+
+    @media (max-width: 880px) {
+      .basalt_modal_hud {
+        border-radius: 18px;
+        flex-direction: column;
+        gap: 10px;
+        padding: 12px 16px;
+        bottom: max(16px, env(safe-area-inset-bottom, 16px));
+        left: 50%;
+        transform: translateX(-50%);
+        width: calc(100% - 28px);
+        text-align: center;
+      }
+      .basalt_hud_left, .basalt_hud_center {
+        justify-content: center;
+        text-align: center;
+        font-size: 0.78rem;
+      }
+      .basalt_hud_inquire_btn {
+        width: 100%;
+        justify-content: center;
+      }
+      .basalt_3d_stage_container {
+        height: 52vh;
+        margin-bottom: 95px;
+      }
+      .modal_sculpture_pedestal {
+        width: 200px;
+      }
+      .modal_sculpture_shadow {
+        width: 240px;
+      }
+    }
+
+    
